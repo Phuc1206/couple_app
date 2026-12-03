@@ -59,7 +59,7 @@ const MoodCard = ({ partner, partnerStatus, myStatus, onSelectMood }: Props) => 
             <div
               id="mood-options"
               role="menu"
-              className="animate-fade-in absolute bottom-full left-0 z-40 mb-2 max-h-[min(50vh,20rem)] w-52 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-xl border border-white/10 bg-[#160c0ebd]/95 p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.6)] backdrop-blur-xl"
+              className="animate-fade-in absolute top-full right-0 z-40 mt-2 max-h-[min(50vh,20rem)] w-52 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-xl border border-white/10 bg-[#160c0ebd]/95 p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.6)] backdrop-blur-xl"
             >
               <div className="mb-1 border-b border-white/5 px-2 py-1 text-[9px] font-bold tracking-wider text-white/30 uppercase">
                 Hôm nay thế nào?
