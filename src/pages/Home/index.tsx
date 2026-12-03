@@ -47,6 +47,17 @@ export default function Home() {
   const [isDiarySaved, setIsDiarySaved] = useState(false);
   const [actionFeedback, setActionFeedback] = useState<ActionFeedback | null>(null);
 
+  useEffect(() => {
+    if (!actionFeedback || actionFeedback.state === "pending") return;
+
+    const timeout = window.setTimeout(
+      () => setActionFeedback(null),
+      actionFeedback.state === "success" ? 3000 : 6000
+    );
+
+    return () => window.clearTimeout(timeout);
+  }, [actionFeedback]);
+
   // 🚀 STATE QUẢN LÝ MENU CHỌN TÂM TRẠNG
 
   const [emotion, setEmotion] = useState("");
