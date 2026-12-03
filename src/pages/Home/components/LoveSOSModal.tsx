@@ -1,6 +1,6 @@
-import { ChevronLeft, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { emotions, needMap, reasonMap } from "../../../constant/variable";
+import EmojiIcon from "../../../components/common/EmojiIcon";
 
 interface Props {
   open: boolean;
@@ -64,13 +64,13 @@ const LoveSOSModal = ({
             onClick={() => setStep((currentStep) => Math.max(1, currentStep - 1))}
             className="flex h-11 w-11 items-center justify-center text-white/70 disabled:invisible"
           >
-            <ChevronLeft size={18} />
+            <EmojiIcon emoji="⬅️" className="text-base" />
           </button>
 
           <h2 id="love-sos-title" className="text-lg font-bold">🚨 LOVE SOS</h2>
 
           <button type="button" aria-label="Đóng" onClick={onClose} className="flex h-11 w-11 items-center justify-center text-white/70">
-            <X size={18} />
+            <EmojiIcon emoji="✖️" className="text-xs" />
           </button>
         </div>
 

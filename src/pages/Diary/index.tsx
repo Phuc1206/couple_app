@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 
-import { BookHeart, ArrowLeft, Heart } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { getAllDiaries, IDiaryTimelineItem } from "../../firebase/diary.service";
 import { useUserStore } from "../../store/userStore";
+import EmojiIcon from "../../components/common/EmojiIcon";
 
 export default function Diary() {
   const navigate = useNavigate();
@@ -42,10 +42,10 @@ export default function Diary() {
           aria-label="Quay lại"
           className="rounded-lg p-1 text-white/40 transition-all hover:bg-white/5 hover:text-white active:scale-95"
         >
-          <ArrowLeft size={16} />
+          <EmojiIcon emoji="⬅️" className="text-sm" />
         </button>
         <div className="flex items-center gap-1.5">
-          <BookHeart size={16} className="text-pink-400" />
+          <EmojiIcon emoji="💌" className="text-lg" />
           <span className="text-[14px] font-bold tracking-wide">Sổ Kỷ Niệm Chúng Mình</span>
         </div>
       </div>
@@ -54,7 +54,7 @@ export default function Diary() {
       <div className="relative mt-4 min-h-0 flex-1 scrollbar-none space-y-6 overflow-y-auto pr-1">
         {loading ? (
           <div className="flex h-full items-center justify-center text-[12px] text-white/30">
-            <Heart size={16} className="mr-2 animate-spin text-pink-400" />
+            <EmojiIcon emoji="💗" className="mr-2 animate-pulse text-base" />
             Đang lật mở từng trang kỷ niệm...
           </div>
         ) : loadError ? (
@@ -63,7 +63,7 @@ export default function Diary() {
           </div>
         ) : diaries.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center p-4 text-center text-white/30">
-            <BookHeart size={32} className="mb-2 text-white/10" />
+            <EmojiIcon emoji="📖" className="mb-2 text-3xl opacity-30" />
             <p className="text-[12px]">Sổ kỷ niệm của hai bạn còn trống trải quá.</p>
             <p className="mt-1 text-[10px]">Hãy quay lại trang chủ ghi chép điều đầu tiên nhé!</p>
           </div>

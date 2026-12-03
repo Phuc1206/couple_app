@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { User, Heart, Bell } from "lucide-react";
 import { useUserStore } from "../../store/userStore";
+import EmojiIcon from "../../components/common/EmojiIcon";
 import {
   getLoveNotificationStatus,
   requestLoveNotificationPermission,
@@ -61,7 +61,7 @@ export default function Profile() {
   return (
     <div className="animate-fade-in flex min-h-[500px] w-full flex-col items-center justify-center rounded-[32px] border border-white/5 bg-[#12080a]/60 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.8)] backdrop-blur-3xl">
       <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-pink-500/10 text-pink-400">
-        <User size={32} />
+        <EmojiIcon emoji="🐻" className="text-4xl" />
       </div>
 
       <h3 className="text-base font-semibold text-white/90">Ai đang dùng app thế nhỉ? 🤔</h3>
@@ -83,7 +83,7 @@ export default function Profile() {
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#fcd34d] text-xs font-bold text-black">P</div>
             <span className="text-sm font-medium">Mình là Phúc</span>
           </div>
-          {currentUser === "Phuc" && <Heart size={14} className="fill-pink-400 text-pink-400" />}
+          {currentUser === "Phuc" && <EmojiIcon emoji="💖" className="text-sm" />}
         </button>
 
         <button
@@ -98,14 +98,14 @@ export default function Profile() {
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-pink-400 text-xs font-bold text-black">L</div>
             <span className="text-sm font-medium">Mình là Linh</span>
           </div>
-          {currentUser === "Linh" && <Heart size={14} className="fill-pink-400 text-pink-400" />}
+          {currentUser === "Linh" && <EmojiIcon emoji="💖" className="text-sm" />}
         </button>
       </div>
 
       {notificationStatus !== "electron" && (
         <section className="mt-6 w-full rounded-2xl border border-white/5 bg-white/[0.03] p-4">
           <div className="flex items-center gap-2 text-sm font-medium text-white/80">
-            <Bell size={16} className="text-pink-400" />
+            <EmojiIcon emoji="🔔" className="text-base" />
             Thông báo trên web
           </div>
           <p className="mt-2 text-xs leading-relaxed text-white/45">{notificationMessage}</p>

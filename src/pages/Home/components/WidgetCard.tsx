@@ -1,4 +1,3 @@
-import { Sparkles } from "lucide-react";
 import type { IHomeData } from "../../../firebase/home.service";
 
 interface Props {
@@ -14,7 +13,7 @@ const WidgetCard = ({ data: homeData, isEditingWidget, setIsEditingWidget, widge
     <div className="flex flex-col rounded-2xl border border-white/5 bg-[#2a1b1d]/40 p-4 shadow-lg">
       <div className="flex items-center justify-between gap-3 border-b border-white/5 pb-2">
         <div className="flex items-center gap-1.5 text-[11px] font-semibold text-white/60">
-          <Sparkles size={12} className="shrink-0 text-pink-400" />
+          <span aria-hidden="true" className="shrink-0 text-sm">✨</span>
           <span>Góc nhắn gửi ngọt ngào 💭</span>
         </div>
         {isEditingWidget ? (

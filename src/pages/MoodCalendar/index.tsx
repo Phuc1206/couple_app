@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { dailyMoodOptions } from "../../constant/variable";
 import { listenMonthMoods, saveDailyMood, type IDailyMoodEntry } from "../../firebase/diary.service";
 import { useUserStore } from "../../store/userStore";
+import EmojiIcon from "../../components/common/EmojiIcon";
 
 const weekDays = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
 
@@ -114,11 +114,11 @@ export default function MoodCalendar() {
           aria-label="Quay lại trang chủ"
           className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-white/60 hover:bg-white/5 hover:text-white"
         >
-          <ArrowLeft size={18} />
+          <EmojiIcon emoji="⬅️" className="text-base" />
         </button>
         <div>
           <h1 className="flex items-center gap-2 text-base font-bold">
-            <CalendarDays size={18} className="text-pink-300" />
+            <EmojiIcon emoji="📆" className="text-lg" />
             Lịch tâm trạng đôi mình
           </h1>
           <p className="mt-1 text-xs text-white/45">Mỗi ngày, mỗi người chọn một cảm xúc.</p>
@@ -133,7 +133,7 @@ export default function MoodCalendar() {
             aria-label="Tháng trước"
             className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-white/70 hover:bg-white/5"
           >
-            <ChevronLeft size={20} />
+            <EmojiIcon emoji="⬅️" className="text-base" />
           </button>
           <h2 className="text-sm font-semibold capitalize text-pink-100">{monthLabel}</h2>
           <button
@@ -143,7 +143,7 @@ export default function MoodCalendar() {
             disabled={isViewingCurrentMonth}
             className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-white/70 hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-30"
           >
-            <ChevronRight size={20} />
+            <EmojiIcon emoji="➡️" className="text-base" />
           </button>
         </div>
 

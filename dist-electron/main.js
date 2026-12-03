@@ -1,24 +1,20 @@
-import { ipcMain, Notification, app, nativeTheme, BrowserWindow, Tray, Menu } from "electron";
-import { fileURLToPath, pathToFileURL } from "node:url";
-import path from "node:path";
-const __dirname$1 = path.dirname(fileURLToPath(import.meta.url));
-process.env.APP_ROOT = path.join(__dirname$1, "..");
-const VITE_DEV_SERVER_URL = process.env["VITE_DEV_SERVER_URL"];
-const MAIN_DIST = path.join(process.env.APP_ROOT, "dist-electron");
-const RENDERER_DIST = path.join(process.env.APP_ROOT, "dist");
-process.env.VITE_PUBLIC = VITE_DEV_SERVER_URL ? path.join(process.env.APP_ROOT, "public") : RENDERER_DIST;
-let win = null;
-let tray = null;
-let isQuitting = false;
-function createWindow() {
-  win = new BrowserWindow({
+import { ipcMain as f, Notification as a, app as t, nativeTheme as u, BrowserWindow as c, Tray as m, Menu as g } from "electron";
+import { fileURLToPath as T, pathToFileURL as v } from "node:url";
+import o from "node:path";
+const p = o.dirname(T(import.meta.url));
+process.env.APP_ROOT = o.join(p, "..");
+const r = process.env.VITE_DEV_SERVER_URL, E = o.join(process.env.APP_ROOT, "dist-electron"), d = o.join(process.env.APP_ROOT, "dist");
+process.env.VITE_PUBLIC = r ? o.join(process.env.APP_ROOT, "public") : d;
+let e = null, i = null, l = !1;
+function h() {
+  if (e = new c({
     width: 380,
     height: 720,
     minWidth: 340,
     minHeight: 600,
-    transparent: true,
-    frame: false,
-    hasShadow: false,
+    transparent: !0,
+    frame: !1,
+    hasShadow: !1,
     vibrancy: "sidebar",
     visualEffectState: "active",
     titleBarStyle: "hiddenInset",
@@ -27,94 +23,74 @@ function createWindow() {
       y: 16
     },
     backgroundColor: "#00000000",
-    icon: path.join(process.env.VITE_PUBLIC, "love-letter.png"),
+    icon: o.join(process.env.VITE_PUBLIC, "love-letter.png"),
     webPreferences: {
-      preload: path.join(__dirname$1, "preload.mjs"),
-      contextIsolation: true,
-      nodeIntegration: false
+      preload: o.join(p, "preload.mjs"),
+      contextIsolation: !0,
+      nodeIntegration: !1
     }
-  });
-  if (VITE_DEV_SERVER_URL) {
-    win.webContents.openDevTools();
-    win.loadURL(VITE_DEV_SERVER_URL);
-  } else {
-    const indexUrl = pathToFileURL(path.join(RENDERER_DIST, "index.html")).href;
-    win.loadURL(indexUrl);
+  }), r)
+    e.webContents.openDevTools(), e.loadURL(r);
+  else {
+    const n = v(o.join(d, "index.html")).href;
+    e.loadURL(n);
   }
-  win.webContents.on("did-finish-load", () => {
-    win == null ? void 0 : win.webContents.send("main-process-message", (/* @__PURE__ */ new Date()).toLocaleString());
-  });
-  win.on("close", (event) => {
-    if (!isQuitting) {
-      event.preventDefault();
-      win == null ? void 0 : win.hide();
-    }
-  });
-  win.on("closed", () => {
-    win = null;
+  e.webContents.on("did-finish-load", () => {
+    e == null || e.webContents.send("main-process-message", (/* @__PURE__ */ new Date()).toLocaleString());
+  }), e.on("close", (n) => {
+    l || (n.preventDefault(), e == null || e.hide());
+  }), e.on("closed", () => {
+    e = null;
   });
 }
-function createTray() {
-  const iconPath = path.join(process.env.VITE_PUBLIC, "emoji.png");
-  tray = new Tray(iconPath);
-  const contextMenu = Menu.buildFromTemplate([
+function I() {
+  const n = o.join(process.env.VITE_PUBLIC, "emoji.png");
+  i = new m(n);
+  const s = g.buildFromTemplate([
     {
       label: "Mở Không Gian Đôi ❤️",
       click: () => {
-        win == null ? void 0 : win.show();
+        e == null || e.show();
       }
     },
     { type: "separator" },
     {
       label: "Thoát Hẳn Ứng Dụng",
       click: () => {
-        isQuitting = true;
-        app.quit();
+        l = !0, t.quit();
       }
     }
   ]);
-  tray.setToolTip("Không gian tình yêu bất tận ✨");
-  tray.setContextMenu(contextMenu);
-  tray.on("double-click", () => {
-    win == null ? void 0 : win.show();
+  i.setToolTip("Không gian tình yêu bất tận ✨"), i.setContextMenu(s), i.on("double-click", () => {
+    e == null || e.show();
   });
 }
-ipcMain.on("push-love-notification", (_event, text) => {
-  if (!Notification.isSupported()) return;
-  new Notification({
+f.on("push-love-notification", (n, s) => {
+  a.isSupported() && new a({
     title: "Cục cưng nhắn gửi 💖",
-    icon: path.join(process.env.VITE_PUBLIC, "love-letter.png"),
-    body: text,
-    silent: false
+    icon: o.join(process.env.VITE_PUBLIC, "love-letter.png"),
+    body: s,
+    silent: !1
   }).show();
 });
-app.whenReady().then(() => {
-  nativeTheme.themeSource = "dark";
-  app.setLoginItemSettings({
-    openAtLogin: true
+t.whenReady().then(() => {
+  u.themeSource = "dark", t.setLoginItemSettings({
+    openAtLogin: !0
   });
-  const imagePath = path.join(process.env.VITE_PUBLIC, "love-letter.png");
-  if (process.platform === "darwin") {
-    app.dock.setIcon(imagePath);
-  }
-  createWindow();
-  createTray();
+  const n = o.join(process.env.VITE_PUBLIC, "love-letter.png");
+  process.platform === "darwin" && t.dock.setIcon(n), h(), I();
 });
-app.on("window-all-closed", () => {
-  if (process.platform !== "darwin") ;
+t.on("window-all-closed", () => {
+  process.platform;
 });
-app.on("activate", () => {
-  if (BrowserWindow.getAllWindows().length === 0) {
-    createWindow();
-  } else {
-    win == null ? void 0 : win.show();
-  }
+t.on("activate", () => {
+  c.getAllWindows().length === 0 ? h() : e == null || e.show();
 });
-app.on("before-quit", () => {
-  isQuitting = true;
+t.on("before-quit", () => {
+  l = !0;
 });
 export {
-  MAIN_DIST,
-  RENDERER_DIST,
-  VITE_DEV_SERVER_URL
+  E as MAIN_DIST,
+  d as RENDERER_DIST,
+  r as VITE_DEV_SERVER_URL
 };

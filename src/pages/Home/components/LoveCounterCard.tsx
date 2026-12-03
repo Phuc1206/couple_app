@@ -1,5 +1,3 @@
-import { Heart } from "lucide-react";
-
 interface Props {
   viewMode: "days" | "seconds";
   setViewMode: () => void;
@@ -17,7 +15,7 @@ const LoveCounterCard = ({ viewMode, setViewMode, loveTime, loveTimeDetailed }: 
         className="group relative flex w-full flex-col items-center justify-center rounded-[32px] border border-white/5 bg-gradient-to-b from-pink-500/10 to-transparent p-6 text-center shadow-md backdrop-blur-xl transition-all duration-300 hover:border-pink-500/20 active:scale-[0.99]"
       >
         <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-pink-500/20 text-pink-400 transition-transform duration-500 group-hover:scale-110">
-          <Heart size={28} className="animate-pulse fill-pink-500/40" />
+          <span aria-hidden="true" className="animate-pulse text-3xl">💖</span>
         </div>
 
         {viewMode === "days" ? (

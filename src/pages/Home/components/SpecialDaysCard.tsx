@@ -1,6 +1,6 @@
-import { Cake, CalendarDays, Heart, Plane, Plus, X } from "lucide-react";
 import { getCountdown } from "../../../utils/dateUtils";
 import type { IHomeData } from "../../../firebase/home.service";
+import EmojiIcon from "../../../components/common/EmojiIcon";
 interface Props {
   homeData: IHomeData | null;
   setIsModalOpen: (open: boolean) => void;
@@ -10,15 +10,15 @@ const SpecialDaysCard = ({ homeData, setIsModalOpen, onDeleteSpecialDay }: Props
   const getDayConfig = (type: "anniversary" | "birthday" | "valentine" | "travel") => {
     switch (type) {
       case "anniversary":
-        return { icon: <Heart size={14} className="fill-pink-400/20" />, colorClass: "text-pink-400 bg-pink-500/10 border-pink-500/10" };
+        return { icon: "💕", colorClass: "text-pink-400 bg-pink-500/10 border-pink-500/10" };
       case "birthday":
-        return { icon: <Cake size={14} />, colorClass: "text-amber-300 bg-amber-500/10 border-amber-500/10" };
+        return { icon: "🎂", colorClass: "text-amber-300 bg-amber-500/10 border-amber-500/10" };
       case "valentine":
-        return { icon: <Heart size={14} className="fill-red-400/30" />, colorClass: "text-red-400 bg-red-500/10 border-red-500/10" };
+        return { icon: "💝", colorClass: "text-red-400 bg-red-500/10 border-red-500/10" };
       case "travel":
-        return { icon: <Plane size={14} />, colorClass: "text-emerald-400 bg-emerald-500/10 border-emerald-500/10" };
+        return { icon: "✈️", colorClass: "text-emerald-400 bg-emerald-500/10 border-emerald-500/10" };
       default:
-        return { icon: <CalendarDays size={14} />, colorClass: "text-blue-400 bg-blue-500/10 border-blue-500/10" };
+        return { icon: "📅", colorClass: "text-blue-400 bg-blue-500/10 border-blue-500/10" };
     }
   };
   return (
@@ -26,7 +26,7 @@ const SpecialDaysCard = ({ homeData, setIsModalOpen, onDeleteSpecialDay }: Props
       <div className="flex flex-col rounded-2xl border border-white/5 bg-white/[0.02] p-4">
         <div className="flex items-center justify-between border-b border-white/5 pb-2">
           <div className="flex items-center gap-1.5 text-[11px] font-semibold text-white/40">
-            <CalendarDays size={12} className="text-pink-400" />
+            <EmojiIcon emoji="🗓️" className="text-sm" />
             <span>Mốc thời gian mong đợi ⏳</span>
           </div>
           <button
@@ -35,7 +35,7 @@ const SpecialDaysCard = ({ homeData, setIsModalOpen, onDeleteSpecialDay }: Props
             onClick={() => setIsModalOpen(true)}
             className="flex h-11 w-11 items-center justify-center rounded-md bg-white/5 text-white/70 transition-all hover:bg-pink-500/20 hover:text-pink-300 active:scale-95"
           >
-            <Plus size={18} />
+            <EmojiIcon emoji="➕" className="text-base" />
           </button>
         </div>
 
@@ -53,7 +53,7 @@ const SpecialDaysCard = ({ homeData, setIsModalOpen, onDeleteSpecialDay }: Props
                 >
                   <div className="flex min-w-0 flex-1 items-center gap-2.5 pr-2">
                     <div className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border ${config.colorClass}`}>
-                      {config.icon}
+                      <EmojiIcon emoji={config.icon} className="text-sm" />
                     </div>
                     <div className="flex min-w-0 flex-col">
                       <span title={day.title} className="line-clamp-2 break-words text-xs font-medium leading-snug text-white/90">
@@ -78,7 +78,7 @@ const SpecialDaysCard = ({ homeData, setIsModalOpen, onDeleteSpecialDay }: Props
                         onClick={() => onDeleteSpecialDay(day.id)}
                         className="flex h-11 w-11 items-center justify-center rounded-md text-white/60 transition-all hover:text-red-300 sm:h-8 sm:w-8 sm:text-white/40 sm:opacity-0 sm:group-hover:opacity-100"
                       >
-                        <X size={16} />
+                        <EmojiIcon emoji="✖️" className="text-xs" />
                       </button>
                     </div>
                   </div>

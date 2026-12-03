@@ -1,7 +1,7 @@
-import { CalendarDays, ChevronRight, Smile } from "lucide-react";
 import { moodList } from "../../../constant/variable";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import EmojiIcon from "../../../components/common/EmojiIcon";
 
 interface Props {
   partner: "Phuc" | "Linh";
@@ -49,7 +49,7 @@ const MoodCard = ({ partner, partnerStatus, myStatus, onSelectMood }: Props) => 
             }`}
           >
             <div className="flex items-center gap-1.5 text-[11px] text-white/40">
-              <Smile size={12} className={isMoodOpen ? "text-pink-400" : ""} />
+              <EmojiIcon emoji="🥰" className="text-sm" />
               <span>Tâm trạng của bạn:</span>
             </div>
             <span className="mt-1.5 truncate text-[13px] font-semibold text-amber-200">{myStatus?.mood || "🥰 Đặt trạng thái"}</span>
@@ -92,10 +92,10 @@ const MoodCard = ({ partner, partnerStatus, myStatus, onSelectMood }: Props) => 
           className="col-span-2 flex min-h-11 items-center justify-between rounded-xl border border-pink-400/10 bg-pink-500/[0.04] px-3 text-left text-xs font-medium text-pink-200/80 transition-colors hover:bg-pink-500/10"
         >
           <span className="flex items-center gap-2">
-            <CalendarDays size={15} />
+            <EmojiIcon emoji="📆" className="text-base" />
             Xem lịch tâm trạng tháng này
           </span>
-          <ChevronRight size={15} />
+          <EmojiIcon emoji="💌" className="text-sm" />
         </button>
       </div>
     </>

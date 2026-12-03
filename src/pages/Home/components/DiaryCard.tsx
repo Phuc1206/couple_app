@@ -1,6 +1,6 @@
-import { BookOpen, Sparkles } from "lucide-react";
 import { formatDate } from "../../../firebase/diary.service";
 import { useNavigate } from "react-router-dom";
+import EmojiIcon from "../../../components/common/EmojiIcon";
 
 interface Props {
   selectedDiaryDate: string;
@@ -30,7 +30,7 @@ const DiaryCard = ({
       <div className="flex flex-col rounded-2xl border border-white/5 bg-gradient-to-br from-amber-500/[0.03] to-pink-500/[0.03] p-4 shadow-md">
         <div className="flex items-center justify-between border-b border-white/5 pb-2">
           <div className="flex items-center gap-1.5 text-[11px] font-semibold text-white/40">
-            <Sparkles size={12} className="text-amber-300" />
+            <EmojiIcon emoji="✨" className="text-sm" />
             <span>Nhật ký khoảnh khắc hôm nay 📖</span>
           </div>
 
@@ -40,7 +40,7 @@ const DiaryCard = ({
             onClick={() => navigate("/diary")}
             className="flex min-h-11 items-center gap-1 rounded-md bg-pink-500/10 px-3 text-xs font-bold text-pink-300 transition-all hover:bg-pink-500/20 active:scale-95"
           >
-            <BookOpen size={10} />
+            <EmojiIcon emoji="📖" className="text-sm" />
             <span>Xem sổ 📖</span>
           </button>
         </div>

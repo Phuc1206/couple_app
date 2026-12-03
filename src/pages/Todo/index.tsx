@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useUserStore } from "../../store/userStore";
 // Thay đổi các hàm import từ file service mới
 import { ITodo, listenTodos, saveTodosToFirebase } from "../../firebase/todo.service";
-import { Calendar, Check, Plus, Trash2, GripVertical } from "lucide-react";
+import EmojiIcon from "../../components/common/EmojiIcon";
 // 🚀 IMPORT CÁC COMPONENT ĐỂ LÀM KÉO THẢ
 import { DragDropContext, Droppable, Draggable, DropResult } from "@hello-pangea/dnd";
 
@@ -86,7 +86,7 @@ const Todo = () => {
       {/* HEADER TÍNH NĂNG */}
       <div className="flex items-center gap-2 border-b border-white/5 pb-4">
         <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-pink-500/20 text-pink-400">
-          <Calendar size={16} />
+          <EmojiIcon emoji="🗓️" className="text-base" />
         </div>
         <div>
           <h3 className="text-sm font-semibold text-white/90">Our Love Plans 📝</h3>
@@ -120,7 +120,7 @@ const Todo = () => {
             disabled={!inputValue.trim() || isSaving}
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-pink-400/80 text-black shadow-md transition-all hover:bg-pink-400 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
           >
-            <Plus size={18} />
+            <EmojiIcon emoji="➕" className="text-base" />
           </button>
         </form>
       </div>
@@ -172,7 +172,7 @@ const Todo = () => {
                             aria-label={`Kéo để sắp xếp: ${todo.title}`}
                             className="flex h-11 w-11 shrink-0 cursor-grab items-center justify-center text-white/40 hover:text-white/80 active:cursor-grabbing"
                           >
-                            <GripVertical size={14} />
+                            <EmojiIcon emoji="🐾" className="text-base" />
                           </div>
 
                           {/* NÚT TÍCH CHỌN HOÀN THÀNH */}
@@ -193,7 +193,7 @@ const Todo = () => {
                                 todo.completed ? "border-pink-400 bg-pink-400 text-black" : "border-white/30"
                               }`}
                             >
-                              {todo.completed && <Check size={12} strokeWidth={3} />}
+                              {todo.completed && <span aria-hidden="true" className="text-[10px]">💖</span>}
                             </span>
                           </button>
 
@@ -220,7 +220,7 @@ const Todo = () => {
                           disabled={isSaving}
                           className="flex h-11 w-11 shrink-0 items-center justify-center text-white/40 transition-colors hover:text-red-400/80 disabled:cursor-wait"
                         >
-                          <Trash2 size={16} />
+                          <EmojiIcon emoji="🗑️" className="text-base" />
                         </button>
                       </div>
                     )}

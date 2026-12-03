@@ -1,6 +1,6 @@
-import { X } from "lucide-react";
 import type { FormEvent } from "react";
 import type { ISpecialDay } from "../../../firebase/home.service";
+import EmojiIcon from "../../../components/common/EmojiIcon";
 
 interface Props {
   setIsModalOpen: (open: boolean) => void;
@@ -36,7 +36,7 @@ const SpecialDayModal = ({ setIsModalOpen, newTitle, setNewTitle, newDate, setNe
               onClick={() => setIsModalOpen(false)}
               className="flex h-11 w-11 items-center justify-center text-white/60 hover:text-white"
             >
-              <X size={16} />
+              <EmojiIcon emoji="✖️" className="text-xs" />
             </button>
           </div>
 

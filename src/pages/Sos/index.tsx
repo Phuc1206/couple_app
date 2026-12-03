@@ -1,10 +1,10 @@
-import { ArrowLeft, Heart, Siren } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useUserStore } from "../../store/userStore";
 import { useEffect, useState } from "react";
 import { clearEmotionSignal, listenEmotionSignal, saveEmotionSignal } from "../../firebase/emotion.service";
 import LoveSOSCard from "../Home/components/LoveSOSCard";
 import LoveSOSModal from "../Home/components/LoveSOSModal";
+import EmojiIcon from "../../components/common/EmojiIcon";
 
 const Sos = () => {
   const navigate = useNavigate();
@@ -69,11 +69,11 @@ const Sos = () => {
             onClick={() => navigate(-1)}
             className="rounded-lg p-1 text-white/40 transition-all hover:bg-white/5 hover:text-white active:scale-95"
           >
-            <ArrowLeft size={16} />
+            <EmojiIcon emoji="⬅️" className="text-sm" />
           </button>
 
           <div className="flex items-center gap-1.5">
-            <Siren size={16} className="text-pink-400 drop-shadow-[0_0_8px_rgba(236,72,153,0.4)]" />
+            <EmojiIcon emoji="🚨" className="text-lg drop-shadow-[0_0_8px_rgba(236,72,153,0.4)]" />
             <span className="text-[14px] font-bold tracking-wide">LOVE SOS</span>
           </div>
         </div>
@@ -83,7 +83,7 @@ const Sos = () => {
           {/* LOADING */}
           {loading && (
             <div className="flex h-full flex-col items-center justify-center text-[12px] text-white/30">
-              <Heart size={18} className="mb-2 animate-spin text-pink-400" />
+              <EmojiIcon emoji="💗" className="mb-2 animate-pulse text-xl" />
               Đang kết nối cảm xúc của hai bạn...
             </div>
           )}
@@ -91,7 +91,7 @@ const Sos = () => {
           {/* EMPTY STATE */}
           {!loading && hasNoSignal && (
             <div className="flex flex-col items-center justify-center py-8 text-center text-white/30">
-              <Siren size={22} className="mb-2 animate-pulse text-pink-400/60" />
+              <EmojiIcon emoji="🚨" className="mb-2 animate-pulse text-2xl opacity-70" />
 
               <div className="text-sm font-medium text-white/40">Chưa có tín hiệu nào</div>
 
