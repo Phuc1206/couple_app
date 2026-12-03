@@ -1,9 +1,12 @@
 import { Outlet } from "react-router-dom";
 import BottomNav from "../components/common/BottomNav";
+import { isElectronRuntime } from "../utils/platform";
 
 export default function FloatingWindow() {
+  const isElectron = isElectronRuntime();
+
   return (
-    <div className="relative h-screen w-screen overflow-hidden text-white">
+    <div className={`relative min-h-dvh w-full overflow-x-hidden text-white ${isElectron ? "" : "bg-[#0d0809]"}`}>
       <div className="drag bg-black/0.01 absolute top-0 right-0 left-0 z-50 flex h-12 items-center justify-between px-4">
         <div className="pointer-events-auto h-full w-20" />
         <span className="font-sans text-[11px] font-medium tracking-[2px] text-white/30 select-none">MY LOVE</span>
@@ -12,14 +15,14 @@ export default function FloatingWindow() {
 
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,120,160,0.12),transparent_45%)]" />
 
-      <div className="relative z-10 h-full scrollbar-none px-5 pt-14 pb-32">
-        <div className="mx-auto flex min-h-full w-full max-w-[400px] flex-col">
+      <main className="relative z-10 min-h-dvh px-4 pt-14 pb-28 sm:px-5 sm:pb-32">
+        <div className="mx-auto flex min-h-full w-full max-w-[720px] flex-col">
           <Outlet />
         </div>
-      </div>
+      </main>
 
-      <div className="no-drag pointer-events-none absolute right-0 bottom-6 left-0 z-50 flex justify-center">
-        <div className="pointer-events-auto">
+      <div className="no-drag pointer-events-none fixed right-0 bottom-4 left-0 z-50 flex justify-center px-3 sm:bottom-6">
+        <div className="pointer-events-auto w-full max-w-[420px]">
           <BottomNav />
         </div>
       </div>

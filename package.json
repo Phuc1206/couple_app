@@ -5,9 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:web": "vite --mode web",
     "build": "tsc && vite build && electron-builder ",
+    "build:web": "tsc -p tsconfig.web.json && vite build --mode web",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "preview:web": "vite preview --mode web"
   },
   "dependencies": {
     "@hello-pangea/dnd": "^18.0.1",

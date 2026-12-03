@@ -62,7 +62,7 @@ const Sos = () => {
 
   return (
     <>
-      <div className="animate-fade-in relative flex h-[500px] w-[340px] flex-col bg-[#160c0e] p-2 text-white select-none">
+      <div className="animate-fade-in relative flex min-h-[500px] w-full flex-col bg-[#160c0e] p-2 text-white select-none">
         {/* HEADER */}
         <div className="mb-3 flex items-center gap-2 border-b border-white/5 pb-3">
           <button

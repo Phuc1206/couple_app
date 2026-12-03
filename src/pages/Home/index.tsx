@@ -192,8 +192,8 @@ export default function Home() {
     await clearEmotionSignal(currentUser);
   };
   return (
-    <div className="relative flex h-[500px] w-[340px] items-center justify-center">
-      <div className="flex h-full min-h-0 w-full scrollbar-none flex-col space-y-4 overflow-y-auto pr-1 select-none">
+    <div className="relative w-full">
+      <div className="flex w-full flex-col space-y-4 pr-1 select-none">
         {/* 1. BỘ ĐẾM NGÀY YÊU NHAU */}
         <LoveCounterCard viewMode={viewMode} setViewMode={toggleView} loveTime={loveTime} loveTimeDetailed={loveTimeDetailed} />
 

@@ -25,3 +25,6 @@ dist-ssr
 *.sw?
 
 .ENV
+
+# Git Auto Commit Generator learned data
+.git-auto-commit/

@@ -66,8 +66,7 @@ const Todo = () => {
   };
 
   return (
-    /* Khung ngoài w-[340px] h-[500px] khít khịt lòng cửa sổ Electron giống như hộp chat */
-    <div className="flex h-[500px] w-[340px] flex-col overflow-hidden rounded-[32px] border border-white/5 bg-[#12080a]/60 p-5 shadow-[0_24px_80px_rgba(0,0,0,0.8)] backdrop-blur-3xl">
+    <div className="flex min-h-[500px] w-full flex-col overflow-hidden rounded-[32px] border border-white/5 bg-[#12080a]/60 p-5 shadow-[0_24px_80px_rgba(0,0,0,0.8)] backdrop-blur-3xl">
       {/* HEADER TÍNH NĂNG */}
       <div className="flex items-center gap-2 border-b border-white/5 pb-4">
         <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-pink-500/20 text-pink-400">

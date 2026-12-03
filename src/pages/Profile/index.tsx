@@ -1,11 +1,37 @@
-import { User, Heart } from "lucide-react";
+import { useState } from "react";
+import { User, Heart, Bell } from "lucide-react";
 import { useUserStore } from "../../store/userStore";
+import {
+  getLoveNotificationStatus,
+  requestLoveNotificationPermission,
+  type LoveNotificationPermissionResult,
+  type LoveNotificationStatus
+} from "../../utils/notification";
 
 export default function Profile() {
   const { currentUser, setCurrentUser } = useUserStore();
+  const [notificationStatus, setNotificationStatus] = useState<LoveNotificationStatus>(getLoveNotificationStatus);
+  const [permissionError, setPermissionError] = useState(false);
+
+  const handleEnableNotifications = async () => {
+    const result: LoveNotificationPermissionResult = await requestLoveNotificationPermission();
+    setPermissionError(result === "error");
+    if (result !== "error") setNotificationStatus(result);
+  };
+
+  const notificationMessage =
+    notificationStatus === "granted"
+      ? "Thông báo trình duyệt đã được bật."
+      : notificationStatus === "denied"
+        ? "Thông báo đang bị chặn. Hãy cho phép trong cài đặt trình duyệt."
+        : notificationStatus === "unsupported"
+          ? "Trình duyệt này không hỗ trợ thông báo."
+          : permissionError
+            ? "Không thể xin quyền thông báo. Hãy kiểm tra cài đặt trình duyệt và kết nối an toàn HTTPS."
+            : "Bật thông báo để nhận tin nhắn và cập nhật khi đang mở web.";
 
   return (
-    <div className="animate-fade-in flex h-[500px] w-[340px] flex-col items-center justify-center rounded-[32px] border border-white/5 bg-[#12080a]/60 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.8)] backdrop-blur-3xl">
+    <div className="animate-fade-in flex min-h-[500px] w-full flex-col items-center justify-center rounded-[32px] border border-white/5 bg-[#12080a]/60 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.8)] backdrop-blur-3xl">
       <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-pink-500/10 text-pink-400">
         <User size={32} />
       </div>
@@ -47,6 +73,24 @@ export default function Profile() {
           {currentUser === "Linh" && <Heart size={14} className="fill-pink-400 text-pink-400" />}
         </button>
       </div>
+
+      {notificationStatus !== "electron" && (
+        <section className="mt-6 w-full rounded-2xl border border-white/5 bg-white/[0.03] p-4">
+          <div className="flex items-center gap-2 text-sm font-medium text-white/80">
+            <Bell size={16} className="text-pink-400" />
+            Thông báo trên web
+          </div>
+          <p className="mt-2 text-xs leading-relaxed text-white/45">{notificationMessage}</p>
+          {notificationStatus === "default" && (
+            <button
+              onClick={handleEnableNotifications}
+              className="mt-3 rounded-full border border-pink-400/30 bg-pink-500/20 px-4 py-2 text-xs font-medium text-pink-200 transition-colors hover:bg-pink-500/30"
+            >
+              Bật thông báo
+            </button>
+          )}
+        </section>
+      )}
     </div>
   );
 }
