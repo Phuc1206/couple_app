@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useRef } from "react";
 import { RouterProvider } from "react-router-dom";
 import { usePresence } from "../hooks/usePresence";
@@ -8,10 +7,16 @@ import { useUserStore } from "../store/userStore"; // Trỏ đúng đường d�
 // Firebase imports
 import { doc, onSnapshot } from "firebase/firestore";
 import { db } from "../firebase/config"; // Trỏ đúng đường dẫn config firebase của bạn
-import { sendLoveNotification } from "../utils/notification";
+import { registerLoveNotificationServiceWorker, sendLoveNotification } from "../utils/notification";
 
 function App() {
   usePresence();
+
+  useEffect(() => {
+    void registerLoveNotificationServiceWorker().catch((error) => {
+      console.error("Could not register notification service worker:", error);
+    });
+  }, []);
 
   const currentUser = useUserStore((state) => state.currentUser);
   const partner: "Phuc" | "Linh" = currentUser === "Phuc" ? "Linh" : "Phuc";
@@ -132,7 +137,6 @@ function App() {
     return () => {
       unsubscribeHome();
       unsubscribeDiary();
-      // unsubscribeChat();
     };
   }, [currentUser, partner]);
 

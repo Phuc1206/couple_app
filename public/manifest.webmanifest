@@ -9,13 +9,13 @@
   "theme_color": "#0d0809",
   "icons": [
     {
-      "src": "./love-letter-192.png",
+      "src": "./home-screen-icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./love-letter.png",
+      "src": "./home-screen-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

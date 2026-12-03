@@ -13,11 +13,6 @@ const items = [
     label: "DIARY",
     path: "/diary"
   },
-  // {
-  //   icon: MessageCircle,
-  //   label: "CHAT",
-  //   path: "/chat"
-  // },
   {
     icon: Siren,
     label: "SOS",
@@ -41,18 +36,19 @@ export default function BottomNav() {
   const location = useLocation();
 
   return (
-    <div className="flex w-full justify-center">
+    <nav aria-label="Điều hướng chính" className="flex w-full justify-center">
       <div className="relative flex w-full items-center justify-between rounded-[40px] border border-white/10 bg-white/5 px-4 py-3 shadow-[0_8px_40px_rgba(0,0,0,0.45)] backdrop-blur-3xl before:pointer-events-none before:absolute before:inset-0 before:rounded-[40px] before:bg-gradient-to-br before:from-white/10 before:to-transparent sm:px-6 sm:py-5">
-        {items.map((item, index) => {
+        {items.map((item) => {
           const Icon = item.icon;
 
           const isActive = location.pathname === item.path;
 
           return (
             <button
-              key={index}
+              key={item.path}
               onClick={() => navigate(item.path)}
-              className="group no-drag relative flex flex-col items-center gap-2 transition-all duration-300"
+              aria-current={isActive ? "page" : undefined}
+              className="group no-drag relative flex min-h-11 min-w-11 flex-1 flex-col items-center justify-center gap-1 transition-all duration-300"
             >
               <Icon
                 size={20}
@@ -78,6 +74,6 @@ export default function BottomNav() {
           );
         })}
       </div>
-    </div>
+    </nav>
   );
 }

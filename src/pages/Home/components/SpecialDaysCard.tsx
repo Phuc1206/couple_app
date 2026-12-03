@@ -1,7 +1,8 @@
 import { Cake, CalendarDays, Heart, Plane, Plus, X } from "lucide-react";
 import { getCountdown } from "../../../utils/dateUtils";
+import type { IHomeData } from "../../../firebase/home.service";
 interface Props {
-  homeData: any;
+  homeData: IHomeData | null;
   setIsModalOpen: (open: boolean) => void;
   onDeleteSpecialDay: (id: string) => void;
 }
@@ -29,16 +30,18 @@ const SpecialDaysCard = ({ homeData, setIsModalOpen, onDeleteSpecialDay }: Props
             <span>Mốc thời gian mong đợi ⏳</span>
           </div>
           <button
+            type="button"
+            aria-label="Thêm ngày đặc biệt"
             onClick={() => setIsModalOpen(true)}
-            className="flex h-5 w-5 items-center justify-center rounded-md bg-white/5 text-white/60 transition-all hover:bg-pink-500/20 hover:text-pink-400 active:scale-95"
+            className="flex h-11 w-11 items-center justify-center rounded-md bg-white/5 text-white/70 transition-all hover:bg-pink-500/20 hover:text-pink-300 active:scale-95"
           >
-            <Plus size={12} />
+            <Plus size={18} />
           </button>
         </div>
 
         <div className="mt-3 max-h-[160px] scrollbar-none space-y-2 overflow-y-auto">
           {homeData?.specialDays && homeData.specialDays.length > 0 ? (
-            homeData.specialDays.map((day: any) => {
+            homeData.specialDays.map((day) => {
               const config = getDayConfig(day.type);
               const isRecurring = day.type !== "travel";
               const countdownText = getCountdown(day.date, isRecurring);
@@ -52,14 +55,10 @@ const SpecialDaysCard = ({ homeData, setIsModalOpen, onDeleteSpecialDay }: Props
                     <div className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border ${config.colorClass}`}>
                       {config.icon}
                     </div>
-                    <div className="group/tooltip relative flex min-w-0 flex-col">
-                      {/* 🚀 TOOLTIP CHỮ TỰ CHẾ BẰNG TAILWIND (SẼ HIỆN KHI HOVER) */}
-                      <div className="pointer-events-none absolute top-full left-0 z-50 mb-1 max-w-[200px] scale-95 rounded-lg border border-white/10 bg-neutral-900/95 px-2 py-1 text-[10px] break-words whitespace-normal text-white/90 opacity-0 shadow-xl transition-all duration-200 group-hover/tooltip:pointer-events-auto group-hover/tooltip:scale-100 group-hover/tooltip:opacity-100">
+                    <div className="flex min-w-0 flex-col">
+                      <span title={day.title} className="line-clamp-2 break-words text-xs font-medium leading-snug text-white/90">
                         {day.title}
-                      </div>
-
-                      {/* Chữ hiển thị gốc của bạn */}
-                      <span className="truncate text-[12px] font-medium text-white/90">{day.title}</span>
+                      </span>
                       <span className="text-[9px] text-white/30">
                         {new Date(day.date).toLocaleDateString("vi-VN", { month: "short", day: "numeric", year: "numeric" })}
                       </span>
@@ -74,10 +73,12 @@ const SpecialDaysCard = ({ homeData, setIsModalOpen, onDeleteSpecialDay }: Props
                     </span>
                     <div className="flex h-5 w-5 items-center justify-center">
                       <button
+                        type="button"
+                        aria-label={`Xóa ngày đặc biệt ${day.title}`}
                         onClick={() => onDeleteSpecialDay(day.id)}
-                        className="rounded-md p-1 text-white/20 opacity-0 transition-all group-hover:opacity-100 hover:text-red-400"
+                        className="flex h-11 w-11 items-center justify-center rounded-md text-white/60 transition-all hover:text-red-300 sm:h-8 sm:w-8 sm:text-white/40 sm:opacity-0 sm:group-hover:opacity-100"
                       >
-                        <X size={12} />
+                        <X size={16} />
                       </button>
                     </div>
                   </div>

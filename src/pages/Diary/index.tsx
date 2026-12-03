@@ -9,6 +9,7 @@ export default function Diary() {
   const navigate = useNavigate();
   const currentUser = useUserStore((state) => state.currentUser);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [diaries, setDiaries] = useState<IDiaryTimelineItem[]>([]);
 
   useEffect(() => {
@@ -18,6 +19,7 @@ export default function Diary() {
         setDiaries(data);
       } catch (error) {
         console.error("Lỗi khi đọc sổ nhật ký:", error);
+        setLoadError(true);
       } finally {
         setLoading(false);
       }
@@ -32,11 +34,12 @@ export default function Diary() {
   };
 
   return (
-    <div className="animate-fade-in relative flex min-h-[500px] w-full flex-col bg-[#160c0e] p-4 text-white select-none">
+    <div className="animate-fade-in relative flex min-h-[500px] w-full flex-col bg-[#160c0e] p-4 text-white">
       {/* 🚀 HEADER TRANG */}
       <div className="flex items-center gap-2 border-b border-white/5 pb-3">
         <button
           onClick={() => navigate(-1)} // Bấm quay lại trang Home cũ
+          aria-label="Quay lại"
           className="rounded-lg p-1 text-white/40 transition-all hover:bg-white/5 hover:text-white active:scale-95"
         >
           <ArrowLeft size={16} />
@@ -53,6 +56,10 @@ export default function Diary() {
           <div className="flex h-full items-center justify-center text-[12px] text-white/30">
             <Heart size={16} className="mr-2 animate-spin text-pink-400" />
             Đang lật mở từng trang kỷ niệm...
+          </div>
+        ) : loadError ? (
+          <div role="alert" className="flex h-full items-center justify-center p-4 text-center text-sm text-red-200/80">
+            Không tải được sổ kỷ niệm. Hãy kiểm tra kết nối rồi tải lại trang.
           </div>
         ) : diaries.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center p-4 text-center text-white/30">

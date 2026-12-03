@@ -1,6 +1,5 @@
 import { Heart } from "lucide-react";
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
 interface Props {
   viewMode: "days" | "seconds";
   setViewMode: () => void;
@@ -12,6 +11,8 @@ const LoveCounterCard = ({ viewMode, setViewMode, loveTime, loveTimeDetailed }: 
   return (
     <>
       <button
+        type="button"
+        aria-label={viewMode === "days" ? "Chuyển sang bộ đếm thời gian" : "Chuyển sang bộ đếm ngày yêu nhau"}
         onClick={setViewMode}
         className="group relative flex w-full flex-col items-center justify-center rounded-[32px] border border-white/5 bg-gradient-to-b from-pink-500/10 to-transparent p-6 text-center shadow-md backdrop-blur-xl transition-all duration-300 hover:border-pink-500/20 active:scale-[0.99]"
       >
@@ -44,8 +45,8 @@ const LoveCounterCard = ({ viewMode, setViewMode, loveTime, loveTimeDetailed }: 
           </div>
         )}
 
-        <span className="absolute bottom-2 text-[8px] tracking-wider text-white/10 uppercase opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-          Click để đổi chế độ xem 🔄
+        <span className="mt-3 text-[11px] text-white/50">
+          Chạm để đổi chế độ xem 🔄
         </span>
       </button>
     </>

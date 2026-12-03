@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { User, Heart, Bell } from "lucide-react";
 import { useUserStore } from "../../store/userStore";
 import {
   getLoveNotificationStatus,
   requestLoveNotificationPermission,
+  sendLoveNotification,
   type LoveNotificationPermissionResult,
   type LoveNotificationStatus
 } from "../../utils/notification";
@@ -12,23 +13,50 @@ export default function Profile() {
   const { currentUser, setCurrentUser } = useUserStore();
   const [notificationStatus, setNotificationStatus] = useState<LoveNotificationStatus>(getLoveNotificationStatus);
   const [permissionError, setPermissionError] = useState(false);
+  const [notificationFeedback, setNotificationFeedback] = useState("");
 
   const handleEnableNotifications = async () => {
     const result: LoveNotificationPermissionResult = await requestLoveNotificationPermission();
     setPermissionError(result === "error");
-    if (result !== "error") setNotificationStatus(result);
+    if (result !== "error") setNotificationStatus(getLoveNotificationStatus());
   };
+
+  const handleTestNotification = async () => {
+    setNotificationFeedback("Đang gửi thông báo thử...");
+    const result = await sendLoveNotification("Nếu bạn thấy thông báo này thì web đã gửi thành công 💖");
+    const messages = {
+      sent: "Đã gửi thông báo thử. Nếu chưa thấy, hãy kiểm tra chế độ Tập trung và cài đặt thông báo của trình duyệt.",
+      unsupported: "Trình duyệt này không hỗ trợ thông báo hệ thống.",
+      insecure: "Thông báo cần mở trang web bằng HTTPS hoặc localhost.",
+      "permission-denied": "Quyền thông báo chưa được cấp. Hãy bật quyền trong cài đặt trình duyệt.",
+      error: "Không gửi được thông báo. Hãy kiểm tra cài đặt trình duyệt và thử lại."
+    } satisfies Record<Awaited<ReturnType<typeof sendLoveNotification>>, string>;
+    setNotificationFeedback(messages[result]);
+  };
+
+  useEffect(() => {
+    const refreshStatus = () => setNotificationStatus(getLoveNotificationStatus());
+    window.addEventListener("focus", refreshStatus);
+    document.addEventListener("visibilitychange", refreshStatus);
+
+    return () => {
+      window.removeEventListener("focus", refreshStatus);
+      document.removeEventListener("visibilitychange", refreshStatus);
+    };
+  }, []);
 
   const notificationMessage =
     notificationStatus === "granted"
-      ? "Thông báo trình duyệt đã được bật."
+      ? "Quyền thông báo đã được cấp. Thông báo hoạt động khi app đang mở; trình duyệt có thể tạm ngưng khi app chạy nền."
       : notificationStatus === "denied"
-        ? "Thông báo đang bị chặn. Hãy cho phép trong cài đặt trình duyệt."
+        ? "Thông báo đang bị chặn. Hãy cho phép trong cài đặt trang web của trình duyệt rồi quay lại đây."
         : notificationStatus === "unsupported"
-          ? "Trình duyệt này không hỗ trợ thông báo."
+          ? "Trình duyệt này không hỗ trợ thông báo. Trên iPhone, hãy thêm app vào Màn hình chính và dùng iOS 16.4 trở lên."
+          : notificationStatus === "insecure"
+            ? "Thông báo chỉ hoạt động trên HTTPS hoặc localhost."
           : permissionError
             ? "Không thể xin quyền thông báo. Hãy kiểm tra cài đặt trình duyệt và kết nối an toàn HTTPS."
-            : "Bật thông báo để nhận tin nhắn và cập nhật khi đang mở web.";
+            : "Bật thông báo để nhận cập nhật khi đang mở web.";
 
   return (
     <div className="animate-fade-in flex min-h-[500px] w-full flex-col items-center justify-center rounded-[32px] border border-white/5 bg-[#12080a]/60 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.8)] backdrop-blur-3xl">
@@ -83,12 +111,23 @@ export default function Profile() {
           <p className="mt-2 text-xs leading-relaxed text-white/45">{notificationMessage}</p>
           {notificationStatus === "default" && (
             <button
+              type="button"
               onClick={handleEnableNotifications}
-              className="mt-3 rounded-full border border-pink-400/30 bg-pink-500/20 px-4 py-2 text-xs font-medium text-pink-200 transition-colors hover:bg-pink-500/30"
+              className="mt-3 min-h-11 rounded-full border border-pink-400/30 bg-pink-500/20 px-4 py-2 text-xs font-medium text-pink-200 transition-colors hover:bg-pink-500/30"
             >
               Bật thông báo
             </button>
           )}
+          {notificationStatus === "granted" && (
+            <button
+              type="button"
+              onClick={handleTestNotification}
+              className="mt-3 min-h-11 rounded-full border border-pink-400/30 bg-pink-500/20 px-4 py-2 text-xs font-medium text-pink-200 transition-colors hover:bg-pink-500/30"
+            >
+              Gửi thông báo thử
+            </button>
+          )}
+          {notificationFeedback && <p className="mt-2 text-xs leading-relaxed text-white/60" role="status">{notificationFeedback}</p>}
         </section>
       )}
     </div>

@@ -1,11 +1,10 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useState } from "react";
 import { useUserStore } from "../../store/userStore";
 import { listenTodos, ITodo } from "../../firebase/todo.service";
 import { listenHomeData, updateWidgetText, updateMyMood, updateSpecialDays, IHomeData, ISpecialDay } from "../../firebase/home.service";
 import { calculateLoveDays, calculateLoveTimeDetailed } from "../../utils/dateUtils";
 import { formatDate, getDiary, saveDiary } from "../../firebase/diary.service";
-import { anniversaryDate } from "../../constant/variable";
+import { anniversaryDate, dailyMoodOptions } from "../../constant/variable";
 import { clearEmotionSignal, saveEmotionSignal, subscribeEmotionSignal, subscribeMySignal } from "../../firebase/emotion.service";
 import LoveCounterCard from "./components/LoveCounterCard";
 import MoodCard from "./components/MoodCard";
@@ -16,6 +15,11 @@ import DiaryCard from "./components/DiaryCard";
 import SpecialDayModal from "./components/SpecialDayModal";
 import LoveSOSCard from "./components/LoveSOSCard";
 import LoveSOSModal from "./components/LoveSOSModal";
+
+type ActionFeedback = {
+  state: "pending" | "success" | "error";
+  text: string;
+};
 
 export default function Home() {
   const currentUser = useUserStore((state) => state.currentUser);
@@ -41,6 +45,7 @@ export default function Home() {
   const [diaryLove, setDiaryLove] = useState("");
   const [selectedDiaryDate, setSelectedDiaryDate] = useState(formatDate());
   const [isDiarySaved, setIsDiarySaved] = useState(false);
+  const [actionFeedback, setActionFeedback] = useState<ActionFeedback | null>(null);
 
   // 🚀 STATE QUẢN LÝ MENU CHỌN TÂM TRẠNG
 
@@ -81,25 +86,30 @@ export default function Home() {
     }, intervalTime);
 
     return () => clearInterval(timer);
-  }, [viewMode, anniversaryDate]);
+  }, [viewMode]);
 
   // Tự động load lại xem hôm nay mình đã viết nhật ký chưa
   useEffect(() => {
     const loadDiary = async () => {
-      const data = await getDiary(currentUser, selectedDiaryDate);
+      try {
+        const data = await getDiary(currentUser, selectedDiaryDate);
 
-      if (data) {
-        setDiaryNote(data.note);
-        setDiaryLove(data.whatILove);
-        setIsDiarySaved(true);
-      } else {
-        setDiaryNote("");
-        setDiaryLove("");
-        setIsDiarySaved(false);
+        if (data) {
+          setDiaryNote(data.note);
+          setDiaryLove(data.whatILove);
+          setIsDiarySaved(true);
+        } else {
+          setDiaryNote("");
+          setDiaryLove("");
+          setIsDiarySaved(false);
+        }
+      } catch (error) {
+        console.error("Could not load diary entry:", error);
+        setActionFeedback({ state: "error", text: "Không tải được nhật ký ngày đã chọn." });
       }
     };
 
-    loadDiary();
+    void loadDiary();
   }, [currentUser, selectedDiaryDate]);
   useEffect(() => {
     const unsubTodos = listenTodos((data) => setTodos(data));
@@ -116,33 +126,51 @@ export default function Home() {
       unsubHome();
     };
   }, [isEditingWidget]);
-  const handleSaveDiary = async () => {
-    await saveDiary(currentUser, selectedDiaryDate, {
-      mood: myStatus?.mood || "🥰 Bình thường",
-      note: diaryNote,
-      whatILove: diaryLove
-    });
-    setIsDiarySaved(true);
-    alert("Đã lưu lại khoảnh khắc hôm nay! ❤️");
+  const runAction = async (successText: string, errorText: string, action: () => Promise<void>) => {
+    setActionFeedback({ state: "pending", text: "Đang lưu thay đổi..." });
+    try {
+      await action();
+      setActionFeedback({ state: "success", text: successText });
+    } catch (error) {
+      console.error(errorText, error);
+      setActionFeedback({ state: "error", text: errorText });
+    }
   };
+
+  const handleSaveDiary = () =>
+    runAction(
+      "Đã lưu khoảnh khắc hôm nay ❤️",
+      "Không lưu được nhật ký. Hãy thử lại.",
+      async () => {
+        await saveDiary(currentUser, selectedDiaryDate, {
+          mood: myStatus?.mood || "🥰 Bình thường",
+          note: diaryNote,
+          whatILove: diaryLove
+        });
+        setIsDiarySaved(true);
+      }
+    );
+
   const partnerStatus = homeData ? (partner === "Phuc" ? homeData.phucStatus : homeData.linhStatus) : null;
   const myStatus = homeData ? (currentUser === "Phuc" ? homeData.phucStatus : homeData.linhStatus) : null;
 
-  const handleSaveWidget = async () => {
-    await updateWidgetText(widgetInput, currentUser);
-    setIsEditingWidget(false);
-  };
+  const handleSaveWidget = () =>
+    runAction("Đã cập nhật lời nhắn.", "Không cập nhật được lời nhắn. Hãy thử lại.", async () => {
+      await updateWidgetText(widgetInput, currentUser);
+      setIsEditingWidget(false);
+    });
 
-  const handleSelectMood = async (selectedMood: string) => {
-    await updateMyMood(currentUser, selectedMood);
-  };
+  const handleSelectMood = (selectedMood: (typeof dailyMoodOptions)[number]) =>
+    runAction("Đã lưu tâm trạng hôm nay.", "Không cập nhật được tâm trạng. Hãy thử lại.", () =>
+      updateMyMood(currentUser, `${selectedMood.emoji} ${selectedMood.label}`, formatDate(), selectedMood.id)
+    );
 
   const handleAddSpecialDay = async () => {
     if (!newTitle.trim() || !newDate) return;
 
     const newDay: ISpecialDay = {
       id: crypto.randomUUID(),
-      title: newTitle,
+      title: newTitle.trim(),
       date: newDate,
       type: newType
     };
@@ -150,36 +178,39 @@ export default function Home() {
     const currentDays = homeData?.specialDays || [];
     const updatedDays = [...currentDays, newDay];
 
-    await updateSpecialDays(updatedDays);
-
-    setNewTitle("");
-    setNewDate("");
-    setNewType("anniversary");
-    setIsModalOpen(false);
+    await runAction("Đã thêm ngày đặc biệt.", "Không thêm được ngày đặc biệt. Hãy thử lại.", async () => {
+      await updateSpecialDays(updatedDays);
+      setNewTitle("");
+      setNewDate("");
+      setNewType("anniversary");
+      setIsModalOpen(false);
+    });
   };
 
-  const handleDeleteSpecialDay = async (idToXoa: string) => {
+  const handleDeleteSpecialDay = (idToXoa: string) => {
     const currentDays = homeData?.specialDays || [];
     const updatedDays = currentDays.filter((day) => day.id !== idToXoa);
-    await updateSpecialDays(updatedDays);
+    return runAction("Đã xóa ngày đặc biệt.", "Không xóa được ngày đặc biệt. Hãy thử lại.", () => updateSpecialDays(updatedDays));
   };
+
   const handleSaveSignal = async () => {
-    await saveEmotionSignal(currentUser, {
-      emotion,
-      reasons,
-      needs,
-      level,
-      message,
-      updatedAt: new Date().toISOString()
+    await runAction("Đã gửi tín hiệu cảm xúc.", "Không gửi được tín hiệu. Hãy thử lại.", async () => {
+      await saveEmotionSignal(currentUser, {
+        emotion,
+        reasons,
+        needs,
+        level,
+        message,
+        updatedAt: new Date().toISOString()
+      });
+
+      setEmotion("");
+      setReasons([]);
+      setNeeds([]);
+      setLevel(2);
+      setMessage("");
+      setIsSignalOpen(false);
     });
-
-    setEmotion("");
-    setReasons([]);
-    setNeeds([]);
-    setLevel(2);
-    setMessage("");
-
-    setIsSignalOpen(false);
   };
   const toggleView = () => {
     if (viewMode === "days") {
@@ -188,12 +219,26 @@ export default function Home() {
       setViewMode("days");
     }
   };
-  const handleDeleteEmotion = async () => {
-    await clearEmotionSignal(currentUser);
-  };
+  const handleDeleteEmotion = () =>
+    runAction("Tín hiệu đã được xóa.", "Không xóa được tín hiệu. Hãy thử lại.", () => clearEmotionSignal(currentUser));
   return (
     <div className="relative w-full">
-      <div className="flex w-full flex-col space-y-4 pr-1 select-none">
+      {actionFeedback && (
+        <p
+          role={actionFeedback.state === "error" ? "alert" : "status"}
+          aria-live="polite"
+          className={`app-feedback fixed inset-x-4 z-[10000] mx-auto max-w-lg rounded-xl border px-3 py-2 text-sm shadow-lg backdrop-blur-xl ${
+            actionFeedback.state === "error"
+              ? "border-red-400/20 bg-red-500/10 text-red-200"
+              : actionFeedback.state === "success"
+                ? "border-emerald-400/20 bg-emerald-500/10 text-emerald-200"
+                : "border-white/10 bg-white/5 text-white/60"
+          }`}
+        >
+          {actionFeedback.text}
+        </p>
+      )}
+      <div className="flex w-full flex-col space-y-4 pr-1">
         {/* 1. BỘ ĐẾM NGÀY YÊU NHAU */}
         <LoveCounterCard viewMode={viewMode} setViewMode={toggleView} loveTime={loveTime} loveTimeDetailed={loveTimeDetailed} />
 

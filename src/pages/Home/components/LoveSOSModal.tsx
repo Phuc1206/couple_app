@@ -48,16 +48,28 @@ const LoveSOSModal = ({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-[340px] rounded-3xl border border-white/10 bg-[#171717]/95 p-5">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="love-sos-title"
+        onKeyDown={(event) => event.key === "Escape" && onClose()}
+        className="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-white/10 bg-[#171717]/95 p-5"
+      >
         <div className="mb-5 flex items-center justify-between">
-          <button onClick={() => step > 1 && setStep(step - 1)} className={`${step === 1 && "invisible"}`}>
+          <button
+            type="button"
+            aria-label="Quay lại bước trước"
+            disabled={step === 1}
+            onClick={() => setStep((currentStep) => Math.max(1, currentStep - 1))}
+            className="flex h-11 w-11 items-center justify-center text-white/70 disabled:invisible"
+          >
             <ChevronLeft size={18} />
           </button>
 
-          <h2 className="text-lg font-bold">🚨 LOVE SOS</h2>
+          <h2 id="love-sos-title" className="text-lg font-bold">🚨 LOVE SOS</h2>
 
-          <button onClick={onClose}>
+          <button type="button" aria-label="Đóng" onClick={onClose} className="flex h-11 w-11 items-center justify-center text-white/70">
             <X size={18} />
           </button>
         </div>
@@ -72,11 +84,13 @@ const LoveSOSModal = ({
               {emotions.map((item) => (
                 <button
                   key={item.id}
+                  type="button"
                   onClick={() => {
                     setEmotion(item.id);
                     setStep(2);
                   }}
-                  className={`rounded-2xl p-4 transition ${emotion === item.id ? "bg-pink-500 text-black" : "bg-white/5"}`}
+                  aria-pressed={emotion === item.id}
+                  className={`min-h-20 rounded-2xl p-3 transition ${emotion === item.id ? "bg-pink-400 text-black" : "bg-white/5 text-white"}`}
                 >
                   <div className="text-2xl">{item.emoji}</div>
 
@@ -97,17 +111,19 @@ const LoveSOSModal = ({
               {Object.entries(reasonMap).map(([key, label]) => (
                 <button
                   key={key}
+                  type="button"
                   onClick={() => {
                     setReasons((prev) => (prev.includes(key) ? prev.filter((i) => i !== key) : [...prev, key]));
                   }}
-                  className={`rounded-full px-3 py-2 text-xs ${reasons.includes(key) ? "bg-pink-500 text-black" : "bg-white/5"}`}
+                  aria-pressed={reasons.includes(key)}
+                  className={`min-h-11 rounded-full px-4 py-2 text-sm ${reasons.includes(key) ? "bg-pink-400 text-black" : "bg-white/5 text-white"}`}
                 >
                   {label as string}
                 </button>
               ))}
             </div>
 
-            <button onClick={() => setStep(3)} className="mt-6 w-full rounded-2xl bg-pink-500 py-3 text-black">
+            <button type="button" onClick={() => setStep(3)} className="mt-6 min-h-11 w-full rounded-2xl bg-pink-400 py-3 font-semibold text-black">
               Tiếp
             </button>
           </>
@@ -123,17 +139,19 @@ const LoveSOSModal = ({
               {Object.entries(needMap).map(([key, label]) => (
                 <button
                   key={key}
+                  type="button"
                   onClick={() => {
                     setNeeds((prev) => (prev.includes(key) ? prev.filter((i) => i !== key) : [...prev, key]));
                   }}
-                  className={`rounded-full px-3 py-2 text-xs ${needs.includes(key) ? "bg-pink-500 text-black" : "bg-white/5"}`}
+                  aria-pressed={needs.includes(key)}
+                  className={`min-h-11 rounded-full px-4 py-2 text-sm ${needs.includes(key) ? "bg-pink-400 text-black" : "bg-white/5 text-white"}`}
                 >
                   {label as string}
                 </button>
               ))}
             </div>
 
-            <button onClick={() => setStep(4)} className="mt-6 w-full rounded-2xl bg-pink-500 py-3 text-black">
+            <button type="button" onClick={() => setStep(4)} className="mt-6 min-h-11 w-full rounded-2xl bg-pink-400 py-3 font-semibold text-black">
               Tiếp
             </button>
           </>
@@ -148,11 +166,13 @@ const LoveSOSModal = ({
             <textarea
               value={message}
               onChange={(e) => setMessage(e.target.value)}
+              aria-label="Lời nhắn kèm tín hiệu SOS"
+              maxLength={500}
               placeholder="Ví dụ: Hôm nay em hơi mệt, chỉ cần anh ôm em một cái thôi."
-              className="h-28 w-full rounded-2xl bg-black/30 p-4 outline-none"
+              className="min-h-28 w-full resize-y rounded-2xl border border-white/10 bg-black/30 p-4 text-sm text-white outline-none placeholder:text-white/40"
             />
 
-            <button onClick={onSave} className="mt-5 w-full rounded-2xl bg-red-500 py-3 font-semibold">
+            <button type="button" onClick={onSave} className="mt-5 min-h-11 w-full rounded-2xl bg-red-500 py-3 font-semibold text-white">
               🚨 Gửi tín hiệu
             </button>
           </>

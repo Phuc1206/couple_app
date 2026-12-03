@@ -26,7 +26,7 @@ npm run build:web
 npm run preview:web
 ```
 
-Deploy nội dung `dist/` lên static hosting có HTTPS. Router dùng URL hash nên không cần cấu hình rewrite đường dẫn. Thông báo trình duyệt có thể bật trong trang Profile; trình duyệt cần hỗ trợ Notifications và cấp quyền. Thông báo chỉ hoạt động khi trang web đang mở.
+Deploy nội dung `dist/` lên static hosting có HTTPS. Router dùng URL hash nên không cần cấu hình rewrite đường dẫn. Thông báo trình duyệt có thể bật và gửi thử trong trang Profile; web cần HTTPS, service worker được đăng ký tự động và quyền thông báo đã được cấp. Hiện thông báo phát sinh từ đồng bộ Firebase khi app đang mở; chưa có push server để gửi khi app đã đóng. Trên iPhone cần thêm app vào Màn hình chính và iOS 16.4 trở lên.
 
 ## Deploy GitHub Pages và thêm lên iPhone
 
@@ -55,4 +55,4 @@ Lệnh Electron tiếp tục dùng cấu hình hiện tại, bao gồm cửa s�
 
 ## Phạm vi hiện tại
 
-Home, Diary, Todo, SOS, Profile và Chat có route. Chat chưa có nút trong thanh điều hướng. Map và Memories hiện là placeholder chưa được đăng ký route. Trạng thái online được cập nhật bằng heartbeat; việc báo offline khi đóng tab dựa trên sự kiện trình duyệt nên không đảm bảo tuyệt đối. Source hiện không có luồng đăng nhập Firebase; hãy kiểm tra Firestore Security Rules trước khi public web. Không có schema hoặc rules nào được thay đổi trong bản chuyển đổi này.
+Các trang hiện được đăng ký route: Home, Mood Calendar, Diary, Todo, SOS và Profile. Mỗi ngày Phúc/Linh có thể chọn một trong năm trạng thái; lịch cho phép xem và sửa ngày đã qua. Mood được lưu thêm vào trường `phucMood`/`linhMood` trong tài liệu ngày hiện có của `diary_shared`; dữ liệu cũ không bị xóa và Firestore rules không được thay đổi. Chat cùng các file liên quan đã được gỡ khỏi mã; Map và Memories là placeholder không được dùng nên cũng đã được dọn. Trạng thái online vẫn dựa trên heartbeat; offline khi đóng tab không đảm bảo tuyệt đối. Source hiện không có đăng nhập Firebase: lựa chọn Phúc/Linh trên giao diện không phải xác thực, vì vậy hãy kiểm tra Firestore Security Rules trước khi public web.

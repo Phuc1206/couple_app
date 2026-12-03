@@ -31,6 +31,9 @@ const LoveSOSCard = ({ partner, mySignal, partnerSignal, onOpen, onClear }: Prop
         </div>
 
         <button
+          type="button"
+          aria-label={hasMySignal ? "Đánh dấu bạn đã ổn" : "Gửi tín hiệu SOS cho người ấy"}
+          aria-pressed={hasMySignal}
           onClick={hasMySignal ? onClear : onOpen}
           className={`mt-4 flex h-24 w-24 items-center justify-center rounded-full text-xl font-black transition-all ${
             hasMySignal

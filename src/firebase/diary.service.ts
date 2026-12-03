@@ -1,5 +1,6 @@
 import { db } from "./config";
-import { doc, setDoc, getDoc, collection, getDocs } from "firebase/firestore";
+import { doc, setDoc, getDoc, collection, getDocs, query, where, documentId, onSnapshot } from "firebase/firestore";
+import { dailyMoodOptions, type DailyMoodId } from "../constant/variable";
 
 export interface IDiaryEntry {
   mood: string;
@@ -9,12 +10,9 @@ export interface IDiaryEntry {
   updatedAt: string;
 }
 export const formatDate = (date: Date = new Date()) => {
-  return date.toLocaleDateString("en-CA");
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 };
-const getTodayStr = () => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-};
+const getTodayStr = () => formatDate();
 
 // 1. Lưu nhật ký của hôm nay
 export const saveTodayDiary = async (
@@ -79,6 +77,52 @@ export interface IDiaryTimelineItem {
   phucData?: { mood: string; note: string; whatILove: string; updatedAt: string };
   linhData?: { mood: string; note: string; whatILove: string; updatedAt: string };
 }
+
+export interface IDailyMoodEntry {
+  id: string;
+  phucMood?: DailyMoodId;
+  linhMood?: DailyMoodId;
+}
+
+export const saveDailyMood = async (user: "Phuc" | "Linh", date: string, mood: DailyMoodId) => {
+  const docRef = doc(db, "app_data", "homepage_shared", "diary_shared", date);
+  const field = user === "Phuc" ? "phucMood" : "linhMood";
+  const updatedAtField = user === "Phuc" ? "phucMoodUpdatedAt" : "linhMoodUpdatedAt";
+
+  await setDoc(docRef, { [field]: mood, [updatedAtField]: new Date().toISOString() }, { merge: true });
+};
+
+export const listenMonthMoods = (
+  year: number,
+  month: number,
+  onData: (entries: IDailyMoodEntry[]) => void,
+  onError: (error: Error) => void
+) => {
+  const startDate = `${year}-${String(month).padStart(2, "0")}-01`;
+  const endDate = `${year}-${String(month).padStart(2, "0")}-31`;
+  const moodCollection = collection(db, "app_data", "homepage_shared", "diary_shared");
+  const readMood = (value: unknown) => dailyMoodOptions.find((option) => option.id === value)?.id;
+
+  return onSnapshot(
+    query(moodCollection, where(documentId(), ">=", startDate), where(documentId(), "<=", endDate)),
+    (snapshot) => {
+      const entries = snapshot.docs.map((day) => {
+        const data = day.data();
+        const phucMood = readMood(data.phucMood);
+        const linhMood = readMood(data.linhMood);
+
+        return {
+          id: day.id,
+          ...(phucMood ? { phucMood } : {}),
+          ...(linhMood ? { linhMood } : {})
+        };
+      });
+
+      onData(entries);
+    },
+    onError
+  );
+};
 
 // 🚀 HÀM LẤY TOÀN BỘ NHẬT KÝ TỪ APP_DATA (Xếp ngày mới nhất lên đầu)
 export const getAllDiaries = async (): Promise<IDiaryTimelineItem[]> => {

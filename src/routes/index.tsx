@@ -3,13 +3,13 @@ import { createHashRouter } from "react-router-dom";
 import FloatingWindow from "../layout/FloatingWindow";
 
 import Home from "../pages/Home";
-import Chat from "../pages/Chat";
 
 import Error from "../pages/Error";
 import Todo from "../pages/Todo";
 import Profile from "../pages/Profile";
 import Diary from "../pages/Diary";
 import Sos from "../pages/Sos";
+import MoodCalendar from "../pages/MoodCalendar";
 
 export const router = createHashRouter([
   {
@@ -25,11 +25,6 @@ export const router = createHashRouter([
         element: <Home />
       },
 
-      {
-        path: "chat",
-
-        element: <Chat />
-      },
       {
         path: "diary",
         element: <Diary />
@@ -47,8 +42,12 @@ export const router = createHashRouter([
         element: <Profile />
       },
       {
+        path: "mood-calendar",
+        element: <MoodCalendar />
+      },
+      {
         path: "*",
-        element: <div>404</div>
+        element: <Error />
       }
     ]
   }

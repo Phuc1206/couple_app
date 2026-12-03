@@ -11,14 +11,35 @@ const Todo = () => {
 
   const [todos, setTodos] = useState<ITodo[]>([]);
   const [inputValue, setInputValue] = useState("");
+  const [isLoading, setIsLoading] = useState(true);
+  const [isSaving, setIsSaving] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   // Đồng bộ realtime danh sách mảng từ Firebase về app
   useEffect(() => {
     const unsub = listenTodos((data) => {
       setTodos(data);
+      setIsLoading(false);
     });
     return () => unsub();
   }, []);
+
+  const persistTodos = async (updated: ITodo[], error: string) => {
+    setIsSaving(true);
+    setErrorMessage(null);
+
+    try {
+      await saveTodosToFirebase(updated);
+      setTodos(updated);
+      return true;
+    } catch (saveError) {
+      console.error(error, saveError);
+      setErrorMessage(error);
+      return false;
+    } finally {
+      setIsSaving(false);
+    }
+  };
 
   // 1. Thao tác THÊM (Chèn việc mới vào đầu mảng)
   const handleAdd = async () => {
@@ -31,24 +52,20 @@ const Todo = () => {
       createdBy: currentUser
     };
 
-    const updated = [newTodo, ...todos];
-    setTodos(updated);
-    await saveTodosToFirebase(updated);
-    setInputValue("");
+    const saved = await persistTodos([newTodo, ...todos], "Không thể thêm kế hoạch. Hãy thử lại.");
+    if (saved) setInputValue("");
   };
 
   // 2. Thao tác TÍCH CHỌN HOÀN THÀNH (Map qua mảng để đổi trạng thái)
   const handleToggle = async (id: string) => {
     const updated = todos.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t));
-    setTodos(updated);
-    await saveTodosToFirebase(updated);
+    await persistTodos(updated, "Không thể cập nhật kế hoạch. Hãy thử lại.");
   };
 
   // 3. Thao tác XÓA (Filter lọc bỏ item ra khỏi mảng)
   const handleDelete = async (id: string) => {
     const updated = todos.filter((t) => t.id !== id);
-    setTodos(updated);
-    await saveTodosToFirebase(updated);
+    await persistTodos(updated, "Không thể xóa kế hoạch. Hãy thử lại.");
   };
 
   // 🚀 4. XỬ LÝ SẮP XẾP KHI BUÔNG CHUỘT SAU KHI KÉO THẢ
@@ -61,8 +78,7 @@ const Todo = () => {
     // Thả phần tử vào vị trí index mới
     items.splice(result.destination.index, 0, reorderedItem);
 
-    setTodos(items); // Cập nhật local ngay lập tức cho mượt chuột
-    await saveTodosToFirebase(items); // Đẩy mảng vị trí mới đồng bộ lên Firebase
+    await persistTodos(items, "Không thể sắp xếp kế hoạch. Hãy thử lại.");
   };
 
   return (
@@ -80,21 +96,40 @@ const Todo = () => {
 
       {/* INPUT THÊM CÔNG VIỆC MỚI */}
       <div className="mt-4 flex items-center gap-2 rounded-2xl border border-white/5 bg-white/5 p-1.5 pl-3 transition-all focus-within:border-pink-500/30">
-        <input
-          type="text"
-          value={inputValue}
-          onChange={(e) => setInputValue(e.target.value)}
-          onKeyDown={(e) => e.key === "Enter" && handleAdd()}
-          placeholder="Thêm việc muốn làm cùng nhau..."
-          className="flex-1 bg-transparent text-[13px] text-white outline-none placeholder:text-white/20"
-        />
-        <button
-          onClick={handleAdd}
-          className="flex h-8 w-8 items-center justify-center rounded-xl bg-pink-400/80 text-black shadow-md transition-all hover:bg-pink-400 active:scale-95"
+        <form
+          className="flex w-full items-center gap-2"
+          onSubmit={(event) => {
+            event.preventDefault();
+            void handleAdd();
+          }}
         >
-          <Plus size={16} />
-        </button>
+          <input
+            type="text"
+            value={inputValue}
+            onChange={(e) => setInputValue(e.target.value)}
+            placeholder="Thêm việc muốn làm cùng nhau..."
+            aria-label="Kế hoạch mới"
+            autoComplete="off"
+            enterKeyHint="done"
+            disabled={isSaving}
+            className="min-w-0 flex-1 bg-transparent py-2 text-[13px] text-white outline-none placeholder:text-white/20"
+          />
+          <button
+            type="submit"
+            aria-label="Thêm kế hoạch"
+            disabled={!inputValue.trim() || isSaving}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-pink-400/80 text-black shadow-md transition-all hover:bg-pink-400 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <Plus size={18} />
+          </button>
+        </form>
       </div>
+
+      {errorMessage && (
+        <p role="alert" className="mt-3 rounded-xl border border-red-400/20 bg-red-500/10 px-3 py-2 text-xs text-red-200">
+          {errorMessage}
+        </p>
+      )}
 
       {/* 🚀 BODY: BỌC BẰNG CONTEXT VÀ DROPPABLE KÉO THẢ */}
       <DragDropContext onDragEnd={handleOnDragEnd}>
@@ -105,7 +140,11 @@ const Todo = () => {
               ref={provided.innerRef}
               className="mt-4 min-h-0 flex-1 scrollbar-none space-y-2.5 overflow-y-auto pr-1"
             >
-              {todos.length === 0 ? (
+              {isLoading ? (
+                <p role="status" className="py-8 text-center text-[12px] text-white/40">
+                  Đang tải kế hoạch...
+                </p>
+              ) : todos.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center pt-10 text-center">
                   <span className="text-2xl">✨</span>
                   <p className="mt-2 text-[12px] text-white/30">Chưa có kế hoạch nào được tạo.</p>
@@ -130,7 +169,8 @@ const Todo = () => {
                           {/* NÚT TAY CẦM KÉO THẢ (Nắm chuột vào biểu tượng này để di chuyển note) */}
                           <div
                             {...provided.dragHandleProps}
-                            className="cursor-grab p-0.5 text-white/20 hover:text-white/50 active:cursor-grabbing"
+                            aria-label={`Kéo để sắp xếp: ${todo.title}`}
+                            className="flex h-11 w-11 shrink-0 cursor-grab items-center justify-center text-white/40 hover:text-white/80 active:cursor-grabbing"
                           >
                             <GripVertical size={14} />
                           </div>
@@ -138,13 +178,23 @@ const Todo = () => {
                           {/* NÚT TÍCH CHỌN HOÀN THÀNH */}
                           <button
                             onClick={() => handleToggle(todo.id)}
-                            className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-all ${
+                            type="button"
+                            aria-label={`${todo.completed ? "Bỏ đánh dấu" : "Đánh dấu hoàn thành"}: ${todo.title}`}
+                            aria-pressed={todo.completed}
+                            disabled={isSaving}
+                            className={`flex h-11 w-11 shrink-0 items-center justify-center transition-all disabled:cursor-wait ${
                               todo.completed
-                                ? "border-pink-400 bg-pink-400 text-black"
-                                : "border-white/20 bg-transparent hover:border-white/40"
+                                ? "text-pink-300"
+                                : "text-white/50 hover:text-white"
                             }`}
                           >
-                            {todo.completed && <Check size={12} strokeWidth={3} />}
+                            <span
+                              className={`flex h-5 w-5 items-center justify-center rounded-md border ${
+                                todo.completed ? "border-pink-400 bg-pink-400 text-black" : "border-white/30"
+                              }`}
+                            >
+                              {todo.completed && <Check size={12} strokeWidth={3} />}
+                            </span>
                           </button>
 
                           {/* NỘI DUNG TEXT VIỆC CẦN LÀM */}
@@ -163,8 +213,14 @@ const Todo = () => {
                         </div>
 
                         {/* NÚT XÓA NOTE */}
-                        <button onClick={() => handleDelete(todo.id)} className="p-1 text-white/20 transition-colors hover:text-red-400/80">
-                          <Trash2 size={14} />
+                        <button
+                          onClick={() => handleDelete(todo.id)}
+                          type="button"
+                          aria-label={`Xóa kế hoạch: ${todo.title}`}
+                          disabled={isSaving}
+                          className="flex h-11 w-11 shrink-0 items-center justify-center text-white/40 transition-colors hover:text-red-400/80 disabled:cursor-wait"
+                        >
+                          <Trash2 size={16} />
                         </button>
                       </div>
                     )}

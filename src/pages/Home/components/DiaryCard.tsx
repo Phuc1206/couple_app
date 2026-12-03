@@ -27,8 +27,6 @@ const DiaryCard = ({
   const navigate = useNavigate();
 
   return (
-    <>
-      {" "}
       <div className="flex flex-col rounded-2xl border border-white/5 bg-gradient-to-br from-amber-500/[0.03] to-pink-500/[0.03] p-4 shadow-md">
         <div className="flex items-center justify-between border-b border-white/5 pb-2">
           <div className="flex items-center gap-1.5 text-[11px] font-semibold text-white/40">
@@ -38,72 +36,82 @@ const DiaryCard = ({
 
           {/* 🚀 NÚT CHUYỂN TAB XEM LẠI SỔ KỶ NIỆM TIMELINE */}
           <button
+            type="button"
             onClick={() => navigate("/diary")}
-            className="flex items-center gap-1 rounded-md bg-pink-500/10 px-2 py-0.5 text-[10px] font-bold text-pink-400 transition-all hover:bg-pink-500/20 active:scale-95"
+            className="flex min-h-11 items-center gap-1 rounded-md bg-pink-500/10 px-3 text-xs font-bold text-pink-300 transition-all hover:bg-pink-500/20 active:scale-95"
           >
             <BookOpen size={10} />
             <span>Xem sổ 📖</span>
           </button>
         </div>
 
-        <div className="mt-3 space-y-2.5">
+        <form
+          className="mt-3 space-y-2.5"
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (!isDiarySaved) onSaveDiary();
+          }}
+        >
           <div className="space-y-1">
-            <label className="text-[9px] font-medium text-white/30">Viết cho ngày</label>
+            <label htmlFor="diary-date" className="text-xs font-medium text-white/50">Viết cho ngày</label>
 
             <input
+              id="diary-date"
               type="date"
               value={selectedDiaryDate}
               max={formatDate()}
               onChange={(e) => setSelectedDiaryDate(e.target.value)}
-              className="w-full rounded-xl border border-white/5 bg-black/25 p-2 text-[12px] text-white outline-none"
+              className="w-full rounded-xl border border-white/10 bg-black/25 p-3 text-sm text-white outline-none"
             />
           </div>
           {/* Ô 1: Note ngắn hôm nay */}
           <div className="space-y-1">
-            <label className="text-[9px] font-medium text-white/30">Hôm nay thế nào?</label>
+            <label htmlFor="diary-note" className="text-xs font-medium text-white/50">Hôm nay thế nào?</label>
             <input
+              id="diary-note"
               type="text"
               disabled={isDiarySaved}
               value={diaryNote}
               onChange={(e) => setDiaryNote(e.target.value)}
               placeholder="Ví dụ: Hôm nay em nấu mì ngon vãi... 😭"
-              className="w-full rounded-xl border border-white/5 bg-black/25 p-2 text-[12px] text-white outline-none placeholder:text-white/20 disabled:opacity-60"
+              className="w-full rounded-xl border border-white/10 bg-black/25 p-3 text-sm text-white outline-none placeholder:text-white/30 disabled:opacity-60"
             />
           </div>
 
           {/* Ô 2: Điều thích ở đối phương hôm nay */}
           <div className="space-y-1">
-            <label className="text-[9px] font-medium text-pink-300/40">Điều thích nhất ở bạn kia hôm nay? ❤️</label>
+            <label htmlFor="diary-love" className="text-xs font-medium text-pink-200/70">Điều thích nhất ở bạn kia hôm nay? ❤️</label>
             <input
+              id="diary-love"
               type="text"
               disabled={isDiarySaved}
               value={diaryLove}
               onChange={(e) => setDiaryLove(e.target.value)}
               placeholder="Ví dụ: Thích lúc Linh cười lúc đón tui đi làm về"
-              className="w-full rounded-xl border border-white/5 bg-black/25 p-2 text-[12px] text-white outline-none placeholder:text-white/20 disabled:opacity-60"
+              className="w-full rounded-xl border border-white/10 bg-black/25 p-3 text-sm text-white outline-none placeholder:text-white/30 disabled:opacity-60"
             />
           </div>
 
           {/* Nút bấm lưu */}
           {!isDiarySaved ? (
             <button
-              onClick={() => onSaveDiary()}
+              type="submit"
               disabled={!diaryNote.trim() && !diaryLove.trim()}
-              className="w-full rounded-xl bg-amber-400/80 p-1.5 text-[11px] font-bold text-black transition-all hover:bg-amber-400 disabled:opacity-30"
+              className="min-h-11 w-full rounded-xl bg-amber-300 p-2 text-sm font-bold text-black transition-all hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-40"
             >
               Ghi lại vào nhật ký
             </button>
           ) : (
             <button
+              type="button"
               onClick={() => setIsDiarySaved(false)}
-              className="w-full rounded-xl border border-white/10 bg-white/5 p-1.5 text-[11px] font-medium text-white/40 transition-all hover:bg-white/10 hover:text-white/80"
+              className="min-h-11 w-full rounded-xl border border-white/10 bg-white/5 p-2 text-sm font-medium text-white/70 transition-all hover:bg-white/10 hover:text-white"
             >
               Chỉnh sửa nhật ký hôm nay
             </button>
           )}
-        </div>
+        </form>
       </div>
-    </>
   );
 };
 export default DiaryCard;

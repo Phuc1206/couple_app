@@ -17,6 +17,50 @@ body {
   min-height: 100dvh;
 }
 
+.app-titlebar {
+  top: env(safe-area-inset-top, 0px);
+}
+
+.app-main {
+  padding-top: calc(3.5rem + env(safe-area-inset-top, 0px));
+}
+
+.app-bottom-nav {
+  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+}
+
+.app-feedback {
+  top: calc(env(safe-area-inset-top, 0px) + 3.75rem);
+}
+
+button {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid #f9a8d4;
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 .drag {
   -webkit-app-region: drag !important;
 }

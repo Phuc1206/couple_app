@@ -1,4 +1,6 @@
 import { X } from "lucide-react";
+import type { FormEvent } from "react";
+import type { ISpecialDay } from "../../../firebase/home.service";
 
 interface Props {
   setIsModalOpen: (open: boolean) => void;
@@ -6,50 +8,78 @@ interface Props {
   setNewTitle: (title: string) => void;
   newDate: string;
   setNewDate: (date: string) => void;
-  newType: string;
-  setNewType: (type: "anniversary" | "birthday" | "valentine" | "travel") => void;
+  newType: ISpecialDay["type"];
+  setNewType: (type: ISpecialDay["type"]) => void;
   onAddSpecialDay: () => void;
 }
 const SpecialDayModal = ({ setIsModalOpen, newTitle, setNewTitle, newDate, setNewDate, newType, setNewType, onAddSpecialDay }: Props) => {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    onAddSpecialDay();
+  };
+
   return (
-    <>
-      <div className="animate-fade-in absolute inset-0 z-50 flex items-center justify-center rounded-[32px] bg-black/60 p-4 backdrop-blur-md">
-        <div className="w-full space-y-4 rounded-2xl border border-white/10 bg-[#160c0e]/90 p-4 shadow-2xl">
+    <div className="animate-fade-in fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4 backdrop-blur-md">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="special-day-title"
+        onKeyDown={(event) => event.key === "Escape" && setIsModalOpen(false)}
+        className="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-white/10 bg-[#160c0e]/95 p-4 shadow-2xl"
+      >
+        <form onSubmit={handleSubmit} className="space-y-4">
           <div className="flex items-center justify-between border-b border-white/5 pb-2">
-            <span className="text-[13px] font-bold text-white/90">Thêm Ngày Đặc Biệt ✨</span>
-            <button onClick={() => setIsModalOpen(false)} className="text-white/40 hover:text-white/80">
+            <h2 id="special-day-title" className="text-sm font-bold text-white/90">Thêm ngày đặc biệt ✨</h2>
+            <button
+              type="button"
+              aria-label="Đóng"
+              onClick={() => setIsModalOpen(false)}
+              className="flex h-11 w-11 items-center justify-center text-white/60 hover:text-white"
+            >
               <X size={16} />
             </button>
           </div>
 
           <div className="space-y-1">
-            <label className="text-[10px] font-semibold tracking-wider text-white/40 uppercase">Tên ngày đặc biệt</label>
+            <label htmlFor="special-day-name" className="text-xs font-semibold tracking-wider text-white/60 uppercase">
+              Tên ngày đặc biệt
+            </label>
             <input
+              id="special-day-name"
               type="text"
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
+              maxLength={60}
+              required
               placeholder="Ví dụ: Chuyến đi Phú Quốc 🌊"
-              className="w-full rounded-xl border border-white/5 bg-white/5 p-2 text-[12px] text-white outline-none placeholder:text-white/30 focus:border-pink-500/30"
+              className="w-full rounded-xl border border-white/10 bg-white/5 p-3 text-sm text-white outline-none placeholder:text-white/30 focus:border-pink-500/30"
             />
           </div>
 
           <div className="space-y-1">
-            <label className="text-[10px] font-semibold tracking-wider text-white/40 uppercase">Chọn ngày diễn ra</label>
+            <label htmlFor="special-day-date" className="text-xs font-semibold tracking-wider text-white/60 uppercase">
+              Chọn ngày diễn ra
+            </label>
             <input
+              id="special-day-date"
               type="date"
               value={newDate}
               onChange={(e) => setNewDate(e.target.value)}
-              className="color-white w-full rounded-xl border border-white/5 bg-white/5 p-2 text-[12px] text-white outline-none focus:border-pink-500/30"
+              required
+              className="color-white w-full rounded-xl border border-white/10 bg-white/5 p-3 text-sm text-white outline-none focus:border-pink-500/30"
               style={{ colorScheme: "dark" }}
             />
           </div>
 
           <div className="space-y-1">
-            <label className="text-[10px] font-semibold tracking-wider text-white/40 uppercase">Loại sự kiện</label>
+            <label htmlFor="special-day-type" className="text-xs font-semibold tracking-wider text-white/60 uppercase">
+              Loại sự kiện
+            </label>
             <select
+              id="special-day-type"
               value={newType}
-              onChange={(e) => setNewType(e.target.value as any)}
-              className="w-full rounded-xl border border-white/5 bg-white/5 p-2 text-[12px] text-white outline-none focus:border-pink-500/30"
+              onChange={(e) => setNewType(e.target.value as ISpecialDay["type"])}
+              className="w-full rounded-xl border border-white/10 bg-white/5 p-3 text-sm text-white outline-none focus:border-pink-500/30"
               style={{ colorScheme: "dark" }}
             >
               <option value="anniversary">❤️ Kỷ niệm yêu (Lặp lại)</option>
@@ -61,22 +91,23 @@ const SpecialDayModal = ({ setIsModalOpen, newTitle, setNewTitle, newDate, setNe
 
           <div className="flex gap-2 pt-2">
             <button
+              type="button"
               onClick={() => setIsModalOpen(false)}
-              className="flex-1 rounded-xl bg-white/5 p-2 text-[12px] font-medium text-white/80 transition-all hover:bg-white/10"
+              className="min-h-11 flex-1 rounded-xl bg-white/5 p-2 text-sm font-medium text-white/80 transition-all hover:bg-white/10"
             >
               Hủy
             </button>
             <button
-              onClick={() => onAddSpecialDay()}
+              type="submit"
               disabled={!newTitle.trim() || !newDate}
-              className="flex-1 rounded-xl bg-pink-500/80 p-2 text-[12px] font-bold text-black transition-all hover:bg-pink-500 disabled:opacity-40"
+              className="min-h-11 flex-1 rounded-xl bg-pink-400 p-2 text-sm font-bold text-black transition-all hover:bg-pink-300 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              Tạo Ngay
+              Tạo ngày
             </button>
           </div>
-        </div>
+        </form>
       </div>
-    </>
+    </div>
   );
 };
 export default SpecialDayModal;
