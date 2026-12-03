@@ -3,7 +3,6 @@ import { ArrowLeft, CalendarDays, ChevronLeft, ChevronRight } from "lucide-react
 import { useNavigate } from "react-router-dom";
 import { dailyMoodOptions } from "../../constant/variable";
 import { listenMonthMoods, saveDailyMood, type IDailyMoodEntry } from "../../firebase/diary.service";
-import { updateMyMood } from "../../firebase/home.service";
 import { useUserStore } from "../../store/userStore";
 
 const weekDays = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
@@ -90,11 +89,7 @@ export default function MoodCalendar() {
       const mood = dailyMoodOptions.find((option) => option.id === moodId);
       if (!mood) return;
 
-      if (selectedDate === todayKey) {
-        await updateMyMood(currentUser, `${mood.emoji} ${mood.label}`, selectedDate, mood.id);
-      } else {
-        await saveDailyMood(currentUser, selectedDate, mood.id);
-      }
+      await saveDailyMood(currentUser, selectedDate, mood.id);
 
       const moodField = currentUser === "Phuc" ? "phucMood" : "linhMood";
       setMoodEntries((entries) => ({

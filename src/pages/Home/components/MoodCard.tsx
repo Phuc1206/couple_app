@@ -1,5 +1,5 @@
 import { CalendarDays, ChevronRight, Smile } from "lucide-react";
-import { dailyMoodOptions } from "../../../constant/variable";
+import { moodList } from "../../../constant/variable";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -7,7 +7,7 @@ interface Props {
   partner: "Phuc" | "Linh";
   partnerStatus: any;
   myStatus: any;
-  onSelectMood: (mood: (typeof dailyMoodOptions)[number]) => void;
+  onSelectMood: (mood: string) => void;
 }
 const MoodCard = ({ partner, partnerStatus, myStatus, onSelectMood }: Props) => {
   const moodMenuRef = useRef<HTMLDivElement>(null);
@@ -65,27 +65,23 @@ const MoodCard = ({ partner, partnerStatus, myStatus, onSelectMood }: Props) => 
                 Hôm nay thế nào?
               </div>
               <div className="space-y-0.5">
-                {dailyMoodOptions.map((moodItem) => {
-                  const moodLabel = `${moodItem.emoji} ${moodItem.label}`;
-
-                  return (
-                    <button
-                      key={moodItem.id}
-                      type="button"
-                      role="menuitemradio"
-                      aria-checked={myStatus?.mood === moodLabel}
-                      onClick={() => {
-                        setIsMoodOpen(false);
-                        onSelectMood(moodItem);
-                      }}
-                      className={`min-h-11 w-full rounded-lg px-2 py-2 text-left text-sm font-medium text-white/90 transition-colors hover:bg-pink-500/10 hover:text-pink-300 ${
-                        myStatus?.mood === moodLabel ? "bg-white/5 font-bold text-amber-200" : ""
-                      }`}
-                    >
-                      {moodLabel}
-                    </button>
-                  );
-                })}
+                {moodList.map((moodItem) => (
+                  <button
+                    key={moodItem}
+                    type="button"
+                    role="menuitemradio"
+                    aria-checked={myStatus?.mood === moodItem}
+                    onClick={() => {
+                      setIsMoodOpen(false);
+                      onSelectMood(moodItem);
+                    }}
+                    className={`min-h-11 w-full rounded-lg px-2 py-2 text-left text-sm font-medium text-white/90 transition-colors hover:bg-pink-500/10 hover:text-pink-300 ${
+                      myStatus?.mood === moodItem ? "bg-white/5 font-bold text-amber-200" : ""
+                    }`}
+                  >
+                    {moodItem}
+                  </button>
+                ))}
               </div>
             </div>
           )}

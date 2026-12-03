@@ -1,6 +1,5 @@
 import { db } from "./config";
-import { doc, onSnapshot, updateDoc, writeBatch } from "firebase/firestore";
-import type { DailyMoodId } from "../constant/variable";
+import { doc, onSnapshot, updateDoc } from "firebase/firestore";
 export interface ISpecialDay {
   id: string;
   title: string;
@@ -35,16 +34,9 @@ export const updateWidgetText = async (text: string, sender: "Phuc" | "Linh") =>
 };
 
 // 3. Cập nhật Tâm trạng (Mood)
-export const updateMyMood = async (user: "Phuc" | "Linh", mood: string, date: string, moodId: DailyMoodId) => {
+export const updateMyMood = async (user: "Phuc" | "Linh", mood: string) => {
   const fieldToUpdate = user === "Phuc" ? "phucStatus.mood" : "linhStatus.mood";
-  const moodField = user === "Phuc" ? "phucMood" : "linhMood";
-  const updatedAtField = user === "Phuc" ? "phucMoodUpdatedAt" : "linhMoodUpdatedAt";
-  const dayDocRef = doc(db, "app_data", "homepage_shared", "diary_shared", date);
-  const batch = writeBatch(db);
-
-  batch.update(homeDocRef, { [fieldToUpdate]: mood });
-  batch.set(dayDocRef, { [moodField]: moodId, [updatedAtField]: new Date().toISOString() }, { merge: true });
-  await batch.commit();
+  await updateDoc(homeDocRef, { [fieldToUpdate]: mood });
 };
 
 // Hàm cập nhật trạng thái Online/Offline và thời gian hoạt động cuối cùng

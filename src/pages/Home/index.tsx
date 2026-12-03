@@ -4,7 +4,7 @@ import { listenTodos, ITodo } from "../../firebase/todo.service";
 import { listenHomeData, updateWidgetText, updateMyMood, updateSpecialDays, IHomeData, ISpecialDay } from "../../firebase/home.service";
 import { calculateLoveDays, calculateLoveTimeDetailed } from "../../utils/dateUtils";
 import { formatDate, getDiary, saveDiary } from "../../firebase/diary.service";
-import { anniversaryDate, dailyMoodOptions } from "../../constant/variable";
+import { anniversaryDate } from "../../constant/variable";
 import { clearEmotionSignal, saveEmotionSignal, subscribeEmotionSignal, subscribeMySignal } from "../../firebase/emotion.service";
 import LoveCounterCard from "./components/LoveCounterCard";
 import MoodCard from "./components/MoodCard";
@@ -160,9 +160,9 @@ export default function Home() {
       setIsEditingWidget(false);
     });
 
-  const handleSelectMood = (selectedMood: (typeof dailyMoodOptions)[number]) =>
-    runAction("Đã lưu tâm trạng hôm nay.", "Không cập nhật được tâm trạng. Hãy thử lại.", () =>
-      updateMyMood(currentUser, `${selectedMood.emoji} ${selectedMood.label}`, formatDate(), selectedMood.id)
+  const handleSelectMood = (selectedMood: string) =>
+    runAction("Đã cập nhật tâm trạng.", "Không cập nhật được tâm trạng. Hãy thử lại.", () =>
+      updateMyMood(currentUser, selectedMood)
     );
 
   const handleAddSpecialDay = async () => {
