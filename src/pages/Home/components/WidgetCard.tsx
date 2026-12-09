@@ -10,7 +10,7 @@ interface Props {
 }
 const WidgetCard = ({ data: homeData, isEditingWidget, setIsEditingWidget, widgetInput, setWidgetInput, onSaveWidget }: Props) => {
   return (
-    <div className="flex flex-col rounded-2xl border border-white/5 bg-[#2a1b1d]/40 p-4 shadow-lg">
+    <div className="app-pastel-panel flex flex-col rounded-2xl border border-white/5 bg-[#2a1b1d]/40 p-4 shadow-lg">
       <div className="flex items-center justify-between gap-3 border-b border-white/5 pb-2">
         <div className="flex items-center gap-1.5 text-[11px] font-semibold text-white/60">
           <span aria-hidden="true" className="shrink-0 text-sm">✨</span>

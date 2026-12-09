@@ -25,7 +25,7 @@ const SpecialDayModal = ({ setIsModalOpen, newTitle, setNewTitle, newDate, setNe
         aria-modal="true"
         aria-labelledby="special-day-title"
         onKeyDown={(event) => event.key === "Escape" && setIsModalOpen(false)}
-        className="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-white/10 bg-[#160c0e]/95 p-4 shadow-2xl"
+        className="app-pastel-modal max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-white/10 bg-[#160c0e]/95 p-4 shadow-2xl"
       >
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="flex items-center justify-between border-b border-white/5 pb-2">
@@ -87,6 +87,11 @@ const SpecialDayModal = ({ setIsModalOpen, newTitle, setNewTitle, newDate, setNe
               <option value="valentine">💖 Valentine (Lặp lại)</option>
               <option value="travel">✈️ Chuyến đi chơi (Một lần)</option>
             </select>
+            <p className="text-[11px] leading-relaxed text-white/40">
+              {newType === "travel"
+                ? "Chuyến đi là mốc một lần; sau ngày này, trạng thái sẽ hiện là đã qua."
+                : "Kỷ niệm, sinh nhật và Valentine sẽ tự lặp lại mỗi năm."}
+            </p>
           </div>
 
           <div className="flex gap-2 pt-2">

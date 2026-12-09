@@ -27,7 +27,7 @@ const MoodCard = ({ partner, partnerStatus, myStatus, onSelectMood }: Props) => 
   return (
     <>
       <div className="relative grid grid-cols-2 gap-3">
-        <div className="flex flex-col rounded-2xl border border-white/5 bg-white/5 p-3">
+        <div className="app-pastel-panel flex flex-col rounded-2xl border border-white/5 bg-white/5 p-3">
           <div className="flex items-center gap-2">
             <div
               className={`h-2 w-2 rounded-full ${partnerStatus?.online ? "animate-pulse bg-green-400 shadow-[0_0_8px_#4ade80]" : "bg-white/20"}`}
@@ -44,7 +44,7 @@ const MoodCard = ({ partner, partnerStatus, myStatus, onSelectMood }: Props) => 
             aria-haspopup="menu"
             aria-expanded={isMoodOpen}
             aria-controls="mood-options"
-            className={`flex h-full w-full flex-col rounded-2xl border bg-white/5 p-3 text-left transition-all hover:bg-white/[0.08] active:scale-95 ${
+            className={`app-pastel-panel flex h-full w-full flex-col rounded-2xl border bg-white/5 p-3 text-left transition-all hover:bg-white/[0.08] active:scale-95 ${
               isMoodOpen ? "border-pink-500/30 bg-pink-500/5 shadow-lg" : "border-white/5"
             }`}
           >
@@ -59,7 +59,7 @@ const MoodCard = ({ partner, partnerStatus, myStatus, onSelectMood }: Props) => 
             <div
               id="mood-options"
               role="menu"
-              className="animate-fade-in absolute top-full right-0 z-40 mt-2 max-h-[min(50vh,20rem)] w-52 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-xl border border-white/10 bg-[#160c0ebd]/95 p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.6)] backdrop-blur-xl"
+              className="app-pastel-modal animate-fade-in absolute top-full right-0 z-40 mt-2 max-h-[min(50vh,20rem)] w-52 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-xl border border-white/10 bg-[#160c0ebd]/95 p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.6)] backdrop-blur-xl"
             >
               <div className="mb-1 border-b border-white/5 px-2 py-1 text-[9px] font-bold tracking-wider text-white/30 uppercase">
                 Hôm nay thế nào?
@@ -89,7 +89,7 @@ const MoodCard = ({ partner, partnerStatus, myStatus, onSelectMood }: Props) => 
         <button
           type="button"
           onClick={() => navigate("/mood-calendar")}
-          className="col-span-2 flex min-h-11 items-center justify-between rounded-xl border border-pink-400/10 bg-pink-500/[0.04] px-3 text-left text-xs font-medium text-pink-200/80 transition-colors hover:bg-pink-500/10"
+          className="app-pastel-soft col-span-2 flex min-h-11 items-center justify-between rounded-xl border border-pink-400/10 bg-pink-500/[0.04] px-3 text-left text-xs font-medium text-pink-100 transition-colors hover:bg-pink-500/10"
         >
           <span className="flex items-center gap-2">
             <EmojiIcon emoji="📆" className="text-base" />

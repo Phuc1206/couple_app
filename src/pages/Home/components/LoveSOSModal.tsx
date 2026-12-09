@@ -54,7 +54,7 @@ const LoveSOSModal = ({
         aria-modal="true"
         aria-labelledby="love-sos-title"
         onKeyDown={(event) => event.key === "Escape" && onClose()}
-        className="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-white/10 bg-[#171717]/95 p-5"
+        className="app-pastel-modal max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-white/10 bg-[#171717]/95 p-5"
       >
         <div className="mb-5 flex items-center justify-between">
           <button

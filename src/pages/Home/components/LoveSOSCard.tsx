@@ -17,7 +17,9 @@ const LoveSOSCard = ({ partner, mySignal, partnerSignal, onOpen, onClear }: Prop
 
   return (
     <div
-      className={`relative rounded-3xl border p-4 backdrop-blur-xl transition-all ${
+      className={`app-pastel-panel relative rounded-3xl border p-4 backdrop-blur-xl transition-all ${
+        hasMySignal ? "app-pastel-sos-active" : ""
+      } ${
         hasMySignal ? "border-red-500/20 bg-red-500/5" : "border-white/5 bg-white/[0.03]"
       }`}
     >

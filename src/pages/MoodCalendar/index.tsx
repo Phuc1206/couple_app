@@ -4,6 +4,7 @@ import { dailyMoodOptions } from "../../constant/variable";
 import { listenMonthMoods, saveDailyMood, type IDailyMoodEntry } from "../../firebase/diary.service";
 import { useUserStore } from "../../store/userStore";
 import EmojiIcon from "../../components/common/EmojiIcon";
+import MoodTrendSummary from "./MoodTrendSummary";
 
 const weekDays = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
 
@@ -106,7 +107,7 @@ export default function MoodCalendar() {
   };
 
   return (
-    <main className="animate-fade-in flex min-h-[600px] w-full flex-col gap-4 rounded-3xl border border-white/5 bg-[#12080a]/70 p-4 text-white shadow-xl sm:p-5">
+    <main className="app-pastel-page animate-fade-in flex min-h-[600px] w-full flex-col gap-4 rounded-3xl p-4 text-white shadow-xl sm:p-5">
       <header className="flex items-center gap-3 border-b border-white/5 pb-3">
         <button
           type="button"
@@ -195,6 +196,12 @@ export default function MoodCalendar() {
           <span className="basis-full">Chạm một ngày để xem hoặc cập nhật mood.</span>
         </div>
       </section>
+
+      {loadError ? (
+        <p className="text-center text-[11px] text-white/40">Tổng kết sẽ hiện khi tải được dữ liệu mood.</p>
+      ) : (
+        <MoodTrendSummary year={month.getFullYear()} month={month.getMonth() + 1} entries={moodEntries} />
+      )}
 
       <section aria-label={`Tâm trạng ngày ${selectedDateLabel}`} className="rounded-2xl border border-white/5 bg-white/[0.025] p-4">
         <p className="text-[11px] font-semibold uppercase tracking-wide text-white/45">{selectedDateLabel}</p>

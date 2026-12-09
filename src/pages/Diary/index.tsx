@@ -29,12 +29,19 @@ export default function Diary() {
 
   // Format ngày dạng "2026-03-29" thành "Ngày 29 tháng 03, 2026" cho lãng mạn
   const formatDiaryDate = (dateStr: string) => {
-    const d = new Date(dateStr);
+    const [year, month, day] = dateStr.split("-").map(Number);
+    const d = new Date(year, month - 1, day);
     return d.toLocaleDateString("vi-VN", { day: "numeric", month: "long", year: "numeric" });
   };
 
+  const diaryEntries = diaries.filter((day) => {
+    const hasPhucEntry = Boolean(day.phucData?.note?.trim() || day.phucData?.whatILove?.trim());
+    const hasLinhEntry = Boolean(day.linhData?.note?.trim() || day.linhData?.whatILove?.trim());
+    return hasPhucEntry || hasLinhEntry;
+  });
+
   return (
-    <div className="animate-fade-in relative flex min-h-[500px] w-full flex-col bg-[#160c0e] p-4 text-white">
+    <div className="app-pastel-page animate-fade-in relative flex min-h-[500px] w-full flex-col p-4 text-white">
       {/* 🚀 HEADER TRANG */}
       <div className="flex items-center gap-2 border-b border-white/5 pb-3">
         <button
@@ -61,7 +68,7 @@ export default function Diary() {
           <div role="alert" className="flex h-full items-center justify-center p-4 text-center text-sm text-red-200/80">
             Không tải được sổ kỷ niệm. Hãy kiểm tra kết nối rồi tải lại trang.
           </div>
-        ) : diaries.length === 0 ? (
+        ) : diaryEntries.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center p-4 text-center text-white/30">
             <EmojiIcon emoji="📖" className="mb-2 text-3xl opacity-30" />
             <p className="text-[12px]">Sổ kỷ niệm của hai bạn còn trống trải quá.</p>
@@ -74,7 +81,7 @@ export default function Diary() {
 
         {/* Vòng lặp hiển thị từng ngày */}
         {!loading &&
-          diaries.map((day) => (
+          diaryEntries.map((day) => (
             <div key={day.id} className="animate-fade-in relative pl-8">
               {/* Chấm tròn phát sáng nhẹ dính trên trục thời gian */}
               <div className="absolute top-1 left-[12px] h-2 w-2 rounded-full border border-pink-500/40 bg-[#160c0e] shadow-[0_0_6px_rgba(236,72,153,0.5)]" />
@@ -85,15 +92,15 @@ export default function Diary() {
               {/* Khối hiển thị nội dung lưu của hai người */}
               <div className="mt-2 space-y-2.5">
                 {/* 👦 PHẦN CỦA PHÚC */}
-                {day.phucData ? (
+                {day.phucData && (day.phucData.note?.trim() || day.phucData.whatILove?.trim()) ? (
                   <div
-                    className={`rounded-xl border border-white/5 bg-white/[0.02] p-2.5 ${currentUser === "Phuc" ? "border-l-2 border-l-blue-400/40" : ""}`}
+                    className={`app-pastel-soft rounded-xl border border-white/5 bg-white/[0.02] p-2.5 ${currentUser === "Phuc" ? "border-l-2 border-l-blue-300/70" : ""}`}
                   >
                     <div className="flex items-center justify-between text-[10px] font-bold text-blue-300">
                       <span>👦 Phúc đã ghi:</span>
                       <span className="text-[9px] font-normal text-white/20">{day.phucData.mood}</span>
                     </div>
-                    <p className="mt-1 text-[12px] text-white/80 italic">"{day.phucData.note}"</p>
+                    {day.phucData.note?.trim() && <p className="mt-1 text-[12px] text-white/80 italic">"{day.phucData.note}"</p>}
                     {day.phucData.whatILove && (
                       <p className="mt-1.5 flex items-start gap-1 text-[11px] text-pink-300/70">
                         <span className="shrink-0">❤️</span>
@@ -101,22 +108,18 @@ export default function Diary() {
                       </p>
                     )}
                   </div>
-                ) : (
-                  <div className="rounded-xl border border-dashed border-white/5 p-2 text-center text-[10px] text-white/20 italic">
-                    👦 Phúc hôm nay chưa viết trang này...
-                  </div>
-                )}
+                ) : null}
 
                 {/* 👧 PHẦN CỦA LINH */}
-                {day.linhData ? (
+                {day.linhData && (day.linhData.note?.trim() || day.linhData.whatILove?.trim()) ? (
                   <div
-                    className={`rounded-xl border border-white/5 bg-white/[0.02] p-2.5 ${currentUser === "Linh" ? "border-l-2 border-l-pink-400/40" : ""}`}
+                    className={`app-pastel-soft rounded-xl border border-white/5 bg-white/[0.02] p-2.5 ${currentUser === "Linh" ? "border-l-2 border-l-pink-300/70" : ""}`}
                   >
                     <div className="flex items-center justify-between text-[10px] font-bold text-pink-300">
                       <span>👧 Linh đã ghi:</span>
                       <span className="text-[9px] font-normal text-white/20">{day.linhData.mood}</span>
                     </div>
-                    <p className="mt-1 text-[12px] text-white/80 italic">"{day.linhData.note}"</p>
+                    {day.linhData.note?.trim() && <p className="mt-1 text-[12px] text-white/80 italic">"{day.linhData.note}"</p>}
                     {day.linhData.whatILove && (
                       <p className="mt-1.5 flex items-start gap-1 text-[11px] text-pink-300/70">
                         <span className="shrink-0">❤️</span>
@@ -124,11 +127,7 @@ export default function Diary() {
                       </p>
                     )}
                   </div>
-                ) : (
-                  <div className="rounded-xl border border-dashed border-white/5 p-2 text-center text-[10px] text-white/20 italic">
-                    👧 Linh hôm nay chưa viết trang này...
-                  </div>
-                )}
+                ) : null}
               </div>
             </div>
           ))}

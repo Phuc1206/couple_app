@@ -59,7 +59,7 @@ export default function Profile() {
             : "Bật thông báo để nhận cập nhật khi đang mở web.";
 
   return (
-    <div className="animate-fade-in flex min-h-[500px] w-full flex-col items-center justify-center rounded-[32px] border border-white/5 bg-[#12080a]/60 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.8)] backdrop-blur-3xl">
+    <div className="app-pastel-page animate-fade-in flex min-h-[500px] w-full flex-col items-center justify-center rounded-[32px] p-6 backdrop-blur-3xl">
       <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-pink-500/10 text-pink-400">
         <EmojiIcon emoji="🐻" className="text-4xl" />
       </div>

@@ -15,6 +15,7 @@ import DiaryCard from "./components/DiaryCard";
 import SpecialDayModal from "./components/SpecialDayModal";
 import LoveSOSCard from "./components/LoveSOSCard";
 import LoveSOSModal from "./components/LoveSOSModal";
+import AnniversaryMemoryCard from "./components/AnniversaryMemoryCard";
 
 type ActionFeedback = {
   state: "pending" | "success" | "error";
@@ -252,6 +253,7 @@ export default function Home() {
       <div className="flex w-full flex-col space-y-4 pr-1">
         {/* 1. BỘ ĐẾM NGÀY YÊU NHAU */}
         <LoveCounterCard viewMode={viewMode} setViewMode={toggleView} loveTime={loveTime} loveTimeDetailed={loveTimeDetailed} />
+        <AnniversaryMemoryCard specialDays={homeData?.specialDays ?? []} />
 
         {/* 2. TRẠNG THÁI ĐỐI PHƯƠNG & BẢN THÂN */}
         <MoodCard partner={partner} partnerStatus={partnerStatus} myStatus={myStatus} onSelectMood={handleSelectMood} />

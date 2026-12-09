@@ -26,27 +26,25 @@ export const calculateLoveDays = (startDateString: string) => {
   return { totalDays, years, months, days };
 };
 
-export const getCountdown = (dateString: string, isRecurring: boolean = true) => {
+export const getDaysUntil = (dateString: string, isRecurring: boolean = true) => {
+  const [year, month, day] = dateString.split("-").map(Number);
   const now = new Date();
-  now.setHours(0, 0, 0, 0); // Đưa về đầu ngày để tính cho chính xác số ngày
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let targetDate = new Date(year, month - 1, day);
 
-  const targetDate = new Date(dateString);
-  targetDate.setHours(0, 0, 0, 0);
-
-  // Nếu là ngày lặp lại hàng năm (sinh nhật, valentine, kỷ niệm) mà đã qua trong năm nay rồi
-  if (isRecurring && targetDate < now) {
-    targetDate.setFullYear(now.getFullYear());
-    // Nếu trong năm nay cũng qua rồi thì tính cho năm sau
-    if (targetDate < now) {
-      targetDate.setFullYear(now.getFullYear() + 1);
-    }
+  if (isRecurring && targetDate < today) {
+    targetDate = new Date(today.getFullYear() + 1, month - 1, day);
   }
 
-  const diffTime = targetDate.getTime() - now.getTime();
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  return Math.round((targetDate.getTime() - today.getTime()) / (24 * 60 * 60 * 1000));
+};
 
-  if (diffDays === 0) return "Hôm nay luôn! 🎉";
-  return `Còn ${diffDays} ngày`;
+export const getCountdown = (dateString: string, isRecurring: boolean = true) => {
+  const daysUntil = getDaysUntil(dateString, isRecurring);
+
+  if (daysUntil < 0) return "Đã qua";
+  if (daysUntil === 0) return "Hôm nay 🎉";
+  return `Còn ${daysUntil} ngày`;
 };
 export const calculateLoveTimeDetailed = (startDateString: string) => {
   const start = new Date(startDateString);

@@ -12,7 +12,7 @@ const LoveCounterCard = ({ viewMode, setViewMode, loveTime, loveTimeDetailed }: 
         type="button"
         aria-label={viewMode === "days" ? "Chuyển sang bộ đếm thời gian" : "Chuyển sang bộ đếm ngày yêu nhau"}
         onClick={setViewMode}
-        className="group relative flex w-full flex-col items-center justify-center rounded-[32px] border border-white/5 bg-gradient-to-b from-pink-500/10 to-transparent p-6 text-center shadow-md backdrop-blur-xl transition-all duration-300 hover:border-pink-500/20 active:scale-[0.99]"
+        className="app-pastel-panel group relative flex w-full flex-col items-center justify-center rounded-[32px] border border-white/5 bg-gradient-to-b from-pink-500/10 to-transparent p-6 text-center shadow-md backdrop-blur-xl transition-all duration-300 hover:border-pink-500/20 active:scale-[0.99]"
       >
         <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-pink-500/20 text-pink-400 transition-transform duration-500 group-hover:scale-110">
           <span aria-hidden="true" className="animate-pulse text-3xl">💖</span>

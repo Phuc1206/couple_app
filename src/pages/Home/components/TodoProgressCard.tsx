@@ -8,7 +8,7 @@ const TodoProgressCard = ({ todos }: TodoProgressCardProps) => {
 
   return (
     <>
-      <div className="flex items-center gap-4 rounded-2xl border border-white/5 bg-white/5 p-4">
+      <div className="app-pastel-panel flex items-center gap-4 rounded-2xl border border-white/5 bg-white/5 p-4">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-400/10 text-amber-300">
           <span aria-hidden="true" className="text-xl">✅</span>
         </div>

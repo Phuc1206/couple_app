@@ -1,6 +1,8 @@
+import { useState } from "react";
 import { formatDate } from "../../../firebase/diary.service";
 import { useNavigate } from "react-router-dom";
 import EmojiIcon from "../../../components/common/EmojiIcon";
+import { getDailyDiaryPrompt } from "../../../constant/diaryPrompts";
 
 interface Props {
   selectedDiaryDate: string;
@@ -25,9 +27,19 @@ const DiaryCard = ({
   onSaveDiary
 }: Props) => {
   const navigate = useNavigate();
+  const [promptChoice, setPromptChoice] = useState({ date: selectedDiaryDate, offset: 0 });
+  const promptOffset = promptChoice.date === selectedDiaryDate ? promptChoice.offset : 0;
+  const dailyPrompt = getDailyDiaryPrompt(selectedDiaryDate, promptOffset);
+
+  const showAnotherPrompt = () => {
+    setPromptChoice((previous) => ({
+      date: selectedDiaryDate,
+      offset: (previous.date === selectedDiaryDate ? previous.offset : 0) + 1
+    }));
+  };
 
   return (
-      <div className="flex flex-col rounded-2xl border border-white/5 bg-gradient-to-br from-amber-500/[0.03] to-pink-500/[0.03] p-4 shadow-md">
+      <div className="app-pastel-panel flex flex-col rounded-2xl border border-white/5 bg-gradient-to-br from-amber-500/[0.03] to-pink-500/[0.03] p-4 shadow-md">
         <div className="flex items-center justify-between border-b border-white/5 pb-2">
           <div className="flex items-center gap-1.5 text-[11px] font-semibold text-white/40">
             <EmojiIcon emoji="✨" className="text-sm" />
@@ -41,7 +53,7 @@ const DiaryCard = ({
             className="flex min-h-11 items-center gap-1 rounded-md bg-pink-500/10 px-3 text-xs font-bold text-pink-300 transition-all hover:bg-pink-500/20 active:scale-95"
           >
             <EmojiIcon emoji="📖" className="text-sm" />
-            <span>Xem sổ 📖</span>
+            <span>Xem sổ</span>
           </button>
         </div>
 
@@ -64,6 +76,26 @@ const DiaryCard = ({
               className="w-full rounded-xl border border-white/10 bg-black/25 p-3 text-sm text-white outline-none"
             />
           </div>
+
+          <div className="app-pastel-soft rounded-xl border border-white/10 p-3" aria-live="polite">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-[11px] font-semibold text-pink-100">
+                💭 Gợi ý hôm nay <span className="font-normal text-white/45">· {dailyPrompt.category}</span>
+              </p>
+              <button
+                type="button"
+                onClick={showAnotherPrompt}
+                className="flex min-h-11 shrink-0 items-center gap-1 rounded-lg px-2 text-xs font-medium text-pink-200 transition-colors hover:bg-white/5 hover:text-white"
+                aria-label="Đổi câu hỏi nhật ký"
+              >
+                <EmojiIcon emoji="🔄" className="text-xs" />
+                <span>Câu khác</span>
+              </button>
+            </div>
+            <p className="mt-1 text-sm leading-relaxed text-white/85">{dailyPrompt.text}</p>
+            <p className="mt-1 text-[10px] text-white/40">Câu hỏi chỉ để gợi ý, bạn có thể bỏ qua hoặc trả lời theo cách riêng.</p>
+          </div>
+
           {/* Ô 1: Note ngắn hôm nay */}
           <div className="space-y-1">
             <label htmlFor="diary-note" className="text-xs font-medium text-white/50">Hôm nay thế nào?</label>

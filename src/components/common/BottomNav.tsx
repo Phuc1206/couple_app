@@ -36,7 +36,7 @@ export default function BottomNav() {
 
   return (
     <nav aria-label="Điều hướng chính" className="flex w-full justify-center">
-      <div className="relative flex w-full items-center justify-between rounded-[40px] border border-white/10 bg-white/5 px-4 py-3 shadow-[0_8px_40px_rgba(0,0,0,0.45)] backdrop-blur-3xl before:pointer-events-none before:absolute before:inset-0 before:rounded-[40px] before:bg-gradient-to-br before:from-white/10 before:to-transparent sm:px-6 sm:py-5">
+      <div className="app-pastel-nav relative flex w-full items-center justify-between rounded-[40px] border border-white/10 bg-white/5 px-4 py-3 shadow-[0_8px_40px_rgba(0,0,0,0.45)] backdrop-blur-3xl before:pointer-events-none before:absolute before:inset-0 before:rounded-[40px] before:bg-gradient-to-br before:from-white/10 before:to-transparent sm:px-6 sm:py-5">
         {items.map((item) => {
           const isActive = location.pathname === item.path;
 
