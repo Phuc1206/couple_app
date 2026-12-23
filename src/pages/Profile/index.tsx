@@ -60,13 +60,13 @@ export default function Profile() {
 
   return (
     <div className="app-pastel-page animate-fade-in flex min-h-[500px] w-full flex-col items-center justify-center rounded-[32px] p-6 backdrop-blur-3xl">
-      <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-pink-500/10 text-pink-400">
+      <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-pink-500/10 text-rose-700">
         <EmojiIcon emoji="🐻" className="text-4xl" />
       </div>
 
-      <h3 className="text-base font-semibold text-white/90">Ai đang dùng app thế nhỉ? 🤔</h3>
-      <p className="mt-1 mb-8 text-[12px] text-white/40">
-        Hiện tại: <span className="font-medium text-pink-400">{currentUser === "Phuc" ? "Phúc ❤️" : "Linh 💖"}</span>
+      <h3 className="text-base font-semibold text-stone-800">Ai đang dùng app thế nhỉ? 🤔</h3>
+      <p className="mt-1 mb-8 text-[12px] text-stone-500">
+        Hiện tại: <span className="font-medium text-rose-700">{currentUser === "Phuc" ? "Phúc ❤️" : "Linh 💖"}</span>
       </p>
 
       {/* NÚT CHỌN USER */}
@@ -75,8 +75,8 @@ export default function Profile() {
           onClick={() => setCurrentUser("Phuc")}
           className={`flex w-full items-center justify-between rounded-2xl border p-4 transition-all ${
             currentUser === "Phuc"
-              ? "border-pink-500/50 bg-pink-500/10 text-white"
-              : "border-white/5 bg-white/5 text-white/60 hover:border-white/10"
+              ? "border-pink-500/50 bg-pink-500/10 text-stone-800"
+              : "border-stone-200 bg-white/5 text-stone-600 hover:border-stone-200"
           }`}
         >
           <div className="flex items-center gap-3">
@@ -90,8 +90,8 @@ export default function Profile() {
           onClick={() => setCurrentUser("Linh")}
           className={`flex w-full items-center justify-between rounded-2xl border p-4 transition-all ${
             currentUser === "Linh"
-              ? "border-pink-500/50 bg-pink-500/10 text-white"
-              : "border-white/5 bg-white/5 text-white/60 hover:border-white/10"
+              ? "border-pink-500/50 bg-pink-500/10 text-stone-800"
+              : "border-stone-200 bg-white/5 text-stone-600 hover:border-stone-200"
           }`}
         >
           <div className="flex items-center gap-3">
@@ -103,17 +103,17 @@ export default function Profile() {
       </div>
 
       {notificationStatus !== "electron" && (
-        <section className="mt-6 w-full rounded-2xl border border-white/5 bg-white/[0.03] p-4">
-          <div className="flex items-center gap-2 text-sm font-medium text-white/80">
+        <section className="mt-6 w-full rounded-2xl border border-stone-200 bg-white/[0.03] p-4">
+          <div className="flex items-center gap-2 text-sm font-medium text-stone-700">
             <EmojiIcon emoji="🔔" className="text-base" />
             Thông báo trên web
           </div>
-          <p className="mt-2 text-xs leading-relaxed text-white/45">{notificationMessage}</p>
+          <p className="mt-2 text-xs leading-relaxed text-stone-500">{notificationMessage}</p>
           {notificationStatus === "default" && (
             <button
               type="button"
               onClick={handleEnableNotifications}
-              className="mt-3 min-h-11 rounded-full border border-pink-400/30 bg-pink-500/20 px-4 py-2 text-xs font-medium text-pink-200 transition-colors hover:bg-pink-500/30"
+              className="mt-3 min-h-11 rounded-full border border-pink-400/30 bg-pink-500/20 px-4 py-2 text-xs font-medium text-rose-700 transition-colors hover:bg-pink-500/30"
             >
               Bật thông báo
             </button>
@@ -122,12 +122,12 @@ export default function Profile() {
             <button
               type="button"
               onClick={handleTestNotification}
-              className="mt-3 min-h-11 rounded-full border border-pink-400/30 bg-pink-500/20 px-4 py-2 text-xs font-medium text-pink-200 transition-colors hover:bg-pink-500/30"
+              className="mt-3 min-h-11 rounded-full border border-pink-400/30 bg-pink-500/20 px-4 py-2 text-xs font-medium text-rose-700 transition-colors hover:bg-pink-500/30"
             >
               Gửi thông báo thử
             </button>
           )}
-          {notificationFeedback && <p className="mt-2 text-xs leading-relaxed text-white/60" role="status">{notificationFeedback}</p>}
+          {notificationFeedback && <p className="mt-2 text-xs leading-relaxed text-stone-600" role="status">{notificationFeedback}</p>}
         </section>
       )}
     </div>

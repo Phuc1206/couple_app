@@ -60,24 +60,24 @@ export default function MoodTrendSummary({ year, month, entries }: Props) {
   const linhWeeklyAverages = getWeeklyAverages("linhMood");
 
   return (
-    <section aria-label="Tổng kết xu hướng tâm trạng tháng" className="app-pastel-panel rounded-2xl border border-white/5 bg-white/[0.025] p-4">
+    <section aria-label="Tổng kết xu hướng tâm trạng tháng" className="app-pastel-panel rounded-2xl border border-stone-200 bg-white/[0.025] p-4">
       <div className="flex items-start gap-2">
         <EmojiIcon emoji="📈" className="text-lg" />
         <div>
-          <h2 className="text-sm font-semibold text-white/90">Xu hướng tháng này</h2>
-          <p className="mt-1 text-[11px] leading-relaxed text-white/45">
+          <h2 className="text-sm font-semibold text-stone-800">Xu hướng tháng này</h2>
+          <p className="mt-1 text-[11px] leading-relaxed text-stone-500">
             Mood trung bình theo từng tuần, để hai bạn cùng nhìn lại và hỏi han nhau.
           </p>
         </div>
       </div>
 
       {!hasMoodData ? (
-        <p className="mt-4 rounded-xl bg-white/[0.03] p-3 text-center text-xs text-white/45">
+        <p className="mt-4 rounded-xl bg-white/[0.03] p-3 text-center text-xs text-stone-500">
           Tháng này chưa có mood nào được ghi lại. Chọn cảm xúc trong lịch để bắt đầu nhé.
         </p>
       ) : (
         <>
-          <div className="mt-4 overflow-hidden rounded-xl border border-white/5 bg-black/10 px-2 pt-3 pb-2">
+          <div className="mt-4 overflow-hidden rounded-xl border border-stone-200 bg-black/10 px-2 pt-3 pb-2">
             <svg
               viewBox="0 0 320 116"
               role="img"
@@ -148,11 +148,11 @@ export default function MoodTrendSummary({ year, month, entries }: Props) {
           <div className="mt-3 grid grid-cols-2 gap-2">
             {[
               { name: "Phúc", color: "text-blue-200", summary: phucSummary },
-              { name: "Linh", color: "text-pink-200", summary: linhSummary }
+              { name: "Linh", color: "text-rose-700", summary: linhSummary }
             ].map(({ name, color, summary }) => (
-              <div key={name} className="min-w-0 rounded-xl border border-white/5 bg-white/[0.025] p-3">
+              <div key={name} className="min-w-0 rounded-xl border border-stone-200 bg-white/[0.025] p-3">
                 <p className={`text-xs font-semibold ${color}`}>{name}</p>
-                <p className="mt-1 text-[10px] leading-relaxed text-white/55">
+                <p className="mt-1 text-[10px] leading-relaxed text-stone-600">
                   {summary.total
                     ? `${summary.total} ngày · chọn nhiều nhất ${summary.mostSelected.emoji} ${summary.mostSelected.label}`
                     : "Chưa ghi mood"}
@@ -161,7 +161,7 @@ export default function MoodTrendSummary({ year, month, entries }: Props) {
             ))}
           </div>
 
-          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-white/45" aria-label="Chú giải biểu đồ">
+          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-stone-500" aria-label="Chú giải biểu đồ">
             <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-blue-300" />Phúc</span>
             <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-pink-300" />Linh</span>
             <span className="basis-full">Trục dọc: từ Khóc đến Vui vẻ · Trục ngang: tuần trong tháng</span>

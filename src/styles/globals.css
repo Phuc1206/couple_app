@@ -1,116 +1,43 @@
 @import "tailwindcss";
 
-html,
-body,
-#root {
-  width: 100%;
-  min-height: 100%;
-  margin: 0;
-  padding: 0;
-}
+html, body, #root { width: 100%; min-height: 100%; margin: 0; padding: 0; }
+body { overflow-x: hidden; }
+#root { min-height: 100dvh; }
 
-body {
-  overflow-x: hidden;
-}
-
-#root {
-  min-height: 100dvh;
+:root {
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  color: #463831;
+  background: #f5eee4;
 }
 
 .app-pastel-shell {
   background:
-    radial-gradient(ellipse at 50% -18%, rgba(255, 206, 225, 0.18), transparent 52%),
-    linear-gradient(155deg, #261b32 0%, #1c1729 48%, #2d2035 100%);
+    radial-gradient(circle at 8% 3%, #f5dcd2 0, transparent 34%),
+    radial-gradient(circle at 95% 30%, #e2e9dc 0, transparent 30%),
+    #f5eee4;
 }
-
-.app-pastel-page {
-  border: 1px solid rgba(255, 224, 238, 0.12);
-  border-radius: 1.5rem;
-  background: linear-gradient(145deg, rgba(57, 42, 69, 0.92), rgba(39, 31, 53, 0.96));
-  box-shadow: 0 20px 55px rgba(13, 7, 23, 0.22);
+.app-pastel-page, .app-pastel-panel, .app-pastel-soft, .app-pastel-memory, .app-pastel-modal, .app-pastel-nav {
+  border: 1px solid #e8d9c8;
+  color: #463831;
+  box-shadow: 0 10px 30px rgba(92, 63, 48, .07);
 }
+.app-pastel-page { background: #fffaf2; border-radius: 1.5rem; }
+.app-pastel-panel { background: #fffaf3; }
+.app-pastel-soft { background: #f8f0e6; }
+.app-pastel-memory { background: #f4e5dc; }
+.app-pastel-modal { background: #fffaf2; box-shadow: 0 24px 80px rgba(65, 43, 36, .2); }
+.app-pastel-nav { background: rgba(255, 250, 242, .97); box-shadow: 0 12px 34px rgba(65, 43, 36, .14); }
+.app-pastel-panel.app-pastel-sos-active { border-color: #d98b85; background: #fff0eb; }
 
-.app-pastel-panel {
-  border-color: rgba(255, 222, 239, 0.14);
-  background: linear-gradient(145deg, rgba(95, 69, 105, 0.34), rgba(57, 43, 74, 0.5));
-  box-shadow: 0 10px 28px rgba(14, 8, 24, 0.12);
-}
-
-.app-pastel-panel.app-pastel-sos-active {
-  border-color: rgba(252, 165, 165, 0.42);
-  background: linear-gradient(145deg, rgba(127, 29, 29, 0.35), rgba(95, 35, 57, 0.42));
-}
-
-.app-pastel-soft {
-  border-color: rgba(255, 224, 239, 0.1);
-  background: linear-gradient(120deg, rgba(252, 205, 225, 0.07), rgba(207, 194, 255, 0.06));
-}
-
-.app-pastel-memory {
-  border-color: rgba(255, 213, 232, 0.2);
-  background: linear-gradient(135deg, rgba(135, 83, 123, 0.45), rgba(78, 71, 117, 0.43), rgba(62, 49, 80, 0.72));
-}
-
-.app-pastel-modal {
-  border-color: rgba(255, 220, 237, 0.2);
-  background: linear-gradient(145deg, rgba(52, 39, 63, 0.98), rgba(35, 29, 49, 0.99));
-  box-shadow: 0 24px 80px rgba(8, 4, 17, 0.55);
-}
-
-.app-pastel-nav {
-  border-color: rgba(255, 218, 237, 0.2);
-  background: linear-gradient(135deg, rgba(58, 42, 71, 0.94), rgba(42, 37, 65, 0.94));
-  box-shadow: 0 12px 38px rgba(12, 6, 21, 0.38);
-}
-
-.app-titlebar {
-  top: env(safe-area-inset-top, 0px);
-}
-
-.app-main {
-  padding-top: calc(3.5rem + env(safe-area-inset-top, 0px));
-}
-
-.app-bottom-nav {
-  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
-}
-
-.app-feedback {
-  top: calc(env(safe-area-inset-top, 0px) + 3.75rem);
-}
-
-button {
-  touch-action: manipulation;
-}
-
-:focus-visible {
-  outline: 2px solid #f9a8d4;
-  outline-offset: 3px;
-}
-
-@media (max-width: 640px) {
-  input,
-  textarea,
-  select {
-    font-size: 16px !important;
-  }
-}
-
+.app-titlebar { top: env(safe-area-inset-top, 0px); }
+.app-main { padding-top: calc(3.5rem + env(safe-area-inset-top, 0px)); }
+.app-bottom-nav { bottom: max(1rem, env(safe-area-inset-bottom, 0px)); }
+.app-feedback { top: calc(env(safe-area-inset-top, 0px) + 3.75rem); }
+button { touch-action: manipulation; cursor: pointer; }
+:focus-visible { outline: 2px solid #b76c68; outline-offset: 3px; }
+@media (max-width: 640px) { input, textarea, select { font-size: 16px !important; } }
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
-
-.drag {
-  -webkit-app-region: drag !important;
-}
-
-.no-drag {
-  -webkit-app-region: no-drag !important;
-}
+.drag { -webkit-app-region: drag !important; }
+.no-drag { -webkit-app-region: no-drag !important; }

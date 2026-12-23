@@ -241,19 +241,23 @@ export default function Home() {
           aria-live="polite"
           className={`app-feedback fixed inset-x-4 z-[10000] mx-auto max-w-lg rounded-xl border px-3 py-2 text-sm shadow-lg backdrop-blur-xl ${
             actionFeedback.state === "error"
-              ? "border-red-400/20 bg-red-500/10 text-red-200"
+              ? "border-red-400/20 bg-red-500/10 text-red-700"
               : actionFeedback.state === "success"
-                ? "border-emerald-400/20 bg-emerald-500/10 text-emerald-200"
-                : "border-white/10 bg-white/5 text-white/60"
+                ? "border-emerald-400/20 bg-emerald-500/10 text-emerald-800"
+                : "border-stone-200 bg-white/5 text-stone-600"
           }`}
         >
           {actionFeedback.text}
         </p>
       )}
       <div className="flex w-full flex-col space-y-4 pr-1">
+        <header className="px-1 pb-1 pt-2">
+          <p className="text-xs font-semibold uppercase tracking-[.2em] text-rose-700">Cuốn sổ của chúng mình</p>
+          <h1 className="mt-1 font-serif text-3xl font-semibold text-stone-800">Mỗi ngày bên nhau</h1>
+          <p className="mt-1 text-sm text-stone-600">Một góc nhỏ để nhớ, để kể và để thương.</p>
+        </header>
         {/* 1. BỘ ĐẾM NGÀY YÊU NHAU */}
         <LoveCounterCard viewMode={viewMode} setViewMode={toggleView} loveTime={loveTime} loveTimeDetailed={loveTimeDetailed} />
-        <AnniversaryMemoryCard specialDays={homeData?.specialDays ?? []} />
 
         {/* 2. TRẠNG THÁI ĐỐI PHƯƠNG & BẢN THÂN */}
         <MoodCard partner={partner} partnerStatus={partnerStatus} myStatus={myStatus} onSelectMood={handleSelectMood} />
@@ -266,6 +270,7 @@ export default function Home() {
           setWidgetInput={setWidgetInput}
           onSaveWidget={handleSaveWidget}
         />
+        <AnniversaryMemoryCard specialDays={homeData?.specialDays ?? []} />
         {/* 4. TIẾN ĐỘ TODO LIST */}
         <TodoProgressCard todos={todos} />
         {/* 5. DANH SÁCH CÁC NGÀY ĐẶC BIỆT */}

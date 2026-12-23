@@ -62,12 +62,12 @@ const Sos = () => {
 
   return (
     <>
-      <div className="app-pastel-page animate-fade-in relative flex min-h-[500px] w-full flex-col p-2 text-white">
+      <div className="app-pastel-page animate-fade-in relative flex min-h-[500px] w-full flex-col p-2 text-stone-800">
         {/* HEADER */}
-        <div className="mb-3 flex items-center gap-2 border-b border-white/5 pb-3">
+        <div className="mb-3 flex items-center gap-2 border-b border-stone-200 pb-3">
           <button
             onClick={() => navigate(-1)}
-            className="rounded-lg p-1 text-white/40 transition-all hover:bg-white/5 hover:text-white active:scale-95"
+            className="rounded-lg p-1 text-stone-500 transition-all hover:bg-white/5 hover:text-stone-800 active:scale-95"
           >
             <EmojiIcon emoji="⬅️" className="text-sm" />
           </button>
@@ -82,7 +82,7 @@ const Sos = () => {
         <div className="flex h-full min-h-0 w-full scrollbar-none flex-col space-y-4 overflow-y-auto pr-1">
           {/* LOADING */}
           {loading && (
-            <div className="flex h-full flex-col items-center justify-center text-[12px] text-white/30">
+            <div className="flex h-full flex-col items-center justify-center text-[12px] text-stone-500">
               <EmojiIcon emoji="💗" className="mb-2 animate-pulse text-xl" />
               Đang kết nối cảm xúc của hai bạn...
             </div>
@@ -90,17 +90,17 @@ const Sos = () => {
 
           {/* EMPTY STATE */}
           {!loading && hasNoSignal && (
-            <div className="flex flex-col items-center justify-center py-8 text-center text-white/30">
+            <div className="flex flex-col items-center justify-center py-8 text-center text-stone-500">
               <EmojiIcon emoji="🚨" className="mb-2 animate-pulse text-2xl opacity-70" />
 
-              <div className="text-sm font-medium text-white/40">Chưa có tín hiệu nào</div>
+              <div className="text-sm font-medium text-stone-500">Chưa có tín hiệu nào</div>
 
-              <div className="mb-4 text-[11px] text-white/20">Gửi cảm xúc đầu tiên cho người ấy 💕</div>
+              <div className="mb-4 text-[11px] text-stone-400">Gửi cảm xúc đầu tiên cho người ấy 💕</div>
 
               {/* CTA BUTTON */}
               <button
                 onClick={() => setIsSignalOpen(true)}
-                className="rounded-full border border-pink-400/30 bg-pink-500/20 px-4 py-2 text-[12px] font-medium text-pink-300 transition-all hover:bg-pink-500/30 active:scale-95"
+                className="rounded-full border border-pink-400/30 bg-pink-500/20 px-4 py-2 text-[12px] font-medium text-rose-700 transition-all hover:bg-pink-500/30 active:scale-95"
               >
                 💌 Gửi tín hiệu SOS
               </button>
@@ -110,7 +110,7 @@ const Sos = () => {
           {/* CARD */}
           {!loading && !hasNoSignal && (
             <div className="flex flex-col gap-3">
-              <div className="rounded-2xl border border-white/5 bg-white/5 p-4 shadow-lg backdrop-blur-md">
+              <div className="rounded-2xl border border-stone-200 bg-white/5 p-4 shadow-lg backdrop-blur-md">
                 <LoveSOSCard
                   partner={partner}
                   partnerSignal={partnerSignal}

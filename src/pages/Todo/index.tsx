@@ -84,18 +84,18 @@ const Todo = () => {
   return (
     <div className="app-pastel-page flex min-h-[500px] w-full flex-col overflow-hidden rounded-[32px] p-5 backdrop-blur-3xl">
       {/* HEADER TÍNH NĂNG */}
-      <div className="flex items-center gap-2 border-b border-white/5 pb-4">
-        <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-pink-500/20 text-pink-400">
+      <div className="flex items-center gap-2 border-b border-stone-200 pb-4">
+        <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-pink-500/20 text-rose-700">
           <EmojiIcon emoji="🗓️" className="text-base" />
         </div>
         <div>
-          <h3 className="text-sm font-semibold text-white/90">Our Love Plans 📝</h3>
-          <p className="text-[11px] text-white/40">Giữ nút sáu chấm để sắp xếp nhé</p>
+          <h3 className="text-sm font-semibold text-stone-800">Our Love Plans 📝</h3>
+          <p className="text-[11px] text-stone-500">Giữ nút sáu chấm để sắp xếp nhé</p>
         </div>
       </div>
 
       {/* INPUT THÊM CÔNG VIỆC MỚI */}
-      <div className="mt-4 flex items-center gap-2 rounded-2xl border border-white/5 bg-white/5 p-1.5 pl-3 transition-all focus-within:border-pink-500/30">
+      <div className="mt-4 flex items-center gap-2 rounded-2xl border border-stone-200 bg-white/5 p-1.5 pl-3 transition-all focus-within:border-pink-500/30">
         <form
           className="flex w-full items-center gap-2"
           onSubmit={(event) => {
@@ -112,7 +112,7 @@ const Todo = () => {
             autoComplete="off"
             enterKeyHint="done"
             disabled={isSaving}
-            className="min-w-0 flex-1 bg-transparent py-2 text-[13px] text-white outline-none placeholder:text-white/20"
+            className="min-w-0 flex-1 bg-transparent py-2 text-[13px] text-stone-800 outline-none placeholder:text-stone-400"
           />
           <button
             type="submit"
@@ -126,7 +126,7 @@ const Todo = () => {
       </div>
 
       {errorMessage && (
-        <p role="alert" className="mt-3 rounded-xl border border-red-400/20 bg-red-500/10 px-3 py-2 text-xs text-red-200">
+        <p role="alert" className="mt-3 rounded-xl border border-red-400/20 bg-red-500/10 px-3 py-2 text-xs text-red-700">
           {errorMessage}
         </p>
       )}
@@ -141,13 +141,13 @@ const Todo = () => {
               className="mt-4 min-h-0 flex-1 scrollbar-none space-y-2.5 overflow-y-auto pr-1"
             >
               {isLoading ? (
-                <p role="status" className="py-8 text-center text-[12px] text-white/40">
+                <p role="status" className="py-8 text-center text-[12px] text-stone-500">
                   Đang tải kế hoạch...
                 </p>
               ) : todos.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center pt-10 text-center">
                   <span className="text-2xl">✨</span>
-                  <p className="mt-2 text-[12px] text-white/30">Chưa có kế hoạch nào được tạo.</p>
+                  <p className="mt-2 text-[12px] text-stone-500">Chưa có kế hoạch nào được tạo.</p>
                 </div>
               ) : (
                 todos.map((todo, index) => (
@@ -159,10 +159,10 @@ const Todo = () => {
                         {...provided.draggableProps}
                         className={`flex items-center justify-between rounded-2xl border p-3.5 transition-all duration-200 ${
                           todo.completed
-                            ? "border-white/5 bg-white/[0.02] opacity-40"
+                            ? "border-stone-200 bg-white/[0.02] opacity-40"
                             : snapshot.isDragging
                               ? "scale-[1.02] border-pink-500/40 bg-white/10 shadow-2xl" // Hiệu ứng hắt sáng đổi màu nhẹ khi đang giữ chuột kéo
-                              : "border-white/5 bg-white/5 shadow-sm hover:border-white/10"
+                              : "border-stone-200 bg-white/5 shadow-sm hover:border-stone-200"
                         }`}
                       >
                         <div className="flex flex-1 items-center gap-3 pr-2">
@@ -170,7 +170,7 @@ const Todo = () => {
                           <div
                             {...provided.dragHandleProps}
                             aria-label={`Kéo để sắp xếp: ${todo.title}`}
-                            className="flex h-11 w-11 shrink-0 cursor-grab items-center justify-center text-white/40 hover:text-white/80 active:cursor-grabbing"
+                            className="flex h-11 w-11 shrink-0 cursor-grab items-center justify-center text-stone-500 hover:text-stone-700 active:cursor-grabbing"
                           >
                             <EmojiIcon emoji="🐾" className="text-base" />
                           </div>
@@ -184,8 +184,8 @@ const Todo = () => {
                             disabled={isSaving}
                             className={`flex h-11 w-11 shrink-0 items-center justify-center transition-all disabled:cursor-wait ${
                               todo.completed
-                                ? "text-pink-300"
-                                : "text-white/50 hover:text-white"
+                                ? "text-rose-700"
+                                : "text-stone-600 hover:text-stone-800"
                             }`}
                           >
                             <span
@@ -200,13 +200,13 @@ const Todo = () => {
                           {/* NỘI DUNG TEXT VIỆC CẦN LÀM */}
                           <div className="flex flex-col">
                             <span
-                              className={`text-[13px] leading-tight font-medium text-white/90 transition-all ${
-                                todo.completed ? "text-white/40 line-through" : ""
+                              className={`text-[13px] leading-tight font-medium text-stone-800 transition-all ${
+                                todo.completed ? "text-stone-500 line-through" : ""
                               }`}
                             >
                               {todo.title}
                             </span>
-                            <span className="mt-0.5 text-[9px] tracking-wider text-white/20 uppercase">
+                            <span className="mt-0.5 text-[9px] tracking-wider text-stone-400 uppercase">
                               By: {todo.createdBy === "Phuc" ? "Phúc ❤️" : "Linh 💖"}
                             </span>
                           </div>
@@ -218,7 +218,7 @@ const Todo = () => {
                           type="button"
                           aria-label={`Xóa kế hoạch: ${todo.title}`}
                           disabled={isSaving}
-                          className="flex h-11 w-11 shrink-0 items-center justify-center text-white/40 transition-colors hover:text-red-400/80 disabled:cursor-wait"
+                          className="flex h-11 w-11 shrink-0 items-center justify-center text-stone-500 transition-colors hover:text-red-700 disabled:cursor-wait"
                         >
                           <EmojiIcon emoji="🗑️" className="text-base" />
                         </button>

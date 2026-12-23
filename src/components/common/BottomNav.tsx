@@ -4,27 +4,27 @@ import EmojiIcon from "./EmojiIcon";
 const items = [
   {
     icon: "🏠",
-    label: "HOME",
+    label: "Nhà",
     path: "/"
   },
   {
     icon: "📖",
-    label: "DIARY",
+    label: "Nhật ký",
     path: "/diary"
   },
   {
     icon: "🆘",
-    label: "SOS",
+    label: "Cần nhau",
     path: "/sos"
   },
   {
     icon: "✅",
-    label: "TODO",
+    label: "Kế hoạch",
     path: "/todo"
   },
   {
     icon: "🐻",
-    label: "YOU",
+    label: "Cá nhân",
     path: "/profile"
   }
 ];
@@ -36,7 +36,7 @@ export default function BottomNav() {
 
   return (
     <nav aria-label="Điều hướng chính" className="flex w-full justify-center">
-      <div className="app-pastel-nav relative flex w-full items-center justify-between rounded-[40px] border border-white/10 bg-white/5 px-4 py-3 shadow-[0_8px_40px_rgba(0,0,0,0.45)] backdrop-blur-3xl before:pointer-events-none before:absolute before:inset-0 before:rounded-[40px] before:bg-gradient-to-br before:from-white/10 before:to-transparent sm:px-6 sm:py-5">
+      <div className="app-pastel-nav relative flex w-full items-center justify-between rounded-[28px] border border-stone-200 px-2 py-2 sm:px-4 sm:py-3">
         {items.map((item) => {
           const isActive = location.pathname === item.path;
 
@@ -50,23 +50,18 @@ export default function BottomNav() {
               <EmojiIcon
                 emoji={item.icon}
                 className={`text-xl transition-all duration-300 ${
-                  isActive ? `scale-110 text-white` : `text-white/45 group-hover:scale-105 group-hover:text-white/80`
+                  isActive ? `scale-110 text-rose-700` : `text-stone-500 group-hover:scale-105 group-hover:text-stone-700`
                 } `}
               />
 
               <span
-                className={`text-[10px] font-light tracking-[2px] transition-all duration-300 ${
-                  isActive ? `text-white` : `text-white/45 group-hover:text-white/80`
+                className={`text-[10px] font-medium transition-all duration-300 ${
+                  isActive ? `text-rose-700` : `text-stone-500 group-hover:text-stone-700`
                 } `}
               >
                 {item.label}
               </span>
 
-              {/* ACTIVE DOT */}
-
-              {isActive && (
-                <div className="absolute -bottom-3 h-2 w-2 animate-pulse rounded-full bg-pink-400 shadow-[0_0_12px_rgba(244,114,182,0.9)]" />
-              )}
             </button>
           );
         })}

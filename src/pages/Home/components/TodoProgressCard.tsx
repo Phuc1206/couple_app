@@ -8,14 +8,14 @@ const TodoProgressCard = ({ todos }: TodoProgressCardProps) => {
 
   return (
     <>
-      <div className="app-pastel-panel flex items-center gap-4 rounded-2xl border border-white/5 bg-white/5 p-4">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-400/10 text-amber-300">
+      <div className="app-pastel-panel flex items-center gap-4 rounded-2xl border border-stone-200 bg-white/5 p-4">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-400/10 text-amber-800">
           <span aria-hidden="true" className="text-xl">✅</span>
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between text-[12px]">
-            <span className="font-semibold text-white/80">Kế hoạch chung</span>
-            <span className="font-bold text-amber-300">
+            <span className="font-semibold text-stone-700">Kế hoạch chung</span>
+            <span className="font-bold text-amber-800">
               {completedTodos}/{totalTodos} việc
             </span>
           </div>

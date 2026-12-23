@@ -12,18 +12,18 @@ const LoveCounterCard = ({ viewMode, setViewMode, loveTime, loveTimeDetailed }: 
         type="button"
         aria-label={viewMode === "days" ? "Chuyển sang bộ đếm thời gian" : "Chuyển sang bộ đếm ngày yêu nhau"}
         onClick={setViewMode}
-        className="app-pastel-panel group relative flex w-full flex-col items-center justify-center rounded-[32px] border border-white/5 bg-gradient-to-b from-pink-500/10 to-transparent p-6 text-center shadow-md backdrop-blur-xl transition-all duration-300 hover:border-pink-500/20 active:scale-[0.99]"
+        className="app-pastel-panel group relative flex w-full flex-col items-center justify-center rounded-[28px] border border-stone-200 p-8 text-center transition-all duration-300 hover:border-pink-500/20 active:scale-[0.99]"
       >
-        <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-pink-500/20 text-pink-400 transition-transform duration-500 group-hover:scale-110">
+        <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-rose-100 text-rose-700 transition-transform duration-500 group-hover:scale-110">
           <span aria-hidden="true" className="animate-pulse text-3xl">💖</span>
         </div>
 
         {viewMode === "days" ? (
           <div className="animate-fade-in w-full">
-            <h2 className="mt-3 bg-gradient-to-r from-pink-300 via-rose-300 to-amber-200 bg-clip-text text-2xl font-black tracking-wider text-transparent">
+            <h2 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-[#8d514c]">
               {loveTime.totalDays} NGÀY
             </h2>
-            <p className="mt-1 text-[11px] font-medium tracking-[1px] text-white/40 uppercase">
+            <p className="mt-1 text-[11px] font-medium tracking-[1px] text-stone-500 uppercase">
               {loveTime.years > 0 && `${loveTime.years} năm `}
               {loveTime.months > 0 && `${loveTime.months} tháng `}
               {loveTime.days} ngày bên nhau
@@ -31,19 +31,19 @@ const LoveCounterCard = ({ viewMode, setViewMode, loveTime, loveTimeDetailed }: 
           </div>
         ) : (
           <div className="animate-fade-in w-full">
-            <h2 className="mt-3 bg-gradient-to-r from-pink-200 via-rose-300 to-amber-200 bg-clip-text font-mono text-xl font-black tracking-wide text-transparent">
+            <h2 className="mt-3 font-serif text-2xl font-semibold text-[#8d514c]">
               {loveTimeDetailed.displayHours}h {loveTimeDetailed.displayMinutes}m{" "}
-              <span className="inline-block min-w-[28px] text-left text-pink-400">
+              <span className="inline-block min-w-[28px] text-left text-rose-700">
                 {String(loveTimeDetailed.displaySeconds).padStart(2, "0")}s
               </span>
             </h2>
-            <p className="mt-1 truncate px-2 font-mono text-[10px] tracking-[0.5px] text-white/30">
+            <p className="mt-1 truncate px-2 font-mono text-[10px] tracking-[0.5px] text-stone-500">
               Tương đương: {loveTimeDetailed.totalSeconds.toLocaleString()} giây yêu nhau
             </p>
           </div>
         )}
 
-        <span className="mt-3 text-[11px] text-white/50">
+        <span className="mt-3 text-[11px] text-stone-600">
           Chạm để đổi chế độ xem 🔄
         </span>
       </button>

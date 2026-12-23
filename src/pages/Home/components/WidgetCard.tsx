@@ -10,9 +10,9 @@ interface Props {
 }
 const WidgetCard = ({ data: homeData, isEditingWidget, setIsEditingWidget, widgetInput, setWidgetInput, onSaveWidget }: Props) => {
   return (
-    <div className="app-pastel-panel flex flex-col rounded-2xl border border-white/5 bg-[#2a1b1d]/40 p-4 shadow-lg">
-      <div className="flex items-center justify-between gap-3 border-b border-white/5 pb-2">
-        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-white/60">
+    <div className="app-pastel-panel flex flex-col rounded-2xl border border-stone-200 bg-[#fffaf2] p-4 shadow-lg">
+      <div className="flex items-center justify-between gap-3 border-b border-stone-200 pb-2">
+        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-stone-600">
           <span aria-hidden="true" className="shrink-0 text-sm">✨</span>
           <span>Góc nhắn gửi ngọt ngào 💭</span>
         </div>
@@ -24,11 +24,11 @@ const WidgetCard = ({ data: homeData, isEditingWidget, setIsEditingWidget, widge
                 setWidgetInput(homeData?.widgetText ?? "");
                 setIsEditingWidget(false);
               }}
-              className="min-h-11 px-2 text-xs font-medium text-white/60 hover:text-white"
+              className="min-h-11 px-2 text-xs font-medium text-stone-600 hover:text-stone-800"
             >
               Hủy
             </button>
-            <button type="button" onClick={onSaveWidget} className="min-h-11 px-2 text-xs font-bold text-pink-300 hover:text-pink-200">
+            <button type="button" onClick={onSaveWidget} className="min-h-11 px-2 text-xs font-bold text-rose-700 hover:text-rose-700">
               Lưu
             </button>
           </div>
@@ -36,7 +36,7 @@ const WidgetCard = ({ data: homeData, isEditingWidget, setIsEditingWidget, widge
           <button
             type="button"
             onClick={() => setIsEditingWidget(true)}
-            className="min-h-11 shrink-0 px-2 text-xs font-bold text-white/50 hover:text-white"
+            className="min-h-11 shrink-0 px-2 text-xs font-bold text-stone-600 hover:text-stone-800"
           >
             Sửa
           </button>
@@ -57,20 +57,20 @@ const WidgetCard = ({ data: homeData, isEditingWidget, setIsEditingWidget, widge
               aria-label="Lời nhắn của hai bạn"
               maxLength={100}
               rows={2}
-              className="w-full resize-y rounded-xl border border-white/10 bg-black/20 p-3 text-sm text-white outline-none placeholder:text-white/30"
+              className="w-full resize-y rounded-xl border border-stone-200 bg-[#f8f0e6] p-3 text-sm text-stone-800 outline-none placeholder:text-stone-500"
               placeholder="Viết gì đó cho người iu thấy đi..."
             />
-            <p className="mt-1 text-right text-[11px] text-white/35" aria-live="polite">
+            <p className="mt-1 text-right text-[11px] text-stone-500" aria-live="polite">
               {widgetInput.length}/100
             </p>
           </>
         ) : (
-          <p className="break-words text-sm leading-relaxed whitespace-pre-wrap text-white/80 italic">
+          <p className="break-words text-sm leading-relaxed whitespace-pre-wrap text-stone-700 italic">
             "{homeData?.widgetText || "Hãy viết những lời ngọt ngào tại đây..."}"
           </p>
         )}
         {homeData?.widgetUpdatedBy && (
-          <span className="mt-2 block text-right text-[10px] tracking-wider text-white/40 uppercase">
+          <span className="mt-2 block text-right text-[10px] tracking-wider text-stone-500 uppercase">
             Cập nhật bởi: {homeData.widgetUpdatedBy === "Phuc" ? "Phúc" : "Linh"}
           </span>
         )}

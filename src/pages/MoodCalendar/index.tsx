@@ -107,13 +107,13 @@ export default function MoodCalendar() {
   };
 
   return (
-    <main className="app-pastel-page animate-fade-in flex min-h-[600px] w-full flex-col gap-4 rounded-3xl p-4 text-white shadow-xl sm:p-5">
-      <header className="flex items-center gap-3 border-b border-white/5 pb-3">
+    <main className="app-pastel-page animate-fade-in flex min-h-[600px] w-full flex-col gap-4 rounded-3xl p-4 text-stone-800 shadow-xl sm:p-5">
+      <header className="flex items-center gap-3 border-b border-stone-200 pb-3">
         <button
           type="button"
           onClick={() => navigate("/")}
           aria-label="Quay lại trang chủ"
-          className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-white/60 hover:bg-white/5 hover:text-white"
+          className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-stone-600 hover:bg-white/5 hover:text-stone-800"
         >
           <EmojiIcon emoji="⬅️" className="text-base" />
         </button>
@@ -122,17 +122,17 @@ export default function MoodCalendar() {
             <EmojiIcon emoji="📆" className="text-lg" />
             Lịch tâm trạng đôi mình
           </h1>
-          <p className="mt-1 text-xs text-white/45">Mỗi ngày, mỗi người chọn một cảm xúc.</p>
+          <p className="mt-1 text-xs text-stone-500">Mỗi ngày, mỗi người chọn một cảm xúc.</p>
         </div>
       </header>
 
-      <section aria-label="Lịch tâm trạng theo tháng" className="rounded-2xl border border-white/5 bg-white/[0.025] p-3 sm:p-4">
+      <section aria-label="Lịch tâm trạng theo tháng" className="rounded-2xl border border-stone-200 bg-white/[0.025] p-3 sm:p-4">
         <div className="mb-3 flex items-center justify-between">
           <button
             type="button"
             onClick={() => changeMonth(-1)}
             aria-label="Tháng trước"
-            className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-white/70 hover:bg-white/5"
+            className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-stone-700 hover:bg-white/5"
           >
             <EmojiIcon emoji="⬅️" className="text-base" />
           </button>
@@ -142,13 +142,13 @@ export default function MoodCalendar() {
             onClick={() => changeMonth(1)}
             aria-label="Tháng sau"
             disabled={isViewingCurrentMonth}
-            className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-white/70 hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-30"
+            className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-stone-700 hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-30"
           >
             <EmojiIcon emoji="➡️" className="text-base" />
           </button>
         </div>
 
-        <div className="mb-1 grid grid-cols-7 gap-1 text-center text-[10px] font-semibold text-white/40">
+        <div className="mb-1 grid grid-cols-7 gap-1 text-center text-[10px] font-semibold text-stone-500">
           {weekDays.map((day) => <span key={day} className="py-1">{day}</span>)}
         </div>
         <div className="grid grid-cols-7 gap-1">
@@ -177,11 +177,11 @@ export default function MoodCalendar() {
                   isSelected
                     ? "border-pink-300/60 bg-pink-400/15"
                     : dateKey === todayKey
-                      ? "border-white/20 bg-white/[0.04]"
-                      : "border-transparent hover:border-white/10 hover:bg-white/[0.04]"
+                      ? "border-stone-300 bg-white/[0.04]"
+                      : "border-transparent hover:border-stone-200 hover:bg-white/[0.04]"
                 }`}
               >
-                <span className={`text-xs ${dateKey === todayKey ? "font-bold text-pink-200" : "text-white/75"}`}>{day}</span>
+                <span className={`text-xs ${dateKey === todayKey ? "font-bold text-rose-700" : "text-stone-700"}`}>{day}</span>
                 <span aria-hidden="true" className="flex items-center gap-0.5 text-[10px] leading-none">
                   <span>{phucMood?.emoji ?? "·"}</span>
                   <span>{linhMood?.emoji ?? "·"}</span>
@@ -190,7 +190,7 @@ export default function MoodCalendar() {
             );
           })}
         </div>
-        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-white/45">
+        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-stone-500">
           <span>🔵 Phúc</span>
           <span>💗 Linh</span>
           <span className="basis-full">Chạm một ngày để xem hoặc cập nhật mood.</span>
@@ -198,26 +198,26 @@ export default function MoodCalendar() {
       </section>
 
       {loadError ? (
-        <p className="text-center text-[11px] text-white/40">Tổng kết sẽ hiện khi tải được dữ liệu mood.</p>
+        <p className="text-center text-[11px] text-stone-500">Tổng kết sẽ hiện khi tải được dữ liệu mood.</p>
       ) : (
         <MoodTrendSummary year={month.getFullYear()} month={month.getMonth() + 1} entries={moodEntries} />
       )}
 
-      <section aria-label={`Tâm trạng ngày ${selectedDateLabel}`} className="rounded-2xl border border-white/5 bg-white/[0.025] p-4">
-        <p className="text-[11px] font-semibold uppercase tracking-wide text-white/45">{selectedDateLabel}</p>
+      <section aria-label={`Tâm trạng ngày ${selectedDateLabel}`} className="rounded-2xl border border-stone-200 bg-white/[0.025] p-4">
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-stone-500">{selectedDateLabel}</p>
         <div className="mt-3 grid grid-cols-2 gap-2">
           <div className="rounded-xl border border-blue-300/10 bg-blue-400/[0.04] p-3">
             <p className="text-xs font-semibold text-blue-200">Phúc</p>
-            <p className="mt-1 text-sm text-white/80">{getMoodOption(selectedEntry?.phucMood)?.emoji ?? "·"} {getMoodOption(selectedEntry?.phucMood)?.label ?? "Chưa chọn"}</p>
+            <p className="mt-1 text-sm text-stone-700">{getMoodOption(selectedEntry?.phucMood)?.emoji ?? "·"} {getMoodOption(selectedEntry?.phucMood)?.label ?? "Chưa chọn"}</p>
           </div>
           <div className="rounded-xl border border-pink-300/10 bg-pink-400/[0.04] p-3">
-            <p className="text-xs font-semibold text-pink-200">Linh</p>
-            <p className="mt-1 text-sm text-white/80">{getMoodOption(selectedEntry?.linhMood)?.emoji ?? "·"} {getMoodOption(selectedEntry?.linhMood)?.label ?? "Chưa chọn"}</p>
+            <p className="text-xs font-semibold text-rose-700">Linh</p>
+            <p className="mt-1 text-sm text-stone-700">{getMoodOption(selectedEntry?.linhMood)?.emoji ?? "·"} {getMoodOption(selectedEntry?.linhMood)?.label ?? "Chưa chọn"}</p>
           </div>
         </div>
 
         <h3 className="mt-4 text-sm font-semibold">Bạn là {currentUserName} — chọn mood</h3>
-        <p className="mt-1 text-xs text-white/45">
+        <p className="mt-1 text-xs text-stone-500">
           {selectedDate === todayKey ? "Chọn mood cho hôm nay; bạn có thể đổi lại bất cứ lúc nào." : `Đang cập nhật ngày đã qua cho ${currentUserName}.`}
         </p>
         <div className="mt-3 grid grid-cols-5 gap-1.5">
@@ -234,7 +234,7 @@ export default function MoodCalendar() {
                 className={`flex min-h-[4.5rem] flex-col items-center justify-center gap-1 rounded-xl border px-1 py-2 text-center transition-colors disabled:opacity-50 ${
                   isSelected
                     ? "border-pink-300/50 bg-pink-400/15 text-pink-100"
-                    : "border-white/5 bg-white/[0.025] text-white/70 hover:border-white/15 hover:bg-white/[0.06]"
+                    : "border-stone-200 bg-white/[0.025] text-stone-700 hover:border-white/15 hover:bg-white/[0.06]"
                 }`}
               >
                 <span aria-hidden="true" className="text-xl">{mood.emoji}</span>
@@ -243,18 +243,18 @@ export default function MoodCalendar() {
             );
           })}
         </div>
-        {isLoading && <p className="mt-3 text-xs text-white/45" role="status">Đang tải lịch tâm trạng...</p>}
+        {isLoading && <p className="mt-3 text-xs text-stone-500" role="status">Đang tải lịch tâm trạng...</p>}
         {loadError && (
-          <p className="mt-3 text-xs text-red-200" role="alert">
+          <p className="mt-3 text-xs text-red-700" role="alert">
             Không tải được lịch. Hãy kiểm tra kết nối rồi đổi tháng hoặc tải lại trang.
           </p>
         )}
         {saveFeedback && (
-          <p className={`mt-3 text-xs ${saveFeedback.startsWith("Không") ? "text-red-200" : "text-emerald-200"}`} role="status">
+          <p className={`mt-3 text-xs ${saveFeedback.startsWith("Không") ? "text-red-700" : "text-emerald-800"}`} role="status">
             {isSaving ? "Đang lưu..." : saveFeedback}
           </p>
         )}
-        {partnerMood && <p className="mt-2 text-[11px] text-white/40">{partnerName} đã chọn mood cho ngày này.</p>}
+        {partnerMood && <p className="mt-2 text-[11px] text-stone-500">{partnerName} đã chọn mood cho ngày này.</p>}
       </section>
     </main>
   );

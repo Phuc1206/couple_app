@@ -25,23 +25,23 @@ const SpecialDayModal = ({ setIsModalOpen, newTitle, setNewTitle, newDate, setNe
         aria-modal="true"
         aria-labelledby="special-day-title"
         onKeyDown={(event) => event.key === "Escape" && setIsModalOpen(false)}
-        className="app-pastel-modal max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-white/10 bg-[#160c0e]/95 p-4 shadow-2xl"
+        className="app-pastel-modal max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-stone-200 bg-[#fffaf2] p-4 shadow-2xl"
       >
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="flex items-center justify-between border-b border-white/5 pb-2">
-            <h2 id="special-day-title" className="text-sm font-bold text-white/90">Thêm ngày đặc biệt ✨</h2>
+          <div className="flex items-center justify-between border-b border-stone-200 pb-2">
+            <h2 id="special-day-title" className="text-sm font-bold text-stone-800">Thêm ngày đặc biệt ✨</h2>
             <button
               type="button"
               aria-label="Đóng"
               onClick={() => setIsModalOpen(false)}
-              className="flex h-11 w-11 items-center justify-center text-white/60 hover:text-white"
+              className="flex h-11 w-11 items-center justify-center text-stone-600 hover:text-stone-800"
             >
               <EmojiIcon emoji="✖️" className="text-xs" />
             </button>
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="special-day-name" className="text-xs font-semibold tracking-wider text-white/60 uppercase">
+            <label htmlFor="special-day-name" className="text-xs font-semibold tracking-wider text-stone-600 uppercase">
               Tên ngày đặc biệt
             </label>
             <input
@@ -52,12 +52,12 @@ const SpecialDayModal = ({ setIsModalOpen, newTitle, setNewTitle, newDate, setNe
               maxLength={60}
               required
               placeholder="Ví dụ: Chuyến đi Phú Quốc 🌊"
-              className="w-full rounded-xl border border-white/10 bg-white/5 p-3 text-sm text-white outline-none placeholder:text-white/30 focus:border-pink-500/30"
+              className="w-full rounded-xl border border-stone-200 bg-white/5 p-3 text-sm text-stone-800 outline-none placeholder:text-stone-500 focus:border-pink-500/30"
             />
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="special-day-date" className="text-xs font-semibold tracking-wider text-white/60 uppercase">
+            <label htmlFor="special-day-date" className="text-xs font-semibold tracking-wider text-stone-600 uppercase">
               Chọn ngày diễn ra
             </label>
             <input
@@ -66,20 +66,20 @@ const SpecialDayModal = ({ setIsModalOpen, newTitle, setNewTitle, newDate, setNe
               value={newDate}
               onChange={(e) => setNewDate(e.target.value)}
               required
-              className="color-white w-full rounded-xl border border-white/10 bg-white/5 p-3 text-sm text-white outline-none focus:border-pink-500/30"
+              className="color-white w-full rounded-xl border border-stone-200 bg-white/5 p-3 text-sm text-stone-800 outline-none focus:border-pink-500/30"
               style={{ colorScheme: "dark" }}
             />
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="special-day-type" className="text-xs font-semibold tracking-wider text-white/60 uppercase">
+            <label htmlFor="special-day-type" className="text-xs font-semibold tracking-wider text-stone-600 uppercase">
               Loại sự kiện
             </label>
             <select
               id="special-day-type"
               value={newType}
               onChange={(e) => setNewType(e.target.value as ISpecialDay["type"])}
-              className="w-full rounded-xl border border-white/10 bg-white/5 p-3 text-sm text-white outline-none focus:border-pink-500/30"
+              className="w-full rounded-xl border border-stone-200 bg-white/5 p-3 text-sm text-stone-800 outline-none focus:border-pink-500/30"
               style={{ colorScheme: "dark" }}
             >
               <option value="anniversary">❤️ Kỷ niệm yêu (Lặp lại)</option>
@@ -87,7 +87,7 @@ const SpecialDayModal = ({ setIsModalOpen, newTitle, setNewTitle, newDate, setNe
               <option value="valentine">💖 Valentine (Lặp lại)</option>
               <option value="travel">✈️ Chuyến đi chơi (Một lần)</option>
             </select>
-            <p className="text-[11px] leading-relaxed text-white/40">
+            <p className="text-[11px] leading-relaxed text-stone-500">
               {newType === "travel"
                 ? "Chuyến đi là mốc một lần; sau ngày này, trạng thái sẽ hiện là đã qua."
                 : "Kỷ niệm, sinh nhật và Valentine sẽ tự lặp lại mỗi năm."}
@@ -98,7 +98,7 @@ const SpecialDayModal = ({ setIsModalOpen, newTitle, setNewTitle, newDate, setNe
             <button
               type="button"
               onClick={() => setIsModalOpen(false)}
-              className="min-h-11 flex-1 rounded-xl bg-white/5 p-2 text-sm font-medium text-white/80 transition-all hover:bg-white/10"
+              className="min-h-11 flex-1 rounded-xl bg-white/5 p-2 text-sm font-medium text-stone-700 transition-all hover:bg-white/10"
             >
               Hủy
             </button>

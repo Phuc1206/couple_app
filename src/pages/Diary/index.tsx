@@ -41,13 +41,13 @@ export default function Diary() {
   });
 
   return (
-    <div className="app-pastel-page animate-fade-in relative flex min-h-[500px] w-full flex-col p-4 text-white">
+    <div className="app-pastel-page animate-fade-in relative flex min-h-[500px] w-full flex-col p-4 text-stone-800">
       {/* 🚀 HEADER TRANG */}
-      <div className="flex items-center gap-2 border-b border-white/5 pb-3">
+      <div className="flex items-center gap-2 border-b border-stone-200 pb-3">
         <button
           onClick={() => navigate(-1)} // Bấm quay lại trang Home cũ
           aria-label="Quay lại"
-          className="rounded-lg p-1 text-white/40 transition-all hover:bg-white/5 hover:text-white active:scale-95"
+          className="rounded-lg p-1 text-stone-500 transition-all hover:bg-white/5 hover:text-stone-800 active:scale-95"
         >
           <EmojiIcon emoji="⬅️" className="text-sm" />
         </button>
@@ -60,16 +60,16 @@ export default function Diary() {
       {/* 🚀 DANH SÁCH DÒNG THỜI GIAN */}
       <div className="relative mt-4 min-h-0 flex-1 scrollbar-none space-y-6 overflow-y-auto pr-1">
         {loading ? (
-          <div className="flex h-full items-center justify-center text-[12px] text-white/30">
+          <div className="flex h-full items-center justify-center text-[12px] text-stone-500">
             <EmojiIcon emoji="💗" className="mr-2 animate-pulse text-base" />
             Đang lật mở từng trang kỷ niệm...
           </div>
         ) : loadError ? (
-          <div role="alert" className="flex h-full items-center justify-center p-4 text-center text-sm text-red-200/80">
+          <div role="alert" className="flex h-full items-center justify-center p-4 text-center text-sm text-red-700/80">
             Không tải được sổ kỷ niệm. Hãy kiểm tra kết nối rồi tải lại trang.
           </div>
         ) : diaryEntries.length === 0 ? (
-          <div className="flex h-full flex-col items-center justify-center p-4 text-center text-white/30">
+          <div className="flex h-full flex-col items-center justify-center p-4 text-center text-stone-500">
             <EmojiIcon emoji="📖" className="mb-2 text-3xl opacity-30" />
             <p className="text-[12px]">Sổ kỷ niệm của hai bạn còn trống trải quá.</p>
             <p className="mt-1 text-[10px]">Hãy quay lại trang chủ ghi chép điều đầu tiên nhé!</p>
@@ -84,25 +84,25 @@ export default function Diary() {
           diaryEntries.map((day) => (
             <div key={day.id} className="animate-fade-in relative pl-8">
               {/* Chấm tròn phát sáng nhẹ dính trên trục thời gian */}
-              <div className="absolute top-1 left-[12px] h-2 w-2 rounded-full border border-pink-500/40 bg-[#160c0e] shadow-[0_0_6px_rgba(236,72,153,0.5)]" />
+              <div className="absolute top-1 left-[12px] h-2 w-2 rounded-full border border-pink-500/40 bg-[#fffaf2] shadow-[0_0_6px_rgba(236,72,153,0.5)]" />
 
               {/* Tiêu đề Ngày Tháng */}
-              <span className="text-[10px] font-bold tracking-wider text-amber-200/60 uppercase">{formatDiaryDate(day.id)}</span>
+              <span className="text-[10px] font-bold tracking-wider text-amber-800/60 uppercase">{formatDiaryDate(day.id)}</span>
 
               {/* Khối hiển thị nội dung lưu của hai người */}
               <div className="mt-2 space-y-2.5">
                 {/* 👦 PHẦN CỦA PHÚC */}
                 {day.phucData && (day.phucData.note?.trim() || day.phucData.whatILove?.trim()) ? (
                   <div
-                    className={`app-pastel-soft rounded-xl border border-white/5 bg-white/[0.02] p-2.5 ${currentUser === "Phuc" ? "border-l-2 border-l-blue-300/70" : ""}`}
+                    className={`app-pastel-soft rounded-xl border border-stone-200 bg-white/[0.02] p-2.5 ${currentUser === "Phuc" ? "border-l-2 border-l-blue-300/70" : ""}`}
                   >
                     <div className="flex items-center justify-between text-[10px] font-bold text-blue-300">
                       <span>👦 Phúc đã ghi:</span>
-                      <span className="text-[9px] font-normal text-white/20">{day.phucData.mood}</span>
+                      <span className="text-[9px] font-normal text-stone-400">{day.phucData.mood}</span>
                     </div>
-                    {day.phucData.note?.trim() && <p className="mt-1 text-[12px] text-white/80 italic">"{day.phucData.note}"</p>}
+                    {day.phucData.note?.trim() && <p className="mt-1 text-[12px] text-stone-700 italic">"{day.phucData.note}"</p>}
                     {day.phucData.whatILove && (
-                      <p className="mt-1.5 flex items-start gap-1 text-[11px] text-pink-300/70">
+                      <p className="mt-1.5 flex items-start gap-1 text-[11px] text-rose-700/70">
                         <span className="shrink-0">❤️</span>
                         <span className="font-medium">{day.phucData.whatILove}</span>
                       </p>
@@ -113,15 +113,15 @@ export default function Diary() {
                 {/* 👧 PHẦN CỦA LINH */}
                 {day.linhData && (day.linhData.note?.trim() || day.linhData.whatILove?.trim()) ? (
                   <div
-                    className={`app-pastel-soft rounded-xl border border-white/5 bg-white/[0.02] p-2.5 ${currentUser === "Linh" ? "border-l-2 border-l-pink-300/70" : ""}`}
+                    className={`app-pastel-soft rounded-xl border border-stone-200 bg-white/[0.02] p-2.5 ${currentUser === "Linh" ? "border-l-2 border-l-pink-300/70" : ""}`}
                   >
-                    <div className="flex items-center justify-between text-[10px] font-bold text-pink-300">
+                    <div className="flex items-center justify-between text-[10px] font-bold text-rose-700">
                       <span>👧 Linh đã ghi:</span>
-                      <span className="text-[9px] font-normal text-white/20">{day.linhData.mood}</span>
+                      <span className="text-[9px] font-normal text-stone-400">{day.linhData.mood}</span>
                     </div>
-                    {day.linhData.note?.trim() && <p className="mt-1 text-[12px] text-white/80 italic">"{day.linhData.note}"</p>}
+                    {day.linhData.note?.trim() && <p className="mt-1 text-[12px] text-stone-700 italic">"{day.linhData.note}"</p>}
                     {day.linhData.whatILove && (
-                      <p className="mt-1.5 flex items-start gap-1 text-[11px] text-pink-300/70">
+                      <p className="mt-1.5 flex items-start gap-1 text-[11px] text-rose-700/70">
                         <span className="shrink-0">❤️</span>
                         <span className="font-medium">{day.linhData.whatILove}</span>
                       </p>
