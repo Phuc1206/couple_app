@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useUserStore } from "../../store/userStore";
 // Thay đổi các hàm import từ file service mới
-import { ITodo, listenTodos, saveTodosToFirebase } from "../../firebase/todo.service";
+import { ITodo, addTodo, deleteTodo, listenTodos, reorderTodos, toggleTodo } from "../../firebase/todo.service";
 import EmojiIcon from "../../components/common/EmojiIcon";
 // 🚀 IMPORT CÁC COMPONENT ĐỂ LÀM KÉO THẢ
 import { DragDropContext, Droppable, Draggable, DropResult } from "@hello-pangea/dnd";
@@ -24,13 +24,12 @@ const Todo = () => {
     return () => unsub();
   }, []);
 
-  const persistTodos = async (updated: ITodo[], error: string) => {
+  const persistTodos = async (action: () => Promise<void>, error: string) => {
     setIsSaving(true);
     setErrorMessage(null);
 
     try {
-      await saveTodosToFirebase(updated);
-      setTodos(updated);
+      await action();
       return true;
     } catch (saveError) {
       console.error(error, saveError);
@@ -52,20 +51,18 @@ const Todo = () => {
       createdBy: currentUser
     };
 
-    const saved = await persistTodos([newTodo, ...todos], "Không thể thêm kế hoạch. Hãy thử lại.");
+    const saved = await persistTodos(() => addTodo(newTodo), "Không thể thêm kế hoạch. Hãy thử lại.");
     if (saved) setInputValue("");
   };
 
   // 2. Thao tác TÍCH CHỌN HOÀN THÀNH (Map qua mảng để đổi trạng thái)
-  const handleToggle = async (id: string) => {
-    const updated = todos.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t));
-    await persistTodos(updated, "Không thể cập nhật kế hoạch. Hãy thử lại.");
+  const handleToggle = async (id: string, completed: boolean) => {
+    await persistTodos(() => toggleTodo(id, completed), "Không thể cập nhật kế hoạch. Hãy thử lại.");
   };
 
   // 3. Thao tác XÓA (Filter lọc bỏ item ra khỏi mảng)
   const handleDelete = async (id: string) => {
-    const updated = todos.filter((t) => t.id !== id);
-    await persistTodos(updated, "Không thể xóa kế hoạch. Hãy thử lại.");
+    await persistTodos(() => deleteTodo(id), "Không thể xóa kế hoạch. Hãy thử lại.");
   };
 
   // 🚀 4. XỬ LÝ SẮP XẾP KHI BUÔNG CHUỘT SAU KHI KÉO THẢ
@@ -78,7 +75,7 @@ const Todo = () => {
     // Thả phần tử vào vị trí index mới
     items.splice(result.destination.index, 0, reorderedItem);
 
-    await persistTodos(items, "Không thể sắp xếp kế hoạch. Hãy thử lại.");
+    await persistTodos(() => reorderTodos(items.map((item) => item.id)), "Không thể sắp xếp kế hoạch. Hãy thử lại.");
   };
 
   return (
@@ -177,7 +174,7 @@ const Todo = () => {
 
                           {/* NÚT TÍCH CHỌN HOÀN THÀNH */}
                           <button
-                            onClick={() => handleToggle(todo.id)}
+                            onClick={() => handleToggle(todo.id, !todo.completed)}
                             type="button"
                             aria-label={`${todo.completed ? "Bỏ đánh dấu" : "Đánh dấu hoàn thành"}: ${todo.title}`}
                             aria-pressed={todo.completed}

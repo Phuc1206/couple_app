@@ -9,6 +9,7 @@ interface Props {
   onSaveWidget: () => void;
 }
 const WidgetCard = ({ data: homeData, isEditingWidget, setIsEditingWidget, widgetInput, setWidgetInput, onSaveWidget }: Props) => {
+  const updatedAt = homeData?.widgetUpdatedAt?.toDate?.();
   return (
     <div className="app-pastel-panel flex flex-col rounded-2xl border border-stone-200 bg-[#fffaf2] p-4 shadow-lg">
       <div className="flex items-center justify-between gap-3 border-b border-stone-200 pb-2">
@@ -70,8 +71,9 @@ const WidgetCard = ({ data: homeData, isEditingWidget, setIsEditingWidget, widge
           </p>
         )}
         {homeData?.widgetUpdatedBy && (
-          <span className="mt-2 block text-right text-[10px] tracking-wider text-stone-500 uppercase">
-            Cập nhật bởi: {homeData.widgetUpdatedBy === "Phuc" ? "Phúc" : "Linh"}
+          <span className="mt-2 block text-right text-[11px] text-stone-500">
+            {homeData.widgetUpdatedBy === "Phuc" ? "Phúc" : "Linh"} đã cập nhật
+            {updatedAt && ` lúc ${new Intl.DateTimeFormat("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric" }).format(updatedAt)}`}
           </span>
         )}
       </div>

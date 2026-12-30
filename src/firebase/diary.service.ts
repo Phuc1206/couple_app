@@ -1,5 +1,5 @@
 import { db } from "./config";
-import { doc, setDoc, getDoc, collection, getDocs, query, where, documentId, onSnapshot } from "firebase/firestore";
+import { doc, setDoc, getDoc, collection, getDocs, query, where, documentId, onSnapshot, orderBy, limit, startAfter } from "firebase/firestore";
 import { dailyMoodOptions, type DailyMoodId } from "../constant/variable";
 
 export interface IDiaryEntry {
@@ -74,6 +74,8 @@ export const getTodayDiary = async (user: "Phuc" | "Linh") => {
 
 export interface IDiaryTimelineItem {
   id: string; // Document ID chính là ngày dạng YYYY-MM-DD
+  phucMood?: DailyMoodId;
+  linhMood?: DailyMoodId;
   phucData?: { mood: string; note: string; whatILove: string; updatedAt: string };
   linhData?: { mood: string; note: string; whatILove: string; updatedAt: string };
 }
@@ -141,4 +143,40 @@ export const getAllDiaries = async (): Promise<IDiaryTimelineItem[]> => {
   });
 
   return diaries.sort((a, b) => b.id.localeCompare(a.id));
+};
+
+const diaryCollectionRef = collection(db, "app_data", "homepage_shared", "diary_shared");
+const toTimelineItem = (entry: { id: string; data: () => Record<string, unknown> }): IDiaryTimelineItem => ({
+  id: entry.id,
+  ...entry.data()
+} as IDiaryTimelineItem);
+
+export const getDiaryPage = async (cursor?: string, month?: string, pageSize = 20) => {
+  const constraints = [
+    ...(month ? [where(documentId(), ">=", `${month}-01`), where(documentId(), "<=", `${month}-31`)] : []),
+    orderBy(documentId(), "desc"),
+    ...(cursor ? [startAfter(cursor)] : []),
+    limit(pageSize + 1)
+  ];
+  const snapshot = await getDocs(query(diaryCollectionRef, ...constraints));
+  const page = snapshot.docs.slice(0, pageSize);
+  return {
+    entries: page.map(toTimelineItem),
+    nextCursor: snapshot.docs.length > pageSize ? page[page.length - 1]?.id : undefined
+  };
+};
+
+export const getWeekDiaries = async (startDate: string, endDate: string): Promise<IDiaryTimelineItem[]> => {
+  const snapshot = await getDocs(query(
+    diaryCollectionRef,
+    where(documentId(), ">=", startDate),
+    where(documentId(), "<=", endDate)
+  ));
+  return snapshot.docs.map(toTimelineItem).sort((a, b) => b.id.localeCompare(a.id));
+};
+
+export const getAnniversaryDiaries = async (monthDay: string, firstYear: number, currentYear: number) => {
+  const years = Array.from({ length: Math.max(0, currentYear - firstYear) }, (_, index) => currentYear - 1 - index);
+  const snapshots = await Promise.all(years.map((year) => getDoc(doc(diaryCollectionRef, `${year}-${monthDay}`))));
+  return snapshots.filter((snapshot) => snapshot.exists()).map(toTimelineItem);
 };

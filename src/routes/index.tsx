@@ -10,6 +10,7 @@ import Profile from "../pages/Profile";
 import Diary from "../pages/Diary";
 import Sos from "../pages/Sos";
 import MoodCalendar from "../pages/MoodCalendar";
+import WeekSummary from "../pages/WeekSummary";
 
 export const router = createHashRouter([
   {
@@ -44,6 +45,10 @@ export const router = createHashRouter([
       {
         path: "mood-calendar",
         element: <MoodCalendar />
+      },
+      {
+        path: "week",
+        element: <WeekSummary />
       },
       {
         path: "*",

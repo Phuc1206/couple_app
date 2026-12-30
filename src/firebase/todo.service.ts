@@ -1,28 +1,44 @@
 import { db } from "./config";
-import { doc, onSnapshot, setDoc } from "firebase/firestore";
+import { doc, onSnapshot, runTransaction } from "firebase/firestore";
 
 export interface ITodo {
-  id: string; // Tự tạo chuỗi ID ngẫu nhiên bằng crypto.randomUUID()
+  id: string;
   title: string;
   completed: boolean;
   createdBy: "Phuc" | "Linh";
+  completedAt?: string | null;
 }
 
-// Lấy reference tới document dùng chung duy nhất của 2 đứa
 const todoDocRef = doc(db, "app_data", "shared_todos");
+const readTodos = (data: { list?: ITodo[] } | undefined): ITodo[] => data?.list ?? [];
 
-// 1. Lắng nghe danh sách todo (Vị trí mảng như nào thì giao diện hiện đúng như thế)
-export const listenTodos = (callback: (todos: ITodo[]) => void) => {
-  return onSnapshot(todoDocRef, (snapshot) => {
-    if (snapshot.exists()) {
-      callback(snapshot.data().list || []);
-    } else {
-      callback([]);
-    }
+export const listenTodos = (callback: (todos: ITodo[]) => void) =>
+  onSnapshot(todoDocRef, (snapshot) => callback(readTodos(snapshot.data())));
+
+const changeTodos = async (change: (current: ITodo[]) => ITodo[]) => {
+  await runTransaction(db, async (transaction) => {
+    const snapshot = await transaction.get(todoDocRef);
+    const next = change(readTodos(snapshot.data()));
+    transaction.set(todoDocRef, { list: next }, { merge: true });
   });
 };
 
-// 2. Hàm cập nhật lại toàn bộ mảng (Dùng chung cho cả Thêm, Sửa, Xóa, Kéo thả)
-export const saveTodosToFirebase = async (newTodoList: ITodo[]) => {
-  await setDoc(todoDocRef, { list: newTodoList }, { merge: true });
-};
+export const addTodo = (todo: ITodo) =>
+  changeTodos((current) => current.some((item) => item.id === todo.id) ? current : [todo, ...current]);
+
+export const toggleTodo = (id: string, completed: boolean) =>
+  changeTodos((current) => current.map((todo) => todo.id === id
+    ? { ...todo, completed, completedAt: completed ? (todo.completed ? todo.completedAt : new Date().toISOString()) : null }
+    : todo));
+
+export const deleteTodo = (id: string) =>
+  changeTodos((current) => current.filter((todo) => todo.id !== id));
+
+export const reorderTodos = (orderedIds: string[]) =>
+  changeTodos((current) => {
+    const positions = new Map(orderedIds.map((id, index) => [id, index]));
+    const known = current.filter((todo) => positions.has(todo.id))
+      .sort((a, b) => (positions.get(a.id) ?? 0) - (positions.get(b.id) ?? 0));
+    const unseen = current.filter((todo) => !positions.has(todo.id));
+    return [...unseen, ...known];
+  });

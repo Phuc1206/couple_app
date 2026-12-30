@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { useNavigate } from "react-router-dom";
-import { getAllDiaries, IDiaryTimelineItem } from "../../firebase/diary.service";
+import { getAllDiaries, getDiaryPage, getWeekDiaries, IDiaryTimelineItem } from "../../firebase/diary.service";
 import { useUserStore } from "../../store/userStore";
 import EmojiIcon from "../../components/common/EmojiIcon";
 
@@ -11,21 +11,85 @@ export default function Diary() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const [diaries, setDiaries] = useState<IDiaryTimelineItem[]>([]);
+  const [month, setMonth] = useState("");
+  const [search, setSearch] = useState("");
+  const [nextCursor, setNextCursor] = useState<string>();
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [searchResults, setSearchResults] = useState<IDiaryTimelineItem[] | null>(null);
+  const [searchLoading, setSearchLoading] = useState(false);
+  const [searchError, setSearchError] = useState(false);
+  const searchCache = useRef(new Map<string, IDiaryTimelineItem[]>());
+  const requestId = useRef(0);
 
   useEffect(() => {
+    const id = ++requestId.current;
+    setLoading(true);
+    setLoadError(false);
+    setDiaries([]);
+    setNextCursor(undefined);
     const fetchDiaries = async () => {
       try {
-        const data = await getAllDiaries();
-        setDiaries(data);
+        const page = await getDiaryPage(undefined, month || undefined);
+        if (id !== requestId.current) return;
+        setDiaries(page.entries);
+        setNextCursor(page.nextCursor);
       } catch (error) {
+        if (id !== requestId.current) return;
         console.error("Lỗi khi đọc sổ nhật ký:", error);
         setLoadError(true);
       } finally {
-        setLoading(false);
+        if (id === requestId.current) setLoading(false);
       }
     };
     fetchDiaries();
-  }, []);
+    return () => { requestId.current += 1; };
+  }, [month]);
+
+  useEffect(() => {
+    if (!search.trim()) {
+      setSearchResults(null);
+      setSearchLoading(false);
+      setSearchError(false);
+      return;
+    }
+    let active = true;
+    setSearchLoading(true);
+    setSearchError(false);
+    const timer = window.setTimeout(async () => {
+      try {
+        let entries = searchCache.current.get(month);
+        if (!entries) {
+          entries = month ? await getWeekDiaries(`${month}-01`, `${month}-31`) : await getAllDiaries();
+          searchCache.current.set(month, entries);
+        }
+        if (active) setSearchResults(entries);
+      } catch (error) {
+        console.error("Không tìm được nhật ký:", error);
+        if (active) setSearchError(true);
+      } finally {
+        if (active) setSearchLoading(false);
+      }
+    }, 300);
+    return () => { active = false; window.clearTimeout(timer); };
+  }, [month, search]);
+
+  const loadMore = async () => {
+    if (!nextCursor || loadingMore) return;
+    const id = requestId.current;
+    setLoadingMore(true);
+    setLoadError(false);
+    try {
+      const page = await getDiaryPage(nextCursor, month || undefined);
+      if (id !== requestId.current) return;
+      setDiaries((current) => [...current, ...page.entries]);
+      setNextCursor(page.nextCursor);
+    } catch (error) {
+      console.error("Không tải được trang nhật ký tiếp theo:", error);
+      if (id === requestId.current) setLoadError(true);
+    } finally {
+      if (id === requestId.current) setLoadingMore(false);
+    }
+  };
 
   // Format ngày dạng "2026-03-29" thành "Ngày 29 tháng 03, 2026" cho lãng mạn
   const formatDiaryDate = (dateStr: string) => {
@@ -34,10 +98,13 @@ export default function Diary() {
     return d.toLocaleDateString("vi-VN", { day: "numeric", month: "long", year: "numeric" });
   };
 
-  const diaryEntries = diaries.filter((day) => {
+  const isSearching = Boolean(search.trim());
+  const diaryEntries = (isSearching ? searchResults ?? [] : diaries).filter((day) => {
     const hasPhucEntry = Boolean(day.phucData?.note?.trim() || day.phucData?.whatILove?.trim());
     const hasLinhEntry = Boolean(day.linhData?.note?.trim() || day.linhData?.whatILove?.trim());
-    return hasPhucEntry || hasLinhEntry;
+    const searchableText = [day.id, day.phucData?.note, day.phucData?.whatILove, day.linhData?.note, day.linhData?.whatILove]
+      .filter(Boolean).join(" ").toLocaleLowerCase("vi-VN");
+    return (hasPhucEntry || hasLinhEntry) && searchableText.includes(search.trim().toLocaleLowerCase("vi-VN"));
   });
 
   return (
@@ -57,22 +124,49 @@ export default function Diary() {
         </div>
       </div>
 
+      <div className="mt-4 grid gap-2 sm:grid-cols-[1fr_auto]">
+        <input
+          type="search"
+          value={search}
+          onChange={(event) => {
+            setSearch(event.target.value);
+            setSearchResults(null);
+            setSearchLoading(Boolean(event.target.value.trim()));
+          }}
+          placeholder="Tìm trong toàn bộ sổ"
+          aria-label="Tìm nhật ký theo từ khóa"
+          className="min-h-11 rounded-xl border border-stone-300 bg-[#fffdf8] px-3 text-sm text-stone-800 placeholder:text-stone-500"
+        />
+        <input
+          type="month"
+          value={month}
+          onChange={(event) => {
+            setMonth(event.target.value);
+            setSearchResults(null);
+            setSearchLoading(Boolean(search.trim()));
+          }}
+          aria-label="Lọc nhật ký theo tháng"
+          className="min-h-11 rounded-xl border border-stone-300 bg-[#fffdf8] px-3 text-sm text-stone-800"
+        />
+      </div>
+      <p className="mt-2 text-[11px] text-stone-500">Nhập từ khóa để tìm toàn bộ sổ; chọn tháng để thu hẹp kết quả.</p>
+
       {/* 🚀 DANH SÁCH DÒNG THỜI GIAN */}
       <div className="relative mt-4 min-h-0 flex-1 scrollbar-none space-y-6 overflow-y-auto pr-1">
-        {loading ? (
+        {(isSearching ? searchLoading : loading) ? (
           <div className="flex h-full items-center justify-center text-[12px] text-stone-500">
             <EmojiIcon emoji="💗" className="mr-2 animate-pulse text-base" />
             Đang lật mở từng trang kỷ niệm...
           </div>
-        ) : loadError ? (
+        ) : (isSearching ? searchError : loadError) ? (
           <div role="alert" className="flex h-full items-center justify-center p-4 text-center text-sm text-red-700/80">
             Không tải được sổ kỷ niệm. Hãy kiểm tra kết nối rồi tải lại trang.
           </div>
         ) : diaryEntries.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center p-4 text-center text-stone-500">
             <EmojiIcon emoji="📖" className="mb-2 text-3xl opacity-30" />
-            <p className="text-[12px]">Sổ kỷ niệm của hai bạn còn trống trải quá.</p>
-            <p className="mt-1 text-[10px]">Hãy quay lại trang chủ ghi chép điều đầu tiên nhé!</p>
+            <p className="text-[12px]">{isSearching ? "Không tìm thấy dòng nhật ký phù hợp." : "Chưa thấy nhật ký trong các trang đã tải."}</p>
+            {!isSearching && nextCursor && <p className="mt-1 text-[10px]">Thử tải thêm trang để xem tiếp nhé.</p>}
           </div>
         ) : (
           /* Trục line dọc chạy ngầm ở góc trái */
@@ -80,7 +174,7 @@ export default function Diary() {
         )}
 
         {/* Vòng lặp hiển thị từng ngày */}
-        {!loading &&
+        {!(isSearching ? searchLoading : loading) &&
           diaryEntries.map((day) => (
             <div key={day.id} className="animate-fade-in relative pl-8">
               {/* Chấm tròn phát sáng nhẹ dính trên trục thời gian */}
@@ -131,6 +225,11 @@ export default function Diary() {
               </div>
             </div>
           ))}
+        {!isSearching && !loading && nextCursor && (
+          <button type="button" onClick={() => void loadMore()} disabled={loadingMore} className="ml-8 min-h-11 rounded-xl border border-stone-300 bg-[#fffdf8] px-4 text-sm font-medium text-rose-700 disabled:opacity-50">
+            {loadingMore ? "Đang tải..." : "Tải thêm nhật ký"}
+          </button>
+        )}
       </div>
     </div>
   );

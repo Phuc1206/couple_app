@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { useUserStore } from "../../store/userStore";
 import { listenTodos, ITodo } from "../../firebase/todo.service";
 import { listenHomeData, updateWidgetText, updateMyMood, updateSpecialDays, IHomeData, ISpecialDay } from "../../firebase/home.service";
@@ -48,6 +49,8 @@ export default function Home() {
   const [diaryLove, setDiaryLove] = useState("");
   const [selectedDiaryDate, setSelectedDiaryDate] = useState(formatDate());
   const [isDiarySaved, setIsDiarySaved] = useState(false);
+  const [loadedDiaryKey, setLoadedDiaryKey] = useState("");
+  const diaryDraftKey = `couple-diary-draft:${currentUser}:${selectedDiaryDate}`;
   const [actionFeedback, setActionFeedback] = useState<ActionFeedback | null>(null);
 
   useEffect(() => {
@@ -102,29 +105,56 @@ export default function Home() {
     return () => clearInterval(timer);
   }, [viewMode]);
 
-  // Tự động load lại xem hôm nay mình đã viết nhật ký chưa
   useEffect(() => {
+    let active = true;
+    const key = `couple-diary-draft:${currentUser}:${selectedDiaryDate}`;
     const loadDiary = async () => {
+      let draft: { note: string; whatILove: string } | null = null;
       try {
-        const data = await getDiary(currentUser, selectedDiaryDate);
-
-        if (data) {
-          setDiaryNote(data.note);
-          setDiaryLove(data.whatILove);
-          setIsDiarySaved(true);
-        } else {
-          setDiaryNote("");
-          setDiaryLove("");
-          setIsDiarySaved(false);
+        const savedDraft = window.localStorage.getItem(key);
+        if (savedDraft) {
+          const parsed: unknown = JSON.parse(savedDraft);
+          if (parsed && typeof parsed === "object" && "note" in parsed && "whatILove" in parsed &&
+            typeof parsed.note === "string" && typeof parsed.whatILove === "string") {
+            draft = { note: parsed.note, whatILove: parsed.whatILove };
+          }
         }
       } catch (error) {
+        console.warn("Could not read diary draft:", error);
+      }
+      try {
+        const data = await getDiary(currentUser, selectedDiaryDate);
+        if (!active) return;
+        setDiaryNote(draft?.note ?? data?.note ?? "");
+        setDiaryLove(draft?.whatILove ?? data?.whatILove ?? "");
+        setIsDiarySaved(!draft && Boolean(data));
+        setLoadedDiaryKey(key);
+      } catch (error) {
+        if (!active) return;
         console.error("Could not load diary entry:", error);
-        setActionFeedback({ state: "error", text: "Không tải được nhật ký ngày đã chọn." });
+        setDiaryNote(draft?.note ?? "");
+        setDiaryLove(draft?.whatILove ?? "");
+        setIsDiarySaved(false);
+        setLoadedDiaryKey(key);
+        setActionFeedback({ state: "error", text: "Không tải được nhật ký đã lưu; bản nháp trên thiết bị vẫn có thể chỉnh sửa." });
       }
     };
 
     void loadDiary();
+    return () => { active = false; };
   }, [currentUser, selectedDiaryDate]);
+  useEffect(() => {
+    if (loadedDiaryKey !== diaryDraftKey || isDiarySaved) return;
+    try {
+      if (diaryNote.trim() || diaryLove.trim()) {
+        window.localStorage.setItem(diaryDraftKey, JSON.stringify({ note: diaryNote, whatILove: diaryLove }));
+      } else {
+        window.localStorage.removeItem(diaryDraftKey);
+      }
+    } catch (error) {
+      console.warn("Could not save diary draft:", error);
+    }
+  }, [diaryDraftKey, diaryLove, diaryNote, isDiarySaved, loadedDiaryKey]);
   useEffect(() => {
     const unsubTodos = listenTodos((data) => setTodos(data));
     const unsubHome = listenHomeData((data) => {
@@ -161,6 +191,7 @@ export default function Home() {
           note: diaryNote,
           whatILove: diaryLove
         });
+        try { window.localStorage.removeItem(diaryDraftKey); } catch (error) { console.warn("Could not clear diary draft:", error); }
         setIsDiarySaved(true);
       }
     );
@@ -286,6 +317,9 @@ export default function Home() {
         </div>
         {/* 1. BỘ ĐẾM NGÀY YÊU NHAU */}
         <LoveCounterCard viewMode={viewMode} setViewMode={toggleView} loveTime={loveTime} loveTimeDetailed={loveTimeDetailed} />
+        <Link to="/week" className="flex items-center justify-between rounded-2xl border border-stone-200 bg-[#fffaf3] px-4 py-3 text-sm font-semibold text-rose-700 shadow-sm">
+          <span>📖 Nhìn lại tuần của chúng mình</span><span aria-hidden="true">→</span>
+        </Link>
 
         {/* 2. TRẠNG THÁI ĐỐI PHƯƠNG & BẢN THÂN */}
         <MoodCard partner={partner} partnerStatus={partnerStatus} myStatus={myStatus} onSelectMood={handleSelectMood} />
@@ -325,6 +359,7 @@ export default function Home() {
             diaryNote={diaryNote}
             setDiaryNote={setDiaryNote}
             isDiarySaved={isDiarySaved}
+            isLoadingDiary={loadedDiaryKey !== diaryDraftKey}
             setIsDiarySaved={setIsDiarySaved}
           />
         </div>

@@ -12,6 +12,7 @@ interface Props {
   diaryLove: string;
   setDiaryLove: (love: string) => void;
   isDiarySaved: boolean;
+  isLoadingDiary: boolean;
   setIsDiarySaved: (saved: boolean) => void;
   onSaveDiary: () => void;
 }
@@ -23,6 +24,7 @@ const DiaryCard = ({
   diaryLove,
   setDiaryLove,
   isDiarySaved,
+  isLoadingDiary,
   setIsDiarySaved,
   onSaveDiary
 }: Props) => {
@@ -64,6 +66,10 @@ const DiaryCard = ({
             if (!isDiarySaved) onSaveDiary();
           }}
         >
+          {isLoadingDiary && <p role="status" className="text-[11px] text-stone-500">Đang mở nhật ký ngày đã chọn...</p>}
+          {!isDiarySaved && (
+            <p className="text-[11px] text-stone-500">Bản nháp được tự lưu trên thiết bị này cho đến khi bạn ghi vào sổ.</p>
+          )}
           <div className="space-y-1">
             <label htmlFor="diary-date" className="text-xs font-medium text-stone-600">Viết cho ngày</label>
 
@@ -102,7 +108,7 @@ const DiaryCard = ({
             <input
               id="diary-note"
               type="text"
-              disabled={isDiarySaved}
+              disabled={isDiarySaved || isLoadingDiary}
               value={diaryNote}
               onChange={(e) => setDiaryNote(e.target.value)}
               placeholder="Ví dụ: Hôm nay em nấu mì ngon vãi... 😭"
@@ -116,7 +122,7 @@ const DiaryCard = ({
             <input
               id="diary-love"
               type="text"
-              disabled={isDiarySaved}
+              disabled={isDiarySaved || isLoadingDiary}
               value={diaryLove}
               onChange={(e) => setDiaryLove(e.target.value)}
               placeholder="Ví dụ: Thích lúc Linh cười lúc đón tui đi làm về"
@@ -128,7 +134,7 @@ const DiaryCard = ({
           {!isDiarySaved ? (
             <button
               type="submit"
-              disabled={!diaryNote.trim() && !diaryLove.trim()}
+              disabled={isLoadingDiary || (!diaryNote.trim() && !diaryLove.trim())}
               className="min-h-11 w-full rounded-xl bg-amber-300 p-2 text-sm font-bold text-black transition-all hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-40"
             >
               Ghi lại vào nhật ký
@@ -137,6 +143,7 @@ const DiaryCard = ({
             <button
               type="button"
               onClick={() => setIsDiarySaved(false)}
+              disabled={isLoadingDiary}
               className="min-h-11 w-full rounded-xl border border-stone-200 bg-white/5 p-2 text-sm font-medium text-stone-700 transition-all hover:bg-white/10 hover:text-stone-800"
             >
               Chỉnh sửa nhật ký hôm nay

@@ -1,5 +1,5 @@
 import { db } from "./config";
-import { doc, onSnapshot, updateDoc } from "firebase/firestore";
+import { doc, onSnapshot, serverTimestamp, updateDoc, type Timestamp } from "firebase/firestore";
 export interface ISpecialDay {
   id: string;
   title: string;
@@ -9,6 +9,7 @@ export interface ISpecialDay {
 export interface IHomeData {
   widgetText: string;
   widgetUpdatedBy: string;
+  widgetUpdatedAt?: Timestamp;
   phucStatus: { online: boolean; mood: string; lastActive: any };
   linhStatus: { online: boolean; mood: string; lastActive: any };
   specialDays: ISpecialDay[];
@@ -29,7 +30,8 @@ export const listenHomeData = (callback: (data: IHomeData) => void) => {
 export const updateWidgetText = async (text: string, sender: "Phuc" | "Linh") => {
   await updateDoc(homeDocRef, {
     widgetText: text,
-    widgetUpdatedBy: sender
+    widgetUpdatedBy: sender,
+    widgetUpdatedAt: serverTimestamp()
   });
 };
 
