@@ -6,6 +6,7 @@ export interface ITodo {
   title: string;
   completed: boolean;
   createdBy: "Phuc" | "Linh";
+  createdAt?: string;
   plannedDate?: string | null;
   completedAt?: string | null;
 }

@@ -49,6 +49,7 @@ const Todo = () => {
       id: crypto.randomUUID(), // Tạo chuỗi ID ngẫu nhiên cho item
       title: inputValue,
       completed: false,
+      createdAt: new Date().toISOString(),
       plannedDate: plannedDate || null,
       createdBy: currentUser
     };
