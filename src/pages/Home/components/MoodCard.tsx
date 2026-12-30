@@ -3,6 +3,11 @@ import { moodList } from "../../../constant/variable";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+// Older entries store an emoji and a space before the label.
+function resolveMood(value?: string) {
+  return moodList.find(({ label }) => value === label || value?.slice(value.indexOf(" ") + 1) === label);
+}
+
 interface Props {
   partner: "Phuc" | "Linh";
   partnerStatus: any;
@@ -11,6 +16,8 @@ interface Props {
 }
 const MoodCard = ({ partner, partnerStatus, myStatus, onSelectMood }: Props) => {
   const moodMenuRef = useRef<HTMLDivElement>(null);
+  const mine = resolveMood(myStatus?.mood);
+  const theirs = resolveMood(partnerStatus?.mood);
   const navigate = useNavigate();
 
   const [isMoodOpen, setIsMoodOpen] = useState(false);
@@ -34,7 +41,7 @@ const MoodCard = ({ partner, partnerStatus, myStatus, onSelectMood }: Props) => 
             />
             <span className="text-[11px] font-bold text-stone-600">{partner === "Phuc" ? "Phúc" : "Linh"} đang:</span>
           </div>
-          <span className="mt-1.5 truncate text-[13px] font-semibold text-rose-700">{partnerStatus?.mood || "Đang yêu"}</span>
+          <span className="mt-1.5 truncate text-[13px] font-semibold text-rose-700"><AppIcon name={theirs?.icon ?? "heart"} className="mr-1" />{theirs?.label ?? (partnerStatus?.mood || "Đang yêu")}</span>
         </div>
 
         <div className="relative" ref={moodMenuRef}>
@@ -52,7 +59,7 @@ const MoodCard = ({ partner, partnerStatus, myStatus, onSelectMood }: Props) => 
               <AppIcon name="heart" className="text-sm" />
               <span>Tâm trạng của bạn:</span>
             </div>
-            <span className="mt-1.5 truncate text-[13px] font-semibold text-amber-800">{myStatus?.mood || "Đặt trạng thái"}</span>
+            <span className="mt-1.5 truncate text-[13px] font-semibold text-amber-800">{mine && <AppIcon name={mine.icon} className="mr-1" />}{mine?.label ?? (myStatus?.mood || "Đặt trạng thái")}</span>
           </button>
 
           {isMoodOpen && (
@@ -67,19 +74,21 @@ const MoodCard = ({ partner, partnerStatus, myStatus, onSelectMood }: Props) => 
               <div className="space-y-0.5">
                 {moodList.map((moodItem) => (
                   <button
-                    key={moodItem}
+                    key={moodItem.label}
                     type="button"
                     role="menuitemradio"
-                    aria-checked={myStatus?.mood === moodItem}
+                    aria-checked={mine === moodItem}
                     onClick={() => {
                       setIsMoodOpen(false);
-                      onSelectMood(moodItem);
+                      onSelectMood(moodItem.label);
                     }}
-                    className={`min-h-11 w-full rounded-lg px-2 py-2 text-left text-sm font-medium text-stone-800 transition-colors hover:bg-pink-500/10 hover:text-rose-700 ${
-                      myStatus?.mood === moodItem ? "bg-white/5 font-bold text-amber-800" : ""
+                    className={`flex min-h-11 w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-sm font-medium text-stone-800 transition-colors hover:bg-pink-500/10 hover:text-rose-700 ${
+                      mine === moodItem ? "bg-rose-100 font-bold text-rose-800" : ""
                     }`}
                   >
-                    {moodItem}
+                    <AppIcon name={moodItem.icon} className="text-lg text-rose-700" />
+                    {moodItem.label}
+                    {mine === moodItem && <AppIcon name="check" className="ml-auto" />}
                   </button>
                 ))}
               </div>

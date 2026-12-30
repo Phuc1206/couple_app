@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type AppIconName = "home" | "diary" | "care" | "plans" | "bear" | "calendar" | "plus" | "trash" | "back" | "next" | "close" | "refresh" | "bell" | "trend" | "sparkles" | "letter" | "heart" | "check" | "grip" | "alert" | "gift" | "cake" | "plane" | "moon";
+export type AppIconName = "home" | "diary" | "care" | "plans" | "bear" | "calendar" | "plus" | "trash" | "back" | "next" | "close" | "refresh" | "bell" | "trend" | "sparkles" | "letter" | "heart" | "check" | "grip" | "alert" | "gift" | "cake" | "plane" | "moon" | "smile" | "cloud" | "bowl" | "focus" | "leaf" | "sun";
 
 const drawings: Record<AppIconName, ReactNode> = {
   home: <>
@@ -45,6 +45,12 @@ const drawings: Record<AppIconName, ReactNode> = {
   gift: <><rect x="3" y="10" width="18" height="11" rx="1" /><path d="M2 7h20v3H2zM12 7v14M12 7C8 7 6 6 6 4.5 6 2 10 2 12 7Zm0 0c4 0 6-1 6-2.5C18 2 14 2 12 7Z" /></>,
   cake: <><path d="M4 11h16v10H4zM4 16c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2M8 11V8m4 3V8m4 3V8M8 4v1m4-1v1m4-1v1" /></>,
   plane: <><path d="m2 12 20-9-5 18-5-7-6 3 2-6zM12 14 22 3" /></>,
+  smile: <><circle cx="12" cy="12" r="9" /><path d="M8 10h.01M16 10h.01M8 14q4 5 8 0" /></>,
+  cloud: <path d="M7 18a5 5 0 1 1 0-10 6 6 0 0 1 11 2 4 4 0 1 1 0 8Z" />,
+  bowl: <><path d="M3 12h18a9 9 0 0 1-18 0ZM9 21h6M9 8l1-3m4 3 2-5" /></>,
+  focus: <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /></>,
+  leaf: <><path d="M4 16C2 6 11 5 20 3c0 11-4 18-13 15M4 21l10-11" /></>,
+  sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2" /></>,
   moon: <path d="M20 14.8A8.5 8.5 0 0 1 9.2 4 8.5 8.5 0 1 0 20 14.8Z" />
 };
 

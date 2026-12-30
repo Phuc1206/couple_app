@@ -1,16 +1,24 @@
 export const anniversaryDate = "2026-03-29";
 export const moodList = [
-  "🥰 Hạnh phúc",
-  "💖 Nhớ người iu",
-  "🤪 Nghịch ngợm",
-  "😴 Buồn ngủ",
-  "🐱 Đang dỗi",
-  "🍽️ Đang đói bụng",
-  "🔥 Đang tập trung",
-  "🥺 Cần ôm ôm",
-  '😳 Đang "iuuuu"',
-  "💩 Đang đẻ"
-];
+  { label: "Hạnh phúc", icon: "smile" },
+  { label: "Nhớ người iu", icon: "letter" },
+  { label: "Nghịch ngợm", icon: "sparkles" },
+  { label: "Buồn ngủ", icon: "moon" },
+  { label: "Đang dỗi", icon: "cloud" },
+  { label: "Đang đói bụng", icon: "bowl" },
+  { label: "Đang tập trung", icon: "focus" },
+  { label: "Cần ôm ôm", icon: "care" },
+  { label: "Đang \"iuuuu\"", icon: "heart" },
+  { label: "Đang đẻ", icon: "bear" },
+  { label: "Thấy bình yên", icon: "leaf" },
+  { label: "Hào hứng", icon: "sun" },
+  { label: "Hơi buồn", icon: "cloud" },
+  { label: "Mệt một chút", icon: "moon" },
+  { label: "Muốn được lắng nghe", icon: "care" },
+  { label: "Muốn gặp nhau", icon: "heart" },
+  { label: "Đang nhớ nhà", icon: "home" },
+  { label: "Biết ơn", icon: "gift" },
+] as const;
 
 export const dailyMoodOptions = [
   { id: "crying", emoji: "😭", label: "Khóc" },

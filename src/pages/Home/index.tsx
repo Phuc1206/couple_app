@@ -2,21 +2,16 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import AppIcon from "../../components/common/AppIcon";
 import { useUserStore } from "../../store/userStore";
-import { listenTodos, ITodo } from "../../firebase/todo.service";
 import { listenHomeData, updateWidgetText, updateMyMood, updateSpecialDays, IHomeData, ISpecialDay } from "../../firebase/home.service";
 import { calculateLoveDays, calculateLoveTimeDetailed } from "../../utils/dateUtils";
 import { formatDate, getDiary, saveDiary } from "../../firebase/diary.service";
 import { anniversaryDate } from "../../constant/variable";
-import { clearEmotionSignal, saveEmotionSignal, subscribeEmotionSignal, subscribeMySignal } from "../../firebase/emotion.service";
 import LoveCounterCard from "./components/LoveCounterCard";
 import MoodCard from "./components/MoodCard";
 import WidgetCard from "./components/WidgetCard";
-import TodoProgressCard from "./components/TodoProgressCard";
 import SpecialDaysCard from "./components/SpecialDaysCard";
 import DiaryCard from "./components/DiaryCard";
 import SpecialDayModal from "./components/SpecialDayModal";
-import LoveSOSCard from "./components/LoveSOSCard";
-import LoveSOSModal from "./components/LoveSOSModal";
 import AnniversaryMemoryCard from "./components/AnniversaryMemoryCard";
 
 type ActionFeedback = {
@@ -26,13 +21,11 @@ type ActionFeedback = {
 
 export default function Home() {
   const diarySectionRef = useRef<HTMLDivElement>(null);
-  const sosSectionRef = useRef<HTMLDivElement>(null);
   const currentUser = useUserStore((state) => state.currentUser);
   const partner: "Phuc" | "Linh" = currentUser === "Phuc" ? "Linh" : "Phuc";
 
   const [loveTime, setLoveTime] = useState(calculateLoveDays(anniversaryDate));
 
-  const [todos, setTodos] = useState<ITodo[]>([]);
   const [homeData, setHomeData] = useState<IHomeData | null>(null);
   const [widgetInput, setWidgetInput] = useState("");
   const [isEditingWidget, setIsEditingWidget] = useState(false);
@@ -65,29 +58,6 @@ export default function Home() {
     return () => window.clearTimeout(timeout);
   }, [actionFeedback]);
 
-  // 🚀 STATE QUẢN LÝ MENU CHỌN TÂM TRẠNG
-
-  const [emotion, setEmotion] = useState("");
-  const [reasons, setReasons] = useState<string[]>([]);
-  const [needs, setNeeds] = useState<string[]>([]);
-  const [level, setLevel] = useState<1 | 2 | 3>(2);
-  const [message, setMessage] = useState("");
-  const [partnerSignal, setPartnerSignal] = useState();
-  const [mySignal, setMySignal] = useState();
-  const [isSignalOpen, setIsSignalOpen] = useState(false);
-
-  useEffect(() => {
-    const unsubscribe = subscribeEmotionSignal(currentUser, (data) => {
-      console.log(data, "signal");
-      setPartnerSignal(data);
-    });
-    return unsubscribe;
-  }, [currentUser]);
-  useEffect(() => {
-    const unsub = subscribeMySignal(currentUser, setMySignal);
-
-    return unsub;
-  }, [currentUser]);
   // LOGIC TỰ ĐỘNG ĐỔI INTERVAL THEO CHẾ ĐỘ XEM
   useEffect(() => {
     setLoveTime(calculateLoveDays(anniversaryDate));
@@ -157,7 +127,6 @@ export default function Home() {
     }
   }, [diaryDraftKey, diaryLove, diaryNote, isDiarySaved, loadedDiaryKey]);
   useEffect(() => {
-    const unsubTodos = listenTodos((data) => setTodos(data));
     const unsubHome = listenHomeData((data) => {
       setHomeData(data);
 
@@ -166,10 +135,7 @@ export default function Home() {
       }
     });
 
-    return () => {
-      unsubTodos();
-      unsubHome();
-    };
+    return unsubHome;
   }, [isEditingWidget]);
   const runAction = async (successText: string, errorText: string, action: () => Promise<void>) => {
     setActionFeedback({ state: "pending", text: "Đang lưu thay đổi..." });
@@ -239,25 +205,6 @@ export default function Home() {
     return runAction("Đã xóa ngày đặc biệt.", "Không xóa được ngày đặc biệt. Hãy thử lại.", () => updateSpecialDays(updatedDays));
   };
 
-  const handleSaveSignal = async () => {
-    await runAction("Đã gửi tín hiệu cảm xúc.", "Không gửi được tín hiệu. Hãy thử lại.", async () => {
-      await saveEmotionSignal(currentUser, {
-        emotion,
-        reasons,
-        needs,
-        level,
-        message,
-        updatedAt: new Date().toISOString()
-      });
-
-      setEmotion("");
-      setReasons([]);
-      setNeeds([]);
-      setLevel(2);
-      setMessage("");
-      setIsSignalOpen(false);
-    });
-  };
   const toggleView = () => {
     if (viewMode === "days") {
       setViewMode("seconds");
@@ -265,8 +212,6 @@ export default function Home() {
       setViewMode("days");
     }
   };
-  const handleDeleteEmotion = () =>
-    runAction("Tín hiệu đã được xóa.", "Không xóa được tín hiệu. Hãy thử lại.", () => clearEmotionSignal(currentUser));
   return (
     <div className="relative w-full">
       {actionFeedback && (
@@ -303,18 +248,14 @@ export default function Home() {
             <span className="mt-1 block text-sm font-semibold text-stone-800">Viết nhật ký</span>
             <span className="block text-xs text-stone-600">Ghi lại hôm nay</span>
           </button>
-          <button
-            type="button"
-            onClick={() => {
-              sosSectionRef.current?.scrollIntoView({ block: "start" });
-              sosSectionRef.current?.focus({ preventScroll: true });
-            }}
+          <Link
+            to="/sos"
             className="rounded-2xl border border-rose-200 bg-[#fff3ee] px-4 py-3 text-left shadow-sm transition-colors hover:bg-rose-100"
           >
             <AppIcon name="care" className="text-xl text-rose-700" />
             <span className="mt-1 block text-sm font-semibold text-rose-800">Cần nhau</span>
             <span className="block text-xs text-stone-600">Gửi hoặc xem tín hiệu</span>
-          </button>
+          </Link>
         </div>
         {/* 1. BỘ ĐẾM NGÀY YÊU NHAU */}
         <LoveCounterCard viewMode={viewMode} setViewMode={toggleView} loveTime={loveTime} loveTimeDetailed={loveTimeDetailed} />
@@ -334,21 +275,8 @@ export default function Home() {
           onSaveWidget={handleSaveWidget}
         />
         <AnniversaryMemoryCard specialDays={homeData?.specialDays ?? []} />
-        {/* 4. TIẾN ĐỘ TODO LIST */}
-        <TodoProgressCard todos={todos} />
         {/* 5. DANH SÁCH CÁC NGÀY ĐẶC BIỆT */}
         <SpecialDaysCard homeData={homeData} setIsModalOpen={setIsModalOpen} onDeleteSpecialDay={handleDeleteSpecialDay} />
-        {/* 6. THÔNG BÁO ĐẶC BIỆT */}
-        <div ref={sosSectionRef} tabIndex={-1} className="scroll-mt-20 rounded-2xl">
-          <LoveSOSCard
-            partner={partner}
-            partnerSignal={partnerSignal}
-            mySignal={mySignal}
-            onOpen={() => setIsSignalOpen(true)}
-            onClear={handleDeleteEmotion}
-          />
-        </div>
-
         {/* 7. WIDGET NHẬT KÝ NHANH HÔM NAY */}
         <div ref={diarySectionRef} tabIndex={-1} className="scroll-mt-20 rounded-2xl">
           <DiaryCard
@@ -376,21 +304,6 @@ export default function Home() {
           newType={newType}
           setNewType={setNewType}
           onAddSpecialDay={handleAddSpecialDay}
-        />
-      )}
-      {isSignalOpen && (
-        <LoveSOSModal
-          reasons={reasons}
-          setReasons={setReasons}
-          onSave={handleSaveSignal}
-          open={isSignalOpen}
-          onClose={() => setIsSignalOpen(false)}
-          emotion={emotion}
-          setEmotion={setEmotion}
-          needs={needs}
-          setNeeds={setNeeds}
-          message={message}
-          setMessage={setMessage}
         />
       )}
     </div>
