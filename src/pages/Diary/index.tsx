@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { useNavigate } from "react-router-dom";
-import { getAllDiaries, getDiaryPage, getWeekDiaries, IDiaryTimelineItem } from "../../firebase/diary.service";
+import { formatDate, getAllDiaries, getDiaryPage, getWeekDiaries, IDiaryTimelineItem } from "../../firebase/diary.service";
 import { useUserStore } from "../../store/userStore";
 import AppIcon from "../../components/common/AppIcon";
 
@@ -11,7 +11,11 @@ export default function Diary() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const [diaries, setDiaries] = useState<IDiaryTimelineItem[]>([]);
-  const [month, setMonth] = useState("");
+  const [month, setMonth] = useState(() => formatDate().slice(0, 7));
+  const [selectedDay, setSelectedDay] = useState("");
+  const [year, monthNumber] = month.split("-").map(Number);
+  const daysInMonth = new Date(year, monthNumber, 0).getDate();
+  const firstColumn = (new Date(year, monthNumber - 1, 1).getDay() + 6) % 7;
   const [search, setSearch] = useState("");
   const [nextCursor, setNextCursor] = useState<string>();
   const [loadingMore, setLoadingMore] = useState(false);
@@ -25,11 +29,12 @@ export default function Diary() {
     const id = ++requestId.current;
     setLoading(true);
     setLoadError(false);
+    setLoadingMore(false);
     setDiaries([]);
     setNextCursor(undefined);
     const fetchDiaries = async () => {
       try {
-        const page = await getDiaryPage(undefined, month || undefined);
+        const page = await getDiaryPage(undefined, month || undefined, month ? 31 : 20);
         if (id !== requestId.current) return;
         setDiaries(page.entries);
         setNextCursor(page.nextCursor);
@@ -107,6 +112,9 @@ export default function Diary() {
     return (hasPhucEntry || hasLinhEntry) && searchableText.includes(search.trim().toLocaleLowerCase("vi-VN"));
   });
 
+  const markedDays = new Set(diaryEntries.map((entry) => entry.id));
+  const visibleEntries = selectedDay ? diaryEntries.filter((entry) => entry.id === selectedDay) : diaryEntries;
+
   return (
     <div className="app-pastel-page animate-fade-in relative flex min-h-[500px] w-full flex-col p-4 text-stone-800">
       {/* 🚀 HEADER TRANG */}
@@ -129,11 +137,12 @@ export default function Diary() {
           type="search"
           value={search}
           onChange={(event) => {
+            setSelectedDay("");
             setSearch(event.target.value);
             setSearchResults(null);
             setSearchLoading(Boolean(event.target.value.trim()));
           }}
-          placeholder="Tìm trong toàn bộ sổ"
+          placeholder={month ? "Tìm trong tháng này" : "Tìm trong toàn bộ sổ"}
           aria-label="Tìm nhật ký theo từ khóa"
           className="min-h-11 rounded-xl border border-stone-300 bg-[#fffdf8] px-3 text-sm text-stone-800 placeholder:text-stone-500"
         />
@@ -141,6 +150,7 @@ export default function Diary() {
           type="month"
           value={month}
           onChange={(event) => {
+            setSelectedDay("");
             setMonth(event.target.value);
             setSearchResults(null);
             setSearchLoading(Boolean(search.trim()));
@@ -149,7 +159,34 @@ export default function Diary() {
           className="min-h-11 rounded-xl border border-stone-300 bg-[#fffdf8] px-3 text-sm text-stone-800"
         />
       </div>
-      <p className="mt-2 text-[11px] text-stone-500">Nhập từ khóa để tìm toàn bộ sổ; chọn tháng để thu hẹp kết quả.</p>
+      <p className="mt-2 text-[11px] text-stone-500">Xóa tháng để tìm trong toàn bộ sổ.</p>
+
+      {month && !(isSearching ? searchLoading || searchError : loading || loadError) && (
+        <section aria-label="Lịch nhật ký" className="mt-4 rounded-2xl border border-stone-200 bg-[#fffdf8] p-3">
+          <div className="mb-2 flex items-center justify-between">
+            <h2 className="font-serif font-semibold">Lịch tháng {monthNumber}/{year}</h2>
+            {selectedDay && <button type="button" className="min-h-11 text-xs text-rose-700" onClick={() => setSelectedDay("")}>Xem cả tháng</button>}
+          </div>
+          <div className="grid grid-cols-7 gap-1 text-center text-sm">
+            {["T2", "T3", "T4", "T5", "T6", "T7", "CN"].map((day) => <span key={day} className="text-xs text-stone-500">{day}</span>)}
+            {Array.from({ length: firstColumn }, (_, i) => <span key={`blank-${i}`} />)}
+            {Array.from({ length: daysInMonth }, (_, i) => {
+              const key = `${month}-${String(i + 1).padStart(2, "0")}`;
+              const marked = markedDays.has(key);
+              return (
+                <button key={key} type="button" disabled={!marked} aria-pressed={selectedDay === key}
+                  aria-label={`${formatDiaryDate(key)}, ${marked ? "có nhật ký" : "không có kết quả"}`}
+                  onClick={() => setSelectedDay(key)}
+                  className="relative min-h-11 rounded-xl bg-rose-50 font-medium text-rose-800 aria-pressed:bg-rose-800 aria-pressed:text-white disabled:bg-transparent disabled:text-stone-400">
+                  {i + 1}
+                  {marked && <span aria-hidden="true" className="absolute bottom-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-current" />}
+                </button>
+              );
+            })}
+          </div>
+          <p className="mt-2 text-xs text-stone-600">Chạm vào ngày có chấm để đọc nhật ký.</p>
+        </section>
+      )}
 
       {/* 🚀 DANH SÁCH DÒNG THỜI GIAN */}
       <div className="relative mt-4 min-h-0 flex-1 scrollbar-none space-y-6 overflow-y-auto pr-1">
@@ -175,7 +212,7 @@ export default function Diary() {
 
         {/* Vòng lặp hiển thị từng ngày */}
         {!(isSearching ? searchLoading : loading) &&
-          diaryEntries.map((day) => (
+          visibleEntries.map((day) => (
             <div key={day.id} className="animate-fade-in relative pl-8">
               {/* Chấm tròn phát sáng nhẹ dính trên trục thời gian */}
               <div className="absolute top-1 left-[12px] h-2 w-2 rounded-full border border-pink-500/40 bg-[#fffaf2] shadow-[0_0_6px_rgba(236,72,153,0.5)]" />
