@@ -34,7 +34,7 @@ const MoodCard = ({ partner, partnerStatus, myStatus, onSelectMood }: Props) => 
             />
             <span className="text-[11px] font-bold text-stone-600">{partner === "Phuc" ? "Phúc" : "Linh"} đang:</span>
           </div>
-          <span className="mt-1.5 truncate text-[13px] font-semibold text-rose-700">{partnerStatus?.mood || "✨ Đang yêu"}</span>
+          <span className="mt-1.5 truncate text-[13px] font-semibold text-rose-700">{partnerStatus?.mood || "Đang yêu"}</span>
         </div>
 
         <div className="relative" ref={moodMenuRef}>
@@ -52,7 +52,7 @@ const MoodCard = ({ partner, partnerStatus, myStatus, onSelectMood }: Props) => 
               <AppIcon name="heart" className="text-sm" />
               <span>Tâm trạng của bạn:</span>
             </div>
-            <span className="mt-1.5 truncate text-[13px] font-semibold text-amber-800">{myStatus?.mood || "🥰 Đặt trạng thái"}</span>
+            <span className="mt-1.5 truncate text-[13px] font-semibold text-amber-800">{myStatus?.mood || "Đặt trạng thái"}</span>
           </button>
 
           {isMoodOpen && (

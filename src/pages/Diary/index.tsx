@@ -191,13 +191,13 @@ export default function Diary() {
                     className={`app-pastel-soft rounded-xl border border-stone-200 bg-white/[0.02] p-2.5 ${currentUser === "Phuc" ? "border-l-2 border-l-blue-300/70" : ""}`}
                   >
                     <div className="flex items-center justify-between text-[10px] font-bold text-blue-300">
-                      <span>👦 Phúc đã ghi:</span>
+                      <span className="flex items-center gap-1"><AppIcon name="bear" /> Phúc đã ghi:</span>
                       <span className="text-[9px] font-normal text-stone-400">{day.phucData.mood}</span>
                     </div>
                     {day.phucData.note?.trim() && <p className="mt-1 text-[12px] text-stone-700 italic">"{day.phucData.note}"</p>}
                     {day.phucData.whatILove && (
                       <p className="mt-1.5 flex items-start gap-1 text-[11px] text-rose-700/70">
-                        <span className="shrink-0">❤️</span>
+                        <AppIcon name="heart" className="shrink-0 text-rose-700" />
                         <span className="font-medium">{day.phucData.whatILove}</span>
                       </p>
                     )}
@@ -210,13 +210,13 @@ export default function Diary() {
                     className={`app-pastel-soft rounded-xl border border-stone-200 bg-white/[0.02] p-2.5 ${currentUser === "Linh" ? "border-l-2 border-l-pink-300/70" : ""}`}
                   >
                     <div className="flex items-center justify-between text-[10px] font-bold text-rose-700">
-                      <span>👧 Linh đã ghi:</span>
+                      <span className="flex items-center gap-1"><AppIcon name="heart" /> Linh đã ghi:</span>
                       <span className="text-[9px] font-normal text-stone-400">{day.linhData.mood}</span>
                     </div>
                     {day.linhData.note?.trim() && <p className="mt-1 text-[12px] text-stone-700 italic">"{day.linhData.note}"</p>}
                     {day.linhData.whatILove && (
                       <p className="mt-1.5 flex items-start gap-1 text-[11px] text-rose-700/70">
-                        <span className="shrink-0">❤️</span>
+                        <AppIcon name="heart" className="shrink-0 text-rose-700" />
                         <span className="font-medium">{day.linhData.whatILove}</span>
                       </p>
                     )}

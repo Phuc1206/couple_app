@@ -6,6 +6,7 @@ export interface ITodo {
   title: string;
   completed: boolean;
   createdBy: "Phuc" | "Linh";
+  plannedDate?: string | null;
   completedAt?: string | null;
 }
 
@@ -42,3 +43,6 @@ export const reorderTodos = (orderedIds: string[]) =>
     const unseen = current.filter((todo) => !positions.has(todo.id));
     return [...unseen, ...known];
   });
+
+export const planTodoDate = (id: string, plannedDate: string) =>
+  changeTodos((current) => current.map((todo) => todo.id === id ? { ...todo, plannedDate: plannedDate || null } : todo));

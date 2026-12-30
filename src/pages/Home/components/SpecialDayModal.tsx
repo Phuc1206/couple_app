@@ -51,7 +51,7 @@ const SpecialDayModal = ({ setIsModalOpen, newTitle, setNewTitle, newDate, setNe
               onChange={(e) => setNewTitle(e.target.value)}
               maxLength={60}
               required
-              placeholder="Ví dụ: Chuyến đi Phú Quốc 🌊"
+              placeholder="Ví dụ: Chuyến đi Phú Quốc"
               className="w-full rounded-xl border border-stone-200 bg-white/5 p-3 text-sm text-stone-800 outline-none placeholder:text-stone-500 focus:border-pink-500/30"
             />
           </div>

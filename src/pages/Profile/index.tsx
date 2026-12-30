@@ -23,7 +23,7 @@ export default function Profile() {
 
   const handleTestNotification = async () => {
     setNotificationFeedback("Đang gửi thông báo thử...");
-    const result = await sendLoveNotification("Nếu bạn thấy thông báo này thì web đã gửi thành công 💖");
+    const result = await sendLoveNotification("Nếu bạn thấy thông báo này thì web đã gửi thành công.");
     const messages = {
       sent: "Đã gửi thông báo thử. Nếu chưa thấy, hãy kiểm tra chế độ Tập trung và cài đặt thông báo của trình duyệt.",
       unsupported: "Trình duyệt này không hỗ trợ thông báo hệ thống.",
@@ -64,9 +64,9 @@ export default function Profile() {
         <AppIcon name="bear" className="text-4xl" />
       </div>
 
-      <h3 className="text-base font-semibold text-stone-800">Ai đang dùng app thế nhỉ? 🤔</h3>
+      <h3 className="text-base font-semibold text-stone-800">Ai đang dùng app thế nhỉ?</h3>
       <p className="mt-1 mb-8 text-[12px] text-stone-500">
-        Hiện tại: <span className="font-medium text-rose-700">{currentUser === "Phuc" ? "Phúc ❤️" : "Linh 💖"}</span>
+        Hiện tại: <span className="font-medium text-rose-700">{currentUser === "Phuc" ? "Phúc" : "Linh"} <AppIcon name="heart" /></span>
       </p>
 
       {/* NÚT CHỌN USER */}

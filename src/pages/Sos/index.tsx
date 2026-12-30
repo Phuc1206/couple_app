@@ -95,7 +95,7 @@ const Sos = () => {
 
               <div className="text-sm font-medium text-stone-500">Chưa có tín hiệu nào</div>
 
-              <div className="mb-4 text-[11px] text-stone-400">Gửi cảm xúc đầu tiên cho người ấy 💕</div>
+              <div className="mb-4 flex items-center gap-1 text-[11px] text-stone-500">Gửi cảm xúc đầu tiên cho người ấy <AppIcon name="heart" className="text-rose-700" /></div>
 
               {/* CTA BUTTON */}
               <button

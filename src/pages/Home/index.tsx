@@ -184,11 +184,11 @@ export default function Home() {
 
   const handleSaveDiary = () =>
     runAction(
-      "Đã lưu khoảnh khắc hôm nay ❤️",
+      "Đã lưu khoảnh khắc hôm nay",
       "Không lưu được nhật ký. Hãy thử lại.",
       async () => {
         await saveDiary(currentUser, selectedDiaryDate, {
-          mood: myStatus?.mood || "🥰 Bình thường",
+          mood: myStatus?.mood || "Bình thường",
           note: diaryNote,
           whatILove: diaryLove
         });

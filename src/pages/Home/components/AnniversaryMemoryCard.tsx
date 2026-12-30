@@ -106,7 +106,7 @@ export default function AnniversaryMemoryCard({ specialDays }: Props) {
               <p className="text-[10px] font-semibold text-blue-800">Phúc đã viết</p>
               {diaryMemory.phucData?.note && <p className="mt-1 text-xs leading-relaxed text-stone-700">{diaryMemory.phucData.note}</p>}
               {diaryMemory.phucData?.whatILove && (
-                <p className="mt-1 text-[11px] leading-relaxed text-rose-700">💗 {diaryMemory.phucData.whatILove}</p>
+                <p className="mt-1 flex items-start gap-1 text-[11px] leading-relaxed text-rose-700"><AppIcon name="heart" className="mt-0.5" /> {diaryMemory.phucData.whatILove}</p>
               )}
             </div>
           )}
@@ -115,7 +115,7 @@ export default function AnniversaryMemoryCard({ specialDays }: Props) {
               <p className="text-[10px] font-semibold text-rose-800">Linh đã viết</p>
               {diaryMemory.linhData?.note && <p className="mt-1 text-xs leading-relaxed text-stone-700">{diaryMemory.linhData.note}</p>}
               {diaryMemory.linhData?.whatILove && (
-                <p className="mt-1 text-[11px] leading-relaxed text-rose-700">💗 {diaryMemory.linhData.whatILove}</p>
+                <p className="mt-1 flex items-start gap-1 text-[11px] leading-relaxed text-rose-700"><AppIcon name="heart" className="mt-0.5" /> {diaryMemory.linhData.whatILove}</p>
               )}
             </div>
           )}

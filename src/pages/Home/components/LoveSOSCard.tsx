@@ -60,7 +60,7 @@ const LoveSOSCard = ({ partner, mySignal, partnerSignal, onOpen, onClear }: Prop
             </div>
 
             <div className="flex-1">
-              <p className="text-sm font-semibold text-stone-800">🤍 Bạn đang phát tín hiệu SOS</p>
+              <p className="flex items-center gap-1 text-sm font-semibold text-stone-800"><AppIcon name="heart" className="text-red-700" /> Bạn đang phát tín hiệu SOS</p>
 
               <p className="mt-1 text-xs text-stone-600">Bạn đang cảm thấy {emotionMap[mySignal.emotion]}</p>
             </div>
@@ -103,7 +103,7 @@ const LoveSOSCard = ({ partner, mySignal, partnerSignal, onOpen, onClear }: Prop
             </div>
 
             <div className="flex-1">
-              <p className="text-sm font-semibold text-stone-800">🥺 {partner === "Phuc" ? "Phúc" : "Linh"} đang cần bạn</p>
+              <p className="flex items-center gap-1 text-sm font-semibold text-stone-800"><AppIcon name="care" className="text-rose-700" /> {partner === "Phuc" ? "Phúc" : "Linh"} đang cần bạn</p>
 
               <p className="mt-1 text-xs text-stone-600">Người ấy đang cảm thấy {emotionMap[partnerSignal.emotion]}</p>
             </div>
@@ -147,7 +147,7 @@ const LoveSOSCard = ({ partner, mySignal, partnerSignal, onOpen, onClear }: Prop
 
       {!hasMySignal && !hasPartnerSignal && (
         <div className="mt-5 rounded-2xl bg-[#f8f0e6] p-4">
-          <p className="text-center text-xs text-stone-600">🌙 Mọi thứ vẫn tuyệt cà là vời</p>
+          <p className="flex items-center justify-center gap-1 text-center text-xs text-stone-600"><AppIcon name="moon" className="text-rose-700" /> Mọi thứ vẫn tuyệt cà là vời</p>
         </div>
       )}
     </div>

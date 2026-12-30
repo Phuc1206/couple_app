@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type AppIconName = "home" | "diary" | "care" | "plans" | "bear" | "calendar" | "plus" | "trash" | "back" | "next" | "close" | "refresh" | "bell" | "trend" | "sparkles" | "letter" | "heart" | "check" | "grip" | "alert" | "gift" | "cake" | "plane";
+export type AppIconName = "home" | "diary" | "care" | "plans" | "bear" | "calendar" | "plus" | "trash" | "back" | "next" | "close" | "refresh" | "bell" | "trend" | "sparkles" | "letter" | "heart" | "check" | "grip" | "alert" | "gift" | "cake" | "plane" | "moon";
 
 const drawings: Record<AppIconName, ReactNode> = {
   home: <>
@@ -44,7 +44,8 @@ const drawings: Record<AppIconName, ReactNode> = {
   alert: <><path d="M12 21s-8.5-5.4-8.5-11.2A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.5 3.1C20.5 15.6 12 21 12 21Z" /><path d="M12 9v5M12 17h.01" /></>,
   gift: <><rect x="3" y="10" width="18" height="11" rx="1" /><path d="M2 7h20v3H2zM12 7v14M12 7C8 7 6 6 6 4.5 6 2 10 2 12 7Zm0 0c4 0 6-1 6-2.5C18 2 14 2 12 7Z" /></>,
   cake: <><path d="M4 11h16v10H4zM4 16c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2M8 11V8m4 3V8m4 3V8M8 4v1m4-1v1m4-1v1" /></>,
-  plane: <><path d="m2 12 20-9-5 18-5-7-6 3 2-6zM12 14 22 3" /></>
+  plane: <><path d="m2 12 20-9-5 18-5-7-6 3 2-6zM12 14 22 3" /></>,
+  moon: <path d="M20 14.8A8.5 8.5 0 0 1 9.2 4 8.5 8.5 0 1 0 20 14.8Z" />
 };
 
 export default function AppIcon({ name, className = "" }: { name: AppIconName; className?: string }) {

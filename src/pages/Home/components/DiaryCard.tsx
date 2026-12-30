@@ -99,7 +99,7 @@ const DiaryCard = ({
               </button>
             </div>
             <p className="mt-1 text-sm leading-relaxed text-stone-800">{dailyPrompt.text}</p>
-            <p className="mt-1 text-[10px] text-stone-500">Câu hỏi chỉ để gợi ý, bạn có thể bỏ qua hoặc trả lời theo cách riêng.</p>
+            <p className="mt-1 text-[10px] text-stone-500">Thử viết hai câu: chuyện gì đã xảy ra, rồi lúc đó bạn thấy thế nào?</p>
           </div>
 
           {/* Ô 1: Note ngắn hôm nay */}
@@ -111,21 +111,21 @@ const DiaryCard = ({
               disabled={isDiarySaved || isLoadingDiary}
               value={diaryNote}
               onChange={(e) => setDiaryNote(e.target.value)}
-              placeholder="Ví dụ: Hôm nay em nấu mì ngon vãi... 😭"
+              placeholder="Mình nhớ nhất lúc… Khi ấy mình cảm thấy…"
               className="w-full rounded-xl border border-stone-300 bg-[#fffdf8] focus:border-rose-400 focus:ring-2 focus:ring-rose-200/60 p-3 text-sm text-stone-800 outline-none placeholder:text-stone-500 disabled:opacity-60"
             />
           </div>
 
           {/* Ô 2: Điều thích ở đối phương hôm nay */}
           <div className="space-y-1">
-            <label htmlFor="diary-love" className="text-xs font-medium text-rose-700/70">Điều thích nhất ở bạn kia hôm nay? ❤️</label>
+            <label htmlFor="diary-love" className="flex items-center gap-1 text-xs font-medium text-rose-700/70">Điều thích nhất ở bạn kia hôm nay? <AppIcon name="heart" /></label>
             <input
               id="diary-love"
               type="text"
               disabled={isDiarySaved || isLoadingDiary}
               value={diaryLove}
               onChange={(e) => setDiaryLove(e.target.value)}
-              placeholder="Ví dụ: Thích lúc Linh cười lúc đón tui đi làm về"
+              placeholder="Hôm nay mình cảm ơn bạn vì…"
               className="w-full rounded-xl border border-stone-300 bg-[#fffdf8] focus:border-rose-400 focus:ring-2 focus:ring-rose-200/60 p-3 text-sm text-stone-800 outline-none placeholder:text-stone-500 disabled:opacity-60"
             />
           </div>
