@@ -1,29 +1,29 @@
 import { useLocation, useNavigate } from "react-router-dom";
-import EmojiIcon from "./EmojiIcon";
+import NavIcon, { type NavIconName } from "./NavIcon";
 
-const items = [
+const items: { icon: NavIconName; label: string; path: string }[] = [
   {
-    icon: "🏠",
+    icon: "home",
     label: "Nhà",
     path: "/"
   },
   {
-    icon: "📖",
+    icon: "diary",
     label: "Nhật ký",
     path: "/diary"
   },
   {
-    icon: "🆘",
+    icon: "care",
     label: "Cần nhau",
     path: "/sos"
   },
   {
-    icon: "✅",
+    icon: "plans",
     label: "Kế hoạch",
     path: "/todo"
   },
   {
-    icon: "🐻",
+    icon: "bear",
     label: "Cá nhân",
     path: "/profile"
   }
@@ -45,23 +45,22 @@ export default function BottomNav() {
               key={item.path}
               onClick={() => navigate(item.path)}
               aria-current={isActive ? "page" : undefined}
-              className="group no-drag relative flex min-h-11 min-w-11 flex-1 flex-col items-center justify-center gap-1 transition-all duration-300"
+              className={`group no-drag relative flex min-h-12 min-w-11 flex-1 flex-col items-center justify-center gap-1 rounded-2xl transition-colors duration-200 ${isActive ? "bg-rose-100/80" : "hover:bg-stone-100"}`}
             >
-              <EmojiIcon
-                emoji={item.icon}
-                className={`text-xl transition-all duration-300 ${
-                  isActive ? `scale-110 text-rose-700` : `text-stone-500 group-hover:scale-105 group-hover:text-stone-700`
+              <NavIcon
+                name={item.icon}
+                className={`h-6 w-6 transition-colors duration-200 ${
+                  isActive ? `text-rose-700` : `text-stone-600 group-hover:text-stone-800`
                 } `}
               />
 
               <span
-                className={`text-[10px] font-medium transition-all duration-300 ${
+                className={`text-[10px] font-medium transition-colors duration-200 ${
                   isActive ? `text-rose-700` : `text-stone-500 group-hover:text-stone-700`
                 } `}
               >
                 {item.label}
               </span>
-
             </button>
           );
         })}
