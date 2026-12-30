@@ -73,13 +73,13 @@ const DiaryCard = ({
               value={selectedDiaryDate}
               max={formatDate()}
               onChange={(e) => setSelectedDiaryDate(e.target.value)}
-              className="w-full rounded-xl border border-stone-200 bg-black/25 p-3 text-sm text-stone-800 outline-none"
+              className="w-full rounded-xl border border-stone-300 bg-[#fffdf8] focus:border-rose-400 focus:ring-2 focus:ring-rose-200/60 p-3 text-sm text-stone-800 outline-none"
             />
           </div>
 
           <div className="app-pastel-soft rounded-xl border border-stone-200 p-3" aria-live="polite">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-[11px] font-semibold text-pink-100">
+              <p className="text-[11px] font-semibold text-rose-700">
                 💭 Gợi ý hôm nay <span className="font-normal text-stone-500">· {dailyPrompt.category}</span>
               </p>
               <button
@@ -106,7 +106,7 @@ const DiaryCard = ({
               value={diaryNote}
               onChange={(e) => setDiaryNote(e.target.value)}
               placeholder="Ví dụ: Hôm nay em nấu mì ngon vãi... 😭"
-              className="w-full rounded-xl border border-stone-200 bg-black/25 p-3 text-sm text-stone-800 outline-none placeholder:text-stone-500 disabled:opacity-60"
+              className="w-full rounded-xl border border-stone-300 bg-[#fffdf8] focus:border-rose-400 focus:ring-2 focus:ring-rose-200/60 p-3 text-sm text-stone-800 outline-none placeholder:text-stone-500 disabled:opacity-60"
             />
           </div>
 
@@ -120,7 +120,7 @@ const DiaryCard = ({
               value={diaryLove}
               onChange={(e) => setDiaryLove(e.target.value)}
               placeholder="Ví dụ: Thích lúc Linh cười lúc đón tui đi làm về"
-              className="w-full rounded-xl border border-stone-200 bg-black/25 p-3 text-sm text-stone-800 outline-none placeholder:text-stone-500 disabled:opacity-60"
+              className="w-full rounded-xl border border-stone-300 bg-[#fffdf8] focus:border-rose-400 focus:ring-2 focus:ring-rose-200/60 p-3 text-sm text-stone-800 outline-none placeholder:text-stone-500 disabled:opacity-60"
             />
           </div>
 

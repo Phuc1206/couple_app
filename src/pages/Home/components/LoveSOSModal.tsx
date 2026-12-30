@@ -169,7 +169,7 @@ const LoveSOSModal = ({
               aria-label="Lời nhắn kèm tín hiệu SOS"
               maxLength={500}
               placeholder="Ví dụ: Hôm nay em hơi mệt, chỉ cần anh ôm em một cái thôi."
-              className="min-h-28 w-full resize-y rounded-2xl border border-stone-200 bg-black/30 p-4 text-sm text-stone-800 outline-none placeholder:text-stone-500"
+              className="min-h-28 w-full resize-y rounded-2xl border border-stone-300 bg-[#fffdf8] focus:border-rose-400 focus:ring-2 focus:ring-rose-200/60 p-4 text-sm text-stone-800 outline-none placeholder:text-stone-500"
             />
 
             <button type="button" onClick={onSave} className="mt-5 min-h-11 w-full rounded-2xl bg-red-500 py-3 font-semibold text-stone-800">

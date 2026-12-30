@@ -136,7 +136,7 @@ export default function MoodCalendar() {
           >
             <EmojiIcon emoji="⬅️" className="text-base" />
           </button>
-          <h2 className="text-sm font-semibold capitalize text-pink-100">{monthLabel}</h2>
+          <h2 className="text-sm font-semibold capitalize text-rose-700">{monthLabel}</h2>
           <button
             type="button"
             onClick={() => changeMonth(1)}
@@ -207,7 +207,7 @@ export default function MoodCalendar() {
         <p className="text-[11px] font-semibold uppercase tracking-wide text-stone-500">{selectedDateLabel}</p>
         <div className="mt-3 grid grid-cols-2 gap-2">
           <div className="rounded-xl border border-blue-300/10 bg-blue-400/[0.04] p-3">
-            <p className="text-xs font-semibold text-blue-200">Phúc</p>
+            <p className="text-xs font-semibold text-blue-700">Phúc</p>
             <p className="mt-1 text-sm text-stone-700">{getMoodOption(selectedEntry?.phucMood)?.emoji ?? "·"} {getMoodOption(selectedEntry?.phucMood)?.label ?? "Chưa chọn"}</p>
           </div>
           <div className="rounded-xl border border-pink-300/10 bg-pink-400/[0.04] p-3">
@@ -233,7 +233,7 @@ export default function MoodCalendar() {
                 aria-pressed={isSelected}
                 className={`flex min-h-[4.5rem] flex-col items-center justify-center gap-1 rounded-xl border px-1 py-2 text-center transition-colors disabled:opacity-50 ${
                   isSelected
-                    ? "border-pink-300/50 bg-pink-400/15 text-pink-100"
+                    ? "border-pink-300/50 bg-pink-400/15 text-rose-700"
                     : "border-stone-200 bg-white/[0.025] text-stone-700 hover:border-white/15 hover:bg-white/[0.06]"
                 }`}
               >

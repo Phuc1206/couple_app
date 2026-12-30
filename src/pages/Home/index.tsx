@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useUserStore } from "../../store/userStore";
 import { listenTodos, ITodo } from "../../firebase/todo.service";
 import { listenHomeData, updateWidgetText, updateMyMood, updateSpecialDays, IHomeData, ISpecialDay } from "../../firebase/home.service";
@@ -23,6 +23,8 @@ type ActionFeedback = {
 };
 
 export default function Home() {
+  const diarySectionRef = useRef<HTMLDivElement>(null);
+  const sosSectionRef = useRef<HTMLDivElement>(null);
   const currentUser = useUserStore((state) => state.currentUser);
   const partner: "Phuc" | "Linh" = currentUser === "Phuc" ? "Linh" : "Phuc";
 
@@ -256,6 +258,32 @@ export default function Home() {
           <h1 className="mt-1 font-serif text-3xl font-semibold text-stone-800">Mỗi ngày bên nhau</h1>
           <p className="mt-1 text-sm text-stone-600">Một góc nhỏ để nhớ, để kể và để thương.</p>
         </header>
+        <div className="grid grid-cols-2 gap-3" aria-label="Lối tắt">
+          <button
+            type="button"
+            onClick={() => {
+              diarySectionRef.current?.scrollIntoView({ block: "start" });
+              diarySectionRef.current?.focus({ preventScroll: true });
+            }}
+            className="rounded-2xl border border-stone-200 bg-[#fffaf3] px-4 py-3 text-left shadow-sm transition-colors hover:bg-rose-50"
+          >
+            <span className="text-xl" aria-hidden="true">📖</span>
+            <span className="mt-1 block text-sm font-semibold text-stone-800">Viết nhật ký</span>
+            <span className="block text-xs text-stone-600">Ghi lại hôm nay</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              sosSectionRef.current?.scrollIntoView({ block: "start" });
+              sosSectionRef.current?.focus({ preventScroll: true });
+            }}
+            className="rounded-2xl border border-rose-200 bg-[#fff3ee] px-4 py-3 text-left shadow-sm transition-colors hover:bg-rose-100"
+          >
+            <span className="text-xl" aria-hidden="true">🫂</span>
+            <span className="mt-1 block text-sm font-semibold text-rose-800">Cần nhau</span>
+            <span className="block text-xs text-stone-600">Gửi hoặc xem tín hiệu</span>
+          </button>
+        </div>
         {/* 1. BỘ ĐẾM NGÀY YÊU NHAU */}
         <LoveCounterCard viewMode={viewMode} setViewMode={toggleView} loveTime={loveTime} loveTimeDetailed={loveTimeDetailed} />
 
@@ -276,26 +304,30 @@ export default function Home() {
         {/* 5. DANH SÁCH CÁC NGÀY ĐẶC BIỆT */}
         <SpecialDaysCard homeData={homeData} setIsModalOpen={setIsModalOpen} onDeleteSpecialDay={handleDeleteSpecialDay} />
         {/* 6. THÔNG BÁO ĐẶC BIỆT */}
-        <LoveSOSCard
-          partner={partner}
-          partnerSignal={partnerSignal}
-          mySignal={mySignal}
-          onOpen={() => setIsSignalOpen(true)}
-          onClear={handleDeleteEmotion}
-        />
+        <div ref={sosSectionRef} tabIndex={-1} className="scroll-mt-20 rounded-2xl">
+          <LoveSOSCard
+            partner={partner}
+            partnerSignal={partnerSignal}
+            mySignal={mySignal}
+            onOpen={() => setIsSignalOpen(true)}
+            onClear={handleDeleteEmotion}
+          />
+        </div>
 
         {/* 7. WIDGET NHẬT KÝ NHANH HÔM NAY */}
-        <DiaryCard
-          selectedDiaryDate={selectedDiaryDate}
-          setSelectedDiaryDate={setSelectedDiaryDate}
-          onSaveDiary={handleSaveDiary}
-          diaryLove={diaryLove}
-          setDiaryLove={setDiaryLove}
-          diaryNote={diaryNote}
-          setDiaryNote={setDiaryNote}
-          isDiarySaved={isDiarySaved}
-          setIsDiarySaved={setIsDiarySaved}
-        />
+        <div ref={diarySectionRef} tabIndex={-1} className="scroll-mt-20 rounded-2xl">
+          <DiaryCard
+            selectedDiaryDate={selectedDiaryDate}
+            setSelectedDiaryDate={setSelectedDiaryDate}
+            onSaveDiary={handleSaveDiary}
+            diaryLove={diaryLove}
+            setDiaryLove={setDiaryLove}
+            diaryNote={diaryNote}
+            setDiaryNote={setDiaryNote}
+            isDiarySaved={isDiarySaved}
+            setIsDiarySaved={setIsDiarySaved}
+          />
+        </div>
       </div>
       {/* LỚP PHỦ GLASSMORPHISM MODAL THÊM NGÀY */}
       {isModalOpen && (
