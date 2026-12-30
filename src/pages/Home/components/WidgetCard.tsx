@@ -1,4 +1,5 @@
 import type { IHomeData } from "../../../firebase/home.service";
+import AppIcon from "../../../components/common/AppIcon";
 
 interface Props {
   data: IHomeData | null;
@@ -14,8 +15,8 @@ const WidgetCard = ({ data: homeData, isEditingWidget, setIsEditingWidget, widge
     <div className="app-pastel-panel flex flex-col rounded-2xl border border-stone-200 bg-[#fffaf2] p-4 shadow-lg">
       <div className="flex items-center justify-between gap-3 border-b border-stone-200 pb-2">
         <div className="flex items-center gap-1.5 text-[11px] font-semibold text-stone-600">
-          <span aria-hidden="true" className="shrink-0 text-sm">✨</span>
-          <span>Góc nhắn gửi ngọt ngào 💭</span>
+          <AppIcon name="sparkles" className="text-sm text-rose-700" />
+          <span>Góc nhắn gửi ngọt ngào</span>
         </div>
         {isEditingWidget ? (
           <div className="flex shrink-0 items-center gap-2">

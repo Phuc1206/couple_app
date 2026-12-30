@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useUserStore } from "../../store/userStore";
-import EmojiIcon from "../../components/common/EmojiIcon";
+import AppIcon from "../../components/common/AppIcon";
 import {
   getLoveNotificationStatus,
   requestLoveNotificationPermission,
@@ -61,7 +61,7 @@ export default function Profile() {
   return (
     <div className="app-pastel-page animate-fade-in flex min-h-[500px] w-full flex-col items-center justify-center rounded-[32px] p-6 backdrop-blur-3xl">
       <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-pink-500/10 text-rose-700">
-        <EmojiIcon emoji="🐻" className="text-4xl" />
+        <AppIcon name="bear" className="text-4xl" />
       </div>
 
       <h3 className="text-base font-semibold text-stone-800">Ai đang dùng app thế nhỉ? 🤔</h3>
@@ -83,7 +83,7 @@ export default function Profile() {
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#fcd34d] text-xs font-bold text-black">P</div>
             <span className="text-sm font-medium">Mình là Phúc</span>
           </div>
-          {currentUser === "Phuc" && <EmojiIcon emoji="💖" className="text-sm" />}
+          {currentUser === "Phuc" && <AppIcon name="heart" className="text-sm" />}
         </button>
 
         <button
@@ -98,14 +98,14 @@ export default function Profile() {
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-pink-400 text-xs font-bold text-black">L</div>
             <span className="text-sm font-medium">Mình là Linh</span>
           </div>
-          {currentUser === "Linh" && <EmojiIcon emoji="💖" className="text-sm" />}
+          {currentUser === "Linh" && <AppIcon name="heart" className="text-sm" />}
         </button>
       </div>
 
       {notificationStatus !== "electron" && (
         <section className="mt-6 w-full rounded-2xl border border-stone-200 bg-white/[0.03] p-4">
           <div className="flex items-center gap-2 text-sm font-medium text-stone-700">
-            <EmojiIcon emoji="🔔" className="text-base" />
+            <AppIcon name="bell" className="text-base" />
             Thông báo trên web
           </div>
           <p className="mt-2 text-xs leading-relaxed text-stone-500">{notificationMessage}</p>

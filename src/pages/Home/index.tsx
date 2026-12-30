@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import AppIcon from "../../components/common/AppIcon";
 import { useUserStore } from "../../store/userStore";
 import { listenTodos, ITodo } from "../../firebase/todo.service";
 import { listenHomeData, updateWidgetText, updateMyMood, updateSpecialDays, IHomeData, ISpecialDay } from "../../firebase/home.service";
@@ -298,7 +299,7 @@ export default function Home() {
             }}
             className="rounded-2xl border border-stone-200 bg-[#fffaf3] px-4 py-3 text-left shadow-sm transition-colors hover:bg-rose-50"
           >
-            <span className="text-xl" aria-hidden="true">📖</span>
+            <AppIcon name="diary" className="text-xl text-rose-700" />
             <span className="mt-1 block text-sm font-semibold text-stone-800">Viết nhật ký</span>
             <span className="block text-xs text-stone-600">Ghi lại hôm nay</span>
           </button>
@@ -310,7 +311,7 @@ export default function Home() {
             }}
             className="rounded-2xl border border-rose-200 bg-[#fff3ee] px-4 py-3 text-left shadow-sm transition-colors hover:bg-rose-100"
           >
-            <span className="text-xl" aria-hidden="true">🫂</span>
+            <AppIcon name="care" className="text-xl text-rose-700" />
             <span className="mt-1 block text-sm font-semibold text-rose-800">Cần nhau</span>
             <span className="block text-xs text-stone-600">Gửi hoặc xem tín hiệu</span>
           </button>
@@ -318,7 +319,7 @@ export default function Home() {
         {/* 1. BỘ ĐẾM NGÀY YÊU NHAU */}
         <LoveCounterCard viewMode={viewMode} setViewMode={toggleView} loveTime={loveTime} loveTimeDetailed={loveTimeDetailed} />
         <Link to="/week" className="flex items-center justify-between rounded-2xl border border-stone-200 bg-[#fffaf3] px-4 py-3 text-sm font-semibold text-rose-700 shadow-sm">
-          <span>📖 Nhìn lại tuần của chúng mình</span><span aria-hidden="true">→</span>
+          <span className="flex items-center gap-2"><AppIcon name="diary" className="text-lg" /> Nhìn lại tuần của chúng mình</span><AppIcon name="next" className="text-lg" />
         </Link>
 
         {/* 2. TRẠNG THÁI ĐỐI PHƯƠNG & BẢN THÂN */}

@@ -1,6 +1,6 @@
 import type { FormEvent } from "react";
 import type { ISpecialDay } from "../../../firebase/home.service";
-import EmojiIcon from "../../../components/common/EmojiIcon";
+import AppIcon from "../../../components/common/AppIcon";
 
 interface Props {
   setIsModalOpen: (open: boolean) => void;
@@ -29,14 +29,14 @@ const SpecialDayModal = ({ setIsModalOpen, newTitle, setNewTitle, newDate, setNe
       >
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="flex items-center justify-between border-b border-stone-200 pb-2">
-            <h2 id="special-day-title" className="text-sm font-bold text-stone-800">Thêm ngày đặc biệt ✨</h2>
+            <h2 id="special-day-title" className="flex items-center gap-2 text-sm font-bold text-stone-800"><AppIcon name="sparkles" className="text-rose-700" /> Thêm ngày đặc biệt</h2>
             <button
               type="button"
               aria-label="Đóng"
               onClick={() => setIsModalOpen(false)}
               className="flex h-11 w-11 items-center justify-center text-stone-600 hover:text-stone-800"
             >
-              <EmojiIcon emoji="✖️" className="text-xs" />
+              <AppIcon name="close" className="text-xs" />
             </button>
           </div>
 
@@ -67,7 +67,6 @@ const SpecialDayModal = ({ setIsModalOpen, newTitle, setNewTitle, newDate, setNe
               onChange={(e) => setNewDate(e.target.value)}
               required
               className="color-white w-full rounded-xl border border-stone-200 bg-white/5 p-3 text-sm text-stone-800 outline-none focus:border-pink-500/30"
-              style={{ colorScheme: "dark" }}
             />
           </div>
 
@@ -82,10 +81,10 @@ const SpecialDayModal = ({ setIsModalOpen, newTitle, setNewTitle, newDate, setNe
               className="w-full rounded-xl border border-stone-200 bg-white/5 p-3 text-sm text-stone-800 outline-none focus:border-pink-500/30"
               style={{ colorScheme: "dark" }}
             >
-              <option value="anniversary">❤️ Kỷ niệm yêu (Lặp lại)</option>
-              <option value="birthday">🎂 Sinh nhật (Lặp lại)</option>
-              <option value="valentine">💖 Valentine (Lặp lại)</option>
-              <option value="travel">✈️ Chuyến đi chơi (Một lần)</option>
+              <option value="anniversary">Kỷ niệm yêu (Lặp lại)</option>
+              <option value="birthday">Sinh nhật (Lặp lại)</option>
+              <option value="valentine">Valentine (Lặp lại)</option>
+              <option value="travel">Chuyến đi chơi (Một lần)</option>
             </select>
             <p className="text-[11px] leading-relaxed text-stone-500">
               {newType === "travel"

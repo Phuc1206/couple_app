@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { clearEmotionSignal, listenEmotionSignal, saveEmotionSignal } from "../../firebase/emotion.service";
 import LoveSOSCard from "../Home/components/LoveSOSCard";
 import LoveSOSModal from "../Home/components/LoveSOSModal";
-import EmojiIcon from "../../components/common/EmojiIcon";
+import AppIcon from "../../components/common/AppIcon";
 
 const Sos = () => {
   const navigate = useNavigate();
@@ -69,11 +69,11 @@ const Sos = () => {
             onClick={() => navigate(-1)}
             className="rounded-lg p-1 text-stone-500 transition-all hover:bg-white/5 hover:text-stone-800 active:scale-95"
           >
-            <EmojiIcon emoji="⬅️" className="text-sm" />
+            <AppIcon name="back" className="text-sm" />
           </button>
 
           <div className="flex items-center gap-1.5">
-            <EmojiIcon emoji="🚨" className="text-lg drop-shadow-[0_0_8px_rgba(236,72,153,0.4)]" />
+            <AppIcon name="alert" className="text-lg drop-shadow-[0_0_8px_rgba(236,72,153,0.4)]" />
             <span className="text-[14px] font-bold tracking-wide">LOVE SOS</span>
           </div>
         </div>
@@ -83,7 +83,7 @@ const Sos = () => {
           {/* LOADING */}
           {loading && (
             <div className="flex h-full flex-col items-center justify-center text-[12px] text-stone-500">
-              <EmojiIcon emoji="💗" className="mb-2 animate-pulse text-xl" />
+              <AppIcon name="heart" className="mb-2 animate-pulse text-xl" />
               Đang kết nối cảm xúc của hai bạn...
             </div>
           )}
@@ -91,7 +91,7 @@ const Sos = () => {
           {/* EMPTY STATE */}
           {!loading && hasNoSignal && (
             <div className="flex flex-col items-center justify-center py-8 text-center text-stone-500">
-              <EmojiIcon emoji="🚨" className="mb-2 animate-pulse text-2xl opacity-70" />
+              <AppIcon name="alert" className="mb-2 animate-pulse text-2xl opacity-70" />
 
               <div className="text-sm font-medium text-stone-500">Chưa có tín hiệu nào</div>
 
@@ -102,7 +102,7 @@ const Sos = () => {
                 onClick={() => setIsSignalOpen(true)}
                 className="rounded-full border border-pink-400/30 bg-pink-500/20 px-4 py-2 text-[12px] font-medium text-rose-700 transition-all hover:bg-pink-500/30 active:scale-95"
               >
-                💌 Gửi tín hiệu SOS
+                <AppIcon name="letter" className="mr-1" /> Gửi tín hiệu SOS
               </button>
             </div>
           )}

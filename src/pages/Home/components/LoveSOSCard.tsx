@@ -1,6 +1,6 @@
 import { emotionMap, needMap, reasonMap } from "../../../constant/variable";
 import { formatSignalTime } from "../../../utils/dateUtils";
-import EmojiIcon from "../../../components/common/EmojiIcon";
+import AppIcon from "../../../components/common/AppIcon";
 
 interface Props {
   partner: string;
@@ -27,7 +27,7 @@ const LoveSOSCard = ({ partner, mySignal, partnerSignal, onOpen, onClear }: Prop
 
       <div className="flex flex-col items-center">
         <div className="flex items-center gap-2">
-          <EmojiIcon emoji="🚨" className="text-base" />
+          <AppIcon name="alert" className="text-base" />
 
           <span className="text-[11px] font-semibold tracking-[3px] text-red-700/60 uppercase">LOVE SOS</span>
         </div>

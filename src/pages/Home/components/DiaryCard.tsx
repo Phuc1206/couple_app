@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { formatDate } from "../../../firebase/diary.service";
 import { useNavigate } from "react-router-dom";
-import EmojiIcon from "../../../components/common/EmojiIcon";
+import AppIcon from "../../../components/common/AppIcon";
 import { getDailyDiaryPrompt } from "../../../constant/diaryPrompts";
 
 interface Props {
@@ -44,8 +44,8 @@ const DiaryCard = ({
       <div className="app-pastel-panel flex flex-col rounded-2xl border border-stone-200 bg-gradient-to-br from-amber-500/[0.03] to-pink-500/[0.03] p-4 shadow-md">
         <div className="flex items-center justify-between border-b border-stone-200 pb-2">
           <div className="flex items-center gap-1.5 text-[11px] font-semibold text-stone-500">
-            <EmojiIcon emoji="✨" className="text-sm" />
-            <span>Nhật ký khoảnh khắc hôm nay 📖</span>
+            <AppIcon name="sparkles" className="text-sm" />
+            <span>Nhật ký khoảnh khắc hôm nay</span>
           </div>
 
           {/* 🚀 NÚT CHUYỂN TAB XEM LẠI SỔ KỶ NIỆM TIMELINE */}
@@ -54,7 +54,7 @@ const DiaryCard = ({
             onClick={() => navigate("/diary")}
             className="flex min-h-11 items-center gap-1 rounded-md bg-pink-500/10 px-3 text-xs font-bold text-rose-700 transition-all hover:bg-pink-500/20 active:scale-95"
           >
-            <EmojiIcon emoji="📖" className="text-sm" />
+            <AppIcon name="diary" className="text-sm" />
             <span>Xem sổ</span>
           </button>
         </div>
@@ -86,7 +86,7 @@ const DiaryCard = ({
           <div className="app-pastel-soft rounded-xl border border-stone-200 p-3" aria-live="polite">
             <div className="flex items-center justify-between gap-2">
               <p className="text-[11px] font-semibold text-rose-700">
-                💭 Gợi ý hôm nay <span className="font-normal text-stone-500">· {dailyPrompt.category}</span>
+                <AppIcon name="sparkles" className="mr-1 text-rose-700" /> Gợi ý hôm nay <span className="font-normal text-stone-500">· {dailyPrompt.category}</span>
               </p>
               <button
                 type="button"
@@ -94,7 +94,7 @@ const DiaryCard = ({
                 className="flex min-h-11 shrink-0 items-center gap-1 rounded-lg px-2 text-xs font-medium text-rose-700 transition-colors hover:bg-white/5 hover:text-stone-800"
                 aria-label="Đổi câu hỏi nhật ký"
               >
-                <EmojiIcon emoji="🔄" className="text-xs" />
+                <AppIcon name="refresh" className="text-xs" />
                 <span>Câu khác</span>
               </button>
             </div>

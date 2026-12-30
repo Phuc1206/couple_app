@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { dailyMoodOptions } from "../../constant/variable";
 import { listenMonthMoods, saveDailyMood, type IDailyMoodEntry } from "../../firebase/diary.service";
 import { useUserStore } from "../../store/userStore";
-import EmojiIcon from "../../components/common/EmojiIcon";
+import AppIcon from "../../components/common/AppIcon";
 import MoodTrendSummary from "./MoodTrendSummary";
 
 const weekDays = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
@@ -115,11 +115,11 @@ export default function MoodCalendar() {
           aria-label="Quay lại trang chủ"
           className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-stone-600 hover:bg-white/5 hover:text-stone-800"
         >
-          <EmojiIcon emoji="⬅️" className="text-base" />
+          <AppIcon name="back" className="text-base" />
         </button>
         <div>
           <h1 className="flex items-center gap-2 text-base font-bold">
-            <EmojiIcon emoji="📆" className="text-lg" />
+            <AppIcon name="calendar" className="text-lg" />
             Lịch tâm trạng đôi mình
           </h1>
           <p className="mt-1 text-xs text-stone-500">Mỗi ngày, mỗi người chọn một cảm xúc.</p>
@@ -134,7 +134,7 @@ export default function MoodCalendar() {
             aria-label="Tháng trước"
             className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-stone-700 hover:bg-white/5"
           >
-            <EmojiIcon emoji="⬅️" className="text-base" />
+            <AppIcon name="back" className="text-base" />
           </button>
           <h2 className="text-sm font-semibold capitalize text-rose-700">{monthLabel}</h2>
           <button
@@ -144,7 +144,7 @@ export default function MoodCalendar() {
             disabled={isViewingCurrentMonth}
             className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-stone-700 hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-30"
           >
-            <EmojiIcon emoji="➡️" className="text-base" />
+            <AppIcon name="next" className="text-base" />
           </button>
         </div>
 
@@ -191,8 +191,8 @@ export default function MoodCalendar() {
           })}
         </div>
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-stone-500">
-          <span>🔵 Phúc</span>
-          <span>💗 Linh</span>
+          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-blue-500" /> Phúc</span>
+          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-rose-500" /> Linh</span>
           <span className="basis-full">Chạm một ngày để xem hoặc cập nhật mood.</span>
         </div>
       </section>

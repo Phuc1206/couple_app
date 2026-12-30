@@ -1,6 +1,6 @@
 import { dailyMoodOptions } from "../../constant/variable";
 import type { IDailyMoodEntry } from "../../firebase/diary.service";
-import EmojiIcon from "../../components/common/EmojiIcon";
+import AppIcon from "../../components/common/AppIcon";
 
 interface Props {
   year: number;
@@ -62,7 +62,7 @@ export default function MoodTrendSummary({ year, month, entries }: Props) {
   return (
     <section aria-label="Tổng kết xu hướng tâm trạng tháng" className="app-pastel-panel rounded-2xl border border-stone-200 bg-white/[0.025] p-4">
       <div className="flex items-start gap-2">
-        <EmojiIcon emoji="📈" className="text-lg" />
+        <AppIcon name="trend" className="text-lg" />
         <div>
           <h2 className="text-sm font-semibold text-stone-800">Xu hướng tháng này</h2>
           <p className="mt-1 text-[11px] leading-relaxed text-stone-500">

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getAllDiaries, getDiaryPage, getWeekDiaries, IDiaryTimelineItem } from "../../firebase/diary.service";
 import { useUserStore } from "../../store/userStore";
-import EmojiIcon from "../../components/common/EmojiIcon";
+import AppIcon from "../../components/common/AppIcon";
 
 export default function Diary() {
   const navigate = useNavigate();
@@ -116,10 +116,10 @@ export default function Diary() {
           aria-label="Quay lại"
           className="rounded-lg p-1 text-stone-500 transition-all hover:bg-white/5 hover:text-stone-800 active:scale-95"
         >
-          <EmojiIcon emoji="⬅️" className="text-sm" />
+          <AppIcon name="back" className="text-sm" />
         </button>
         <div className="flex items-center gap-1.5">
-          <EmojiIcon emoji="💌" className="text-lg" />
+          <AppIcon name="letter" className="text-lg" />
           <span className="text-[14px] font-bold tracking-wide">Sổ Kỷ Niệm Chúng Mình</span>
         </div>
       </div>
@@ -155,7 +155,7 @@ export default function Diary() {
       <div className="relative mt-4 min-h-0 flex-1 scrollbar-none space-y-6 overflow-y-auto pr-1">
         {(isSearching ? searchLoading : loading) ? (
           <div className="flex h-full items-center justify-center text-[12px] text-stone-500">
-            <EmojiIcon emoji="💗" className="mr-2 animate-pulse text-base" />
+            <AppIcon name="heart" className="mr-2 animate-pulse text-base" />
             Đang lật mở từng trang kỷ niệm...
           </div>
         ) : (isSearching ? searchError : loadError) ? (
@@ -164,7 +164,7 @@ export default function Diary() {
           </div>
         ) : diaryEntries.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center p-4 text-center text-stone-500">
-            <EmojiIcon emoji="📖" className="mb-2 text-3xl opacity-30" />
+            <AppIcon name="diary" className="mb-2 text-3xl opacity-30" />
             <p className="text-[12px]">{isSearching ? "Không tìm thấy dòng nhật ký phù hợp." : "Chưa thấy nhật ký trong các trang đã tải."}</p>
             {!isSearching && nextCursor && <p className="mt-1 text-[10px]">Thử tải thêm trang để xem tiếp nhé.</p>}
           </div>

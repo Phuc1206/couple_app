@@ -1,3 +1,5 @@
+import AppIcon from "../../../components/common/AppIcon";
+
 interface Props {
   viewMode: "days" | "seconds";
   setViewMode: () => void;
@@ -15,7 +17,7 @@ const LoveCounterCard = ({ viewMode, setViewMode, loveTime, loveTimeDetailed }: 
         className="app-pastel-panel group relative flex w-full flex-col items-center justify-center rounded-[28px] border border-stone-200 p-8 text-center transition-all duration-300 hover:border-pink-500/20 active:scale-[0.99]"
       >
         <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-rose-100 text-rose-700 transition-transform duration-500 group-hover:scale-110">
-          <span aria-hidden="true" className="animate-pulse text-3xl">💖</span>
+          <AppIcon name="heart" className="text-3xl" />
         </div>
 
         {viewMode === "days" ? (
@@ -44,7 +46,7 @@ const LoveCounterCard = ({ viewMode, setViewMode, loveTime, loveTimeDetailed }: 
         )}
 
         <span className="mt-3 text-[11px] text-stone-600">
-          Chạm để đổi chế độ xem 🔄
+          <AppIcon name="refresh" className="mr-1 text-xs" /> Chạm để đổi chế độ xem
         </span>
       </button>
     </>

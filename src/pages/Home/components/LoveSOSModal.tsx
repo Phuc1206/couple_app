@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { emotions, needMap, reasonMap } from "../../../constant/variable";
-import EmojiIcon from "../../../components/common/EmojiIcon";
+import AppIcon from "../../../components/common/AppIcon";
 
 interface Props {
   open: boolean;
@@ -64,13 +64,13 @@ const LoveSOSModal = ({
             onClick={() => setStep((currentStep) => Math.max(1, currentStep - 1))}
             className="flex h-11 w-11 items-center justify-center text-stone-700 disabled:invisible"
           >
-            <EmojiIcon emoji="⬅️" className="text-base" />
+            <AppIcon name="back" className="text-base" />
           </button>
 
-          <h2 id="love-sos-title" className="text-lg font-bold">🚨 LOVE SOS</h2>
+          <h2 id="love-sos-title" className="flex items-center gap-2 text-lg font-bold"><AppIcon name="alert" className="text-red-700" /> LOVE SOS</h2>
 
           <button type="button" aria-label="Đóng" onClick={onClose} className="flex h-11 w-11 items-center justify-center text-stone-700">
-            <EmojiIcon emoji="✖️" className="text-xs" />
+            <AppIcon name="close" className="text-xs" />
           </button>
         </div>
 
@@ -173,7 +173,7 @@ const LoveSOSModal = ({
             />
 
             <button type="button" onClick={onSave} className="mt-5 min-h-11 w-full rounded-2xl bg-red-500 py-3 font-semibold text-stone-800">
-              🚨 Gửi tín hiệu
+              <AppIcon name="alert" className="mr-1" /> Gửi tín hiệu
             </button>
           </>
         )}

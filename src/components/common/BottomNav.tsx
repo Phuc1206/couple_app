@@ -1,7 +1,7 @@
 import { useLocation, useNavigate } from "react-router-dom";
-import NavIcon, { type NavIconName } from "./NavIcon";
+import AppIcon, { type AppIconName } from "./AppIcon";
 
-const items: { icon: NavIconName; label: string; path: string }[] = [
+const items: { icon: AppIconName; label: string; path: string }[] = [
   {
     icon: "home",
     label: "Nhà",
@@ -47,7 +47,7 @@ export default function BottomNav() {
               aria-current={isActive ? "page" : undefined}
               className={`group no-drag relative flex min-h-12 min-w-11 flex-1 flex-col items-center justify-center gap-1 rounded-2xl transition-colors duration-200 ${isActive ? "bg-rose-100/80" : "hover:bg-stone-100"}`}
             >
-              <NavIcon
+              <AppIcon
                 name={item.icon}
                 className={`h-6 w-6 transition-colors duration-200 ${
                   isActive ? `text-rose-700` : `text-stone-600 group-hover:text-stone-800`

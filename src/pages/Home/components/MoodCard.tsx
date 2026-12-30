@@ -1,7 +1,7 @@
+import AppIcon from "../../../components/common/AppIcon";
 import { moodList } from "../../../constant/variable";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import EmojiIcon from "../../../components/common/EmojiIcon";
 
 interface Props {
   partner: "Phuc" | "Linh";
@@ -49,7 +49,7 @@ const MoodCard = ({ partner, partnerStatus, myStatus, onSelectMood }: Props) => 
             }`}
           >
             <div className="flex items-center gap-1.5 text-[11px] text-stone-500">
-              <EmojiIcon emoji="🥰" className="text-sm" />
+              <AppIcon name="heart" className="text-sm" />
               <span>Tâm trạng của bạn:</span>
             </div>
             <span className="mt-1.5 truncate text-[13px] font-semibold text-amber-800">{myStatus?.mood || "🥰 Đặt trạng thái"}</span>
@@ -92,10 +92,10 @@ const MoodCard = ({ partner, partnerStatus, myStatus, onSelectMood }: Props) => 
           className="app-pastel-soft col-span-2 flex min-h-11 items-center justify-between rounded-xl border border-pink-400/10 bg-pink-500/[0.04] px-3 text-left text-xs font-medium text-pink-100 transition-colors hover:bg-pink-500/10"
         >
           <span className="flex items-center gap-2">
-            <EmojiIcon emoji="📆" className="text-base" />
+            <AppIcon name="calendar" className="text-base" />
             Xem lịch tâm trạng tháng này
           </span>
-          <EmojiIcon emoji="💌" className="text-sm" />
+          <AppIcon name="letter" className="text-sm" />
         </button>
       </div>
     </>

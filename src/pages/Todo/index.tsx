@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useUserStore } from "../../store/userStore";
 // Thay đổi các hàm import từ file service mới
 import { ITodo, addTodo, deleteTodo, listenTodos, reorderTodos, toggleTodo } from "../../firebase/todo.service";
-import EmojiIcon from "../../components/common/EmojiIcon";
+import AppIcon from "../../components/common/AppIcon";
 // 🚀 IMPORT CÁC COMPONENT ĐỂ LÀM KÉO THẢ
 import { DragDropContext, Droppable, Draggable, DropResult } from "@hello-pangea/dnd";
 
@@ -83,10 +83,10 @@ const Todo = () => {
       {/* HEADER TÍNH NĂNG */}
       <div className="flex items-center gap-2 border-b border-stone-200 pb-4">
         <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-pink-500/20 text-rose-700">
-          <EmojiIcon emoji="🗓️" className="text-base" />
+          <AppIcon name="calendar" className="text-base" />
         </div>
         <div>
-          <h3 className="text-sm font-semibold text-stone-800">Our Love Plans 📝</h3>
+          <h3 className="text-sm font-semibold text-stone-800">Kế hoạch của chúng mình</h3>
           <p className="text-[11px] text-stone-500">Giữ nút sáu chấm để sắp xếp nhé</p>
         </div>
       </div>
@@ -117,7 +117,7 @@ const Todo = () => {
             disabled={!inputValue.trim() || isSaving}
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-pink-400/80 text-black shadow-md transition-all hover:bg-pink-400 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
           >
-            <EmojiIcon emoji="➕" className="text-base" />
+            <AppIcon name="plus" className="text-base" />
           </button>
         </form>
       </div>
@@ -143,7 +143,7 @@ const Todo = () => {
                 </p>
               ) : todos.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center pt-10 text-center">
-                  <span className="text-2xl">✨</span>
+                  <AppIcon name="sparkles" className="text-2xl text-rose-700" />
                   <p className="mt-2 text-[12px] text-stone-500">Chưa có kế hoạch nào được tạo.</p>
                 </div>
               ) : (
@@ -169,7 +169,7 @@ const Todo = () => {
                             aria-label={`Kéo để sắp xếp: ${todo.title}`}
                             className="flex h-11 w-11 shrink-0 cursor-grab items-center justify-center text-stone-500 hover:text-stone-700 active:cursor-grabbing"
                           >
-                            <EmojiIcon emoji="🐾" className="text-base" />
+                            <AppIcon name="grip" className="text-base" />
                           </div>
 
                           {/* NÚT TÍCH CHỌN HOÀN THÀNH */}
@@ -190,7 +190,7 @@ const Todo = () => {
                                 todo.completed ? "border-pink-400 bg-pink-400 text-black" : "border-white/30"
                               }`}
                             >
-                              {todo.completed && <span aria-hidden="true" className="text-[10px]">💖</span>}
+                              {todo.completed && <AppIcon name="check" className="text-xs" />}
                             </span>
                           </button>
 
@@ -217,7 +217,7 @@ const Todo = () => {
                           disabled={isSaving}
                           className="flex h-11 w-11 shrink-0 items-center justify-center text-stone-500 transition-colors hover:text-red-700 disabled:cursor-wait"
                         >
-                          <EmojiIcon emoji="🗑️" className="text-base" />
+                          <AppIcon name="trash" className="text-base" />
                         </button>
                       </div>
                     )}
